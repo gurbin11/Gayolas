@@ -956,49 +956,48 @@ html.snap-liga { scroll-snap-type: y proximity; }
 </style>
 </head>
 <body>
-<!-- Iconos SVG (sin recursos externos) -->
 <svg id="app-iconos" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"/></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"/></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"/><path d="M13.5 6.5l4 4"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
-  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-6.6"/><circle cx="8.5" cy="14.5" r="1.4"/><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></symbol>
-  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
-  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"/><path d="M10 7.25h4M10 16.75h4"/></symbol>
-<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
-  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
-  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"/><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"/><path d="M15.5 4.8L19.5 8.5 15.6 12"/></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"></path></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"></path><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"></path></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"></path><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"></path></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"></path></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"></path></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"></circle><path d="M8.5 9H21v4.5h-6.6"></path><circle cx="8.5" cy="14.5" r="1.4"></circle><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"></path></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"></path><circle cx="12" cy="12" r="3.2"></circle></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"></path></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"></path><path d="M4.5 4.5V9H9"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"></path></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"></path></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"></path></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"></path></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"></rect><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"></rect><path d="M10 7.25h4M10 16.75h4"></path></symbol>
+<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"></rect></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.1"></path></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h5v-6h4v6h5V9.5"></path></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"></path><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"></path><path d="M8.5 12.5v5M11.5 12.5v5"></path></symbol>
+  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"></circle><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"></path><path d="M15.5 4.8L19.5 8.5 15.6 12"></path></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"></path></symbol>
 </svg>
 
 <header class="appbar" id="app-barra">
   <div class="appbar__inner" id="appbar-inner">
-    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
   </div>
@@ -1010,7 +1009,7 @@ html.snap-liga { scroll-snap-type: y proximity; }
     <h2 class="sec__title">Este visor no puede abrir la app</h2>
     <p>Muestra la página pero no ejecuta su programa (JavaScript), así que no puede cargar el calendario ni guardar datos.</p>
     <p><b>Cómo abrirla en Android:</b></p>
-    <ol><li>Abre la app <b>Archivos</b> (o Descargas) y busca <b>gayolas.html</b>.</li>
+    <ol><li>Abre la app <b>Archivos</b> (o Descargas) y busca <b>app.html</b>.</li>
       <li>Mantén pulsado el archivo › <b>Abrir con</b> › <b>Chrome</b>.</li></ol>
     <p>O abre el enlace de la app que te han compartido.</p>
   </section>
@@ -1026,12 +1025,13 @@ html.snap-liga { scroll-snap-type: y proximity; }
 </nav>
 
 <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
-<input type="file" id="input-importar" accept=".json,application/json" hidden>
+
+<input type="file" id="input-importar" accept=".json,application/json" hidden="">
 
 <script id="app-script">
 "use strict";
 /* Copia de la propia página tal como llega (antes de pintar nada), para poder generar
-   un gayolas.html nuevo con los datos actualizados (Ajustes › Compartir app actualizada). */
+   un app.html nuevo con los datos actualizados (Ajustes › Compartir app actualizada). */
 const PLANTILLA = (() => {
   try {
     const html = id => { const el = document.getElementById(id); return el ? el.outerHTML : ""; };
@@ -1044,7 +1044,7 @@ const PLANTILLA = (() => {
 })();
 /* =====================================================================
    1. DATOS INICIALES — se pueden editar a mano, pero lo cómodo es
-   Ajustes › Compartir app actualizada, que genera un gayolas.html nuevo
+   Ajustes › Compartir app actualizada, que genera un app.html nuevo
    con los datos del móvil escritos aquí.
    - actualizado: fecha de estos datos. Si un móvil abre un archivo con
      datos más nuevos que los suyos, los carga (y pregunta antes si tenía
@@ -1062,170 +1062,1516 @@ const PLANTILLA = (() => {
    ===================================================================== */
 /* @@DATOS_INICIALES_INICIO@@ */
 const DATOS_INICIALES = {
-  version: 1,
-  actualizado: "2026-12-04T19:00:00.000Z",
-  // Equipos: id interno, nombre tal cual figura en el calendario y abreviatura (3–4 letras) para la tabla cruzada.
-  equipos: [
-    { id: "gay", nombre: "Gayolas", abrev: "GAY" },
-    { id: "abl", nombre: "All Blacks", abrev: "ABL" },
-    { id: "alc", nombre: "Alcantaras", abrev: "ALC" },
-    { id: "basi", nombre: "BASI", abrev: "BASI" },
-    { id: "cat", nombre: "Catacrokers FC", abrev: "CAT" },
-    { id: "ceb", nombre: "LOS CEBOLLITAS", abrev: "CEB" },
-    { id: "mojo", nombre: "MOJO PICON", abrev: "MOJO" },
-    { id: "mvc", nombre: "MV CHAMARTIN", abrev: "MVC" },
-    { id: "pan", nombre: "PANTHERS", abrev: "PAN" },
-    { id: "q107", nombre: "Q-107", abrev: "Q107" },
+  "version": 1,
+  "actualizado": "2026-12-05T15:33:36.905Z",
+  "equipos": [
+    {
+      "id": "gay",
+      "nombre": "Gayolas",
+      "abrev": "GAY"
+    },
+    {
+      "id": "abl",
+      "nombre": "All Blacks",
+      "abrev": "AB"
+    },
+    {
+      "id": "alc",
+      "nombre": "Alcantaras",
+      "abrev": "ALC"
+    },
+    {
+      "id": "basi",
+      "nombre": "Basi",
+      "abrev": "BASI"
+    },
+    {
+      "id": "cat",
+      "nombre": "Catacrokers FC",
+      "abrev": "CAT"
+    },
+    {
+      "id": "ceb",
+      "nombre": "Cebollitas",
+      "abrev": "CEB"
+    },
+    {
+      "id": "mojo",
+      "nombre": "Mojo Picon",
+      "abrev": "MOJO"
+    },
+    {
+      "id": "mvc",
+      "nombre": "MV Chamartin",
+      "abrev": "MV"
+    },
+    {
+      "id": "pan",
+      "nombre": "Panthers",
+      "abrev": "PAN"
+    },
+    {
+      "id": "q107",
+      "nombre": "Q-107",
+      "abrev": "Q107"
+    }
   ],
-  // Campos: nombre que usan los partidos (campo) y abreviatura de 2 a 4 letras para el calendario.
-  campos: [
-    { nombre: "Polideportivo", abrev: "POLI" },
-    { nombre: "IBM", abrev: "IBM" },
-    { nombre: "Rosa Jardón", abrev: "ROSA" },
+  "campos": [
+    {
+      "nombre": "Polideportivo",
+      "abrev": "POLI"
+    },
+    {
+      "nombre": "IBM",
+      "abrev": "IBM"
+    },
+    {
+      "nombre": "Rosa Jardón",
+      "abrev": "ROSA"
+    }
   ],
-  // Partidos: fecha = fecha y hora originales (hora local de Madrid, "AAAA-MM-DDTHH:MM").
-  // estado: "programado" | "jugado" | "aplazado" | "incomparecencia".
-  // noPresentado: id del equipo que no se presentó (solo en incomparecencias). fechaReprogramada: nueva fecha y hora.
-  partidos: [
-    // Jornada 1
-    { id: "j01p1", jornada: 1, local: "pan", visitante: "ceb", fecha: "2026-10-18T09:00", campo: "Polideportivo", golesLocal: 5, golesVisitante: 2, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j01p2", jornada: 1, local: "alc", visitante: "basi", fecha: "2026-10-18T10:00", campo: "Polideportivo", golesLocal: 2, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j01p3", jornada: 1, local: "cat", visitante: "abl", fecha: "2026-10-18T11:00", campo: "Polideportivo", golesLocal: 1, golesVisitante: 4, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j01p4", jornada: 1, local: "gay", visitante: "mvc", fecha: "2026-10-18T12:00", campo: "Polideportivo", golesLocal: 3, golesVisitante: 2, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j01p5", jornada: 1, local: "q107", visitante: "mojo", fecha: "2026-10-18T13:00", campo: "Polideportivo", golesLocal: 1, golesVisitante: 4, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 2
-    { id: "j02p1", jornada: 2, local: "mvc", visitante: "q107", fecha: "2026-10-25T10:00", campo: "IBM", golesLocal: 8, golesVisitante: 2, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j02p2", jornada: 2, local: "ceb", visitante: "mojo", fecha: "2026-10-25T11:00", campo: "IBM", golesLocal: 1, golesVisitante: 5, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j02p3", jornada: 2, local: "abl", visitante: "gay", fecha: "2026-10-25T12:00", campo: "IBM", golesLocal: 1, golesVisitante: 1, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j02p4", jornada: 2, local: "basi", visitante: "cat", fecha: "2026-10-25T13:00", campo: "Polideportivo", golesLocal: 6, golesVisitante: 1, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j02p5", jornada: 2, local: "pan", visitante: "alc", fecha: "2026-10-25T14:00", campo: "Polideportivo", golesLocal: 1, golesVisitante: 1, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 3
-    { id: "j03p1", jornada: 3, local: "gay", visitante: "basi", fecha: "2026-11-08T09:00", campo: "Polideportivo", golesLocal: 2, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j03p2", jornada: 3, local: "cat", visitante: "pan", fecha: "2026-11-08T10:00", campo: "Polideportivo", golesLocal: 4, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j03p3", jornada: 3, local: "alc", visitante: "ceb", fecha: "2026-11-08T11:00", campo: "Polideportivo", golesLocal: 5, golesVisitante: 2, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j03p4", jornada: 3, local: "q107", visitante: "abl", fecha: "2026-11-08T12:00", campo: "Polideportivo", golesLocal: 0, golesVisitante: 8, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j03p5", jornada: 3, local: "mojo", visitante: "mvc", fecha: "2026-11-08T13:00", campo: "Polideportivo", golesLocal: 2, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 4
-    { id: "j04p1", jornada: 4, local: "pan", visitante: "gay", fecha: "2026-11-15T09:00", campo: "IBM", golesLocal: 3, golesVisitante: 4, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j04p2", jornada: 4, local: "abl", visitante: "mojo", fecha: "2026-11-15T10:00", campo: "IBM", golesLocal: 1, golesVisitante: 0, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j04p3", jornada: 4, local: "basi", visitante: "q107", fecha: "2026-11-15T11:00", campo: "IBM", golesLocal: 9, golesVisitante: 0, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j04p4", jornada: 4, local: "ceb", visitante: "mvc", fecha: "2026-11-15T12:00", campo: "IBM", golesLocal: 2, golesVisitante: 7, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j04p5", jornada: 4, local: "alc", visitante: "cat", fecha: "2026-11-15", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "aplazado", noPresentado: null, fechaReprogramada: "2027-02-14T12:00" },
-    // Jornada 5
-    { id: "j05p1", jornada: 5, local: "mvc", visitante: "abl", fecha: "2026-11-22T09:00", campo: "Rosa Jardón", golesLocal: 0, golesVisitante: 5, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j05p2", jornada: 5, local: "gay", visitante: "alc", fecha: "2026-11-22T10:00", campo: "Rosa Jardón", golesLocal: 3, golesVisitante: 1, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j05p3", jornada: 5, local: "q107", visitante: "pan", fecha: "2026-11-22T11:00", campo: "Rosa Jardón", golesLocal: 4, golesVisitante: 4, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j05p4", jornada: 5, local: "mojo", visitante: "basi", fecha: "2026-11-22T12:00", campo: "Rosa Jardón", golesLocal: 4, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j05p5", jornada: 5, local: "cat", visitante: "ceb", fecha: "2026-11-22T13:00", campo: "Rosa Jardón", golesLocal: 3, golesVisitante: 0, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 6
-    { id: "j06p1", jornada: 6, local: "ceb", visitante: "abl", fecha: "2026-11-29T09:00", campo: "IBM", golesLocal: 0, golesVisitante: 4, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j06p2", jornada: 6, local: "basi", visitante: "mvc", fecha: "2026-11-29T10:00", campo: "IBM", golesLocal: 3, golesVisitante: 0, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j06p3", jornada: 6, local: "pan", visitante: "mojo", fecha: "2026-11-29T11:00", campo: "IBM", golesLocal: 2, golesVisitante: 3, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j06p4", jornada: 6, local: "alc", visitante: "q107", fecha: "2026-11-29T12:00", campo: "IBM", golesLocal: 11, golesVisitante: 1, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    { id: "j06p5", jornada: 6, local: "cat", visitante: "gay", fecha: "2026-11-29T13:00", campo: "IBM", golesLocal: 1, golesVisitante: 6, estado: "jugado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 7
-    { id: "j07p1", jornada: 7, local: "q107", visitante: "cat", fecha: "2026-12-13T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j07p2", jornada: 7, local: "gay", visitante: "ceb", fecha: "2026-12-13T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j07p3", jornada: 7, local: "mojo", visitante: "alc", fecha: "2026-12-13T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j07p4", jornada: 7, local: "mvc", visitante: "pan", fecha: "2026-12-13T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j07p5", jornada: 7, local: "abl", visitante: "basi", fecha: "2026-12-13T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 8
-    { id: "j08p1", jornada: 8, local: "alc", visitante: "mvc", fecha: "2026-12-20T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j08p2", jornada: 8, local: "pan", visitante: "abl", fecha: "2026-12-20T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j08p3", jornada: 8, local: "ceb", visitante: "basi", fecha: "2026-12-20T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j08p4", jornada: 8, local: "cat", visitante: "mojo", fecha: "2026-12-20T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j08p5", jornada: 8, local: "gay", visitante: "q107", fecha: "2026-12-20T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 9
-    { id: "j09p1", jornada: 9, local: "abl", visitante: "alc", fecha: "2027-01-10T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j09p2", jornada: 9, local: "mojo", visitante: "gay", fecha: "2027-01-10T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j09p3", jornada: 9, local: "mvc", visitante: "cat", fecha: "2027-01-10T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j09p4", jornada: 9, local: "q107", visitante: "ceb", fecha: "2027-01-10T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j09p5", jornada: 9, local: "basi", visitante: "pan", fecha: "2027-01-10T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 10
-    { id: "j10p1", jornada: 10, local: "mojo", visitante: "q107", fecha: "2027-01-17T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j10p2", jornada: 10, local: "basi", visitante: "alc", fecha: "2027-01-17T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j10p3", jornada: 10, local: "abl", visitante: "cat", fecha: "2027-01-17T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j10p4", jornada: 10, local: "mvc", visitante: "gay", fecha: "2027-01-17T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j10p5", jornada: 10, local: "ceb", visitante: "pan", fecha: "2027-01-17T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 11
-    { id: "j11p1", jornada: 11, local: "mojo", visitante: "ceb", fecha: "2027-01-24T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j11p2", jornada: 11, local: "q107", visitante: "mvc", fecha: "2027-01-24T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j11p3", jornada: 11, local: "gay", visitante: "abl", fecha: "2027-01-24T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j11p4", jornada: 11, local: "cat", visitante: "basi", fecha: "2027-01-24T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j11p5", jornada: 11, local: "alc", visitante: "pan", fecha: "2027-01-24T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 12
-    { id: "j12p1", jornada: 12, local: "pan", visitante: "cat", fecha: "2027-01-31T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j12p2", jornada: 12, local: "ceb", visitante: "alc", fecha: "2027-01-31T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j12p3", jornada: 12, local: "basi", visitante: "gay", fecha: "2027-01-31T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j12p4", jornada: 12, local: "abl", visitante: "q107", fecha: "2027-01-31T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j12p5", jornada: 12, local: "mvc", visitante: "mojo", fecha: "2027-01-31T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 13
-    { id: "j13p1", jornada: 13, local: "q107", visitante: "basi", fecha: "2027-02-07T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j13p2", jornada: 13, local: "mojo", visitante: "abl", fecha: "2027-02-07T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j13p3", jornada: 13, local: "mvc", visitante: "ceb", fecha: "2027-02-07T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j13p4", jornada: 13, local: "gay", visitante: "pan", fecha: "2027-02-07T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j13p5", jornada: 13, local: "cat", visitante: "alc", fecha: "2027-02-07T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 14
-    { id: "j14p1", jornada: 14, local: "basi", visitante: "mojo", fecha: "2027-02-21T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j14p2", jornada: 14, local: "alc", visitante: "gay", fecha: "2027-02-21T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j14p3", jornada: 14, local: "pan", visitante: "q107", fecha: "2027-02-21T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j14p4", jornada: 14, local: "ceb", visitante: "cat", fecha: "2027-02-21T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j14p5", jornada: 14, local: "abl", visitante: "mvc", fecha: "2027-02-21T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 15
-    { id: "j15p1", jornada: 15, local: "gay", visitante: "cat", fecha: "2027-02-28T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j15p2", jornada: 15, local: "mvc", visitante: "basi", fecha: "2027-02-28T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j15p3", jornada: 15, local: "mojo", visitante: "pan", fecha: "2027-02-28T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j15p4", jornada: 15, local: "q107", visitante: "alc", fecha: "2027-02-28T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j15p5", jornada: 15, local: "abl", visitante: "ceb", fecha: "2027-02-28T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 16
-    { id: "j16p1", jornada: 16, local: "ceb", visitante: "gay", fecha: "2027-03-07T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j16p2", jornada: 16, local: "cat", visitante: "q107", fecha: "2027-03-07T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j16p3", jornada: 16, local: "alc", visitante: "mojo", fecha: "2027-03-07T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j16p4", jornada: 16, local: "pan", visitante: "mvc", fecha: "2027-03-07T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j16p5", jornada: 16, local: "basi", visitante: "abl", fecha: "2027-03-07T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 17
-    { id: "j17p1", jornada: 17, local: "abl", visitante: "pan", fecha: "2027-03-14T09:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j17p2", jornada: 17, local: "basi", visitante: "ceb", fecha: "2027-03-14T10:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j17p3", jornada: 17, local: "mvc", visitante: "alc", fecha: "2027-03-14T11:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j17p4", jornada: 17, local: "mojo", visitante: "cat", fecha: "2027-03-14T12:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j17p5", jornada: 17, local: "q107", visitante: "gay", fecha: "2027-03-14T13:00", campo: "Rosa Jardón", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    // Jornada 18
-    { id: "j18p1", jornada: 18, local: "cat", visitante: "mvc", fecha: "2027-04-04T09:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j18p2", jornada: 18, local: "gay", visitante: "mojo", fecha: "2027-04-04T10:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j18p3", jornada: 18, local: "ceb", visitante: "q107", fecha: "2027-04-04T11:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j18p4", jornada: 18, local: "alc", visitante: "abl", fecha: "2027-04-04T12:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
-    { id: "j18p5", jornada: 18, local: "pan", visitante: "basi", fecha: "2027-04-04T13:00", campo: "IBM", golesLocal: null, golesVisitante: null, estado: "programado", noPresentado: null, fechaReprogramada: null },
+  "partidos": [
+    {
+      "id": "j01p1",
+      "jornada": 1,
+      "local": "pan",
+      "visitante": "ceb",
+      "fecha": "2026-10-18T09:00",
+      "campo": "Polideportivo",
+      "golesLocal": 5,
+      "golesVisitante": 2,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j01p2",
+      "jornada": 1,
+      "local": "alc",
+      "visitante": "basi",
+      "fecha": "2026-10-18T10:00",
+      "campo": "Polideportivo",
+      "golesLocal": 2,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j01p3",
+      "jornada": 1,
+      "local": "cat",
+      "visitante": "abl",
+      "fecha": "2026-10-18T11:00",
+      "campo": "Polideportivo",
+      "golesLocal": 1,
+      "golesVisitante": 4,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j01p4",
+      "jornada": 1,
+      "local": "gay",
+      "visitante": "mvc",
+      "fecha": "2026-10-18T12:00",
+      "campo": "Polideportivo",
+      "golesLocal": 3,
+      "golesVisitante": 2,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j01p5",
+      "jornada": 1,
+      "local": "q107",
+      "visitante": "mojo",
+      "fecha": "2026-10-18T13:00",
+      "campo": "Polideportivo",
+      "golesLocal": 1,
+      "golesVisitante": 4,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j02p1",
+      "jornada": 2,
+      "local": "mvc",
+      "visitante": "q107",
+      "fecha": "2026-10-25T10:00",
+      "campo": "IBM",
+      "golesLocal": 8,
+      "golesVisitante": 2,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j02p2",
+      "jornada": 2,
+      "local": "ceb",
+      "visitante": "mojo",
+      "fecha": "2026-10-25T11:00",
+      "campo": "IBM",
+      "golesLocal": 1,
+      "golesVisitante": 5,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j02p3",
+      "jornada": 2,
+      "local": "abl",
+      "visitante": "gay",
+      "fecha": "2026-10-25T12:00",
+      "campo": "IBM",
+      "golesLocal": 1,
+      "golesVisitante": 1,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j02p4",
+      "jornada": 2,
+      "local": "basi",
+      "visitante": "cat",
+      "fecha": "2026-10-25T13:00",
+      "campo": "Polideportivo",
+      "golesLocal": 6,
+      "golesVisitante": 1,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j02p5",
+      "jornada": 2,
+      "local": "pan",
+      "visitante": "alc",
+      "fecha": "2026-10-25T14:00",
+      "campo": "Polideportivo",
+      "golesLocal": 1,
+      "golesVisitante": 1,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j03p1",
+      "jornada": 3,
+      "local": "gay",
+      "visitante": "basi",
+      "fecha": "2026-11-08T09:00",
+      "campo": "Polideportivo",
+      "golesLocal": 2,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j03p2",
+      "jornada": 3,
+      "local": "cat",
+      "visitante": "pan",
+      "fecha": "2026-11-08T10:00",
+      "campo": "Polideportivo",
+      "golesLocal": 4,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j03p3",
+      "jornada": 3,
+      "local": "alc",
+      "visitante": "ceb",
+      "fecha": "2026-11-08T11:00",
+      "campo": "Polideportivo",
+      "golesLocal": 5,
+      "golesVisitante": 2,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j03p4",
+      "jornada": 3,
+      "local": "q107",
+      "visitante": "abl",
+      "fecha": "2026-11-08T12:00",
+      "campo": "Polideportivo",
+      "golesLocal": 0,
+      "golesVisitante": 8,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j03p5",
+      "jornada": 3,
+      "local": "mojo",
+      "visitante": "mvc",
+      "fecha": "2026-11-08T13:00",
+      "campo": "Polideportivo",
+      "golesLocal": 2,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j04p1",
+      "jornada": 4,
+      "local": "pan",
+      "visitante": "gay",
+      "fecha": "2026-11-15T09:00",
+      "campo": "IBM",
+      "golesLocal": 3,
+      "golesVisitante": 4,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j04p2",
+      "jornada": 4,
+      "local": "abl",
+      "visitante": "mojo",
+      "fecha": "2026-11-15T10:00",
+      "campo": "IBM",
+      "golesLocal": 1,
+      "golesVisitante": 0,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j04p3",
+      "jornada": 4,
+      "local": "basi",
+      "visitante": "q107",
+      "fecha": "2026-11-15T11:00",
+      "campo": "IBM",
+      "golesLocal": 9,
+      "golesVisitante": 0,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j04p4",
+      "jornada": 4,
+      "local": "ceb",
+      "visitante": "mvc",
+      "fecha": "2026-11-15T12:00",
+      "campo": "IBM",
+      "golesLocal": 2,
+      "golesVisitante": 7,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j04p5",
+      "jornada": 4,
+      "local": "alc",
+      "visitante": "cat",
+      "fecha": "2026-11-15",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "aplazado",
+      "noPresentado": null,
+      "fechaReprogramada": "2027-02-14T12:00"
+    },
+    {
+      "id": "j05p1",
+      "jornada": 5,
+      "local": "mvc",
+      "visitante": "abl",
+      "fecha": "2026-11-22T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": 0,
+      "golesVisitante": 5,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j05p2",
+      "jornada": 5,
+      "local": "gay",
+      "visitante": "alc",
+      "fecha": "2026-11-22T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": 3,
+      "golesVisitante": 1,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j05p3",
+      "jornada": 5,
+      "local": "q107",
+      "visitante": "pan",
+      "fecha": "2026-11-22T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": 4,
+      "golesVisitante": 4,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j05p4",
+      "jornada": 5,
+      "local": "mojo",
+      "visitante": "basi",
+      "fecha": "2026-11-22T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": 4,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j05p5",
+      "jornada": 5,
+      "local": "cat",
+      "visitante": "ceb",
+      "fecha": "2026-11-22T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": 3,
+      "golesVisitante": 0,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j06p1",
+      "jornada": 6,
+      "local": "ceb",
+      "visitante": "abl",
+      "fecha": "2026-11-29T09:00",
+      "campo": "IBM",
+      "golesLocal": 0,
+      "golesVisitante": 4,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j06p2",
+      "jornada": 6,
+      "local": "basi",
+      "visitante": "mvc",
+      "fecha": "2026-11-29T10:00",
+      "campo": "IBM",
+      "golesLocal": 3,
+      "golesVisitante": 0,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j06p3",
+      "jornada": 6,
+      "local": "pan",
+      "visitante": "mojo",
+      "fecha": "2026-11-29T11:00",
+      "campo": "IBM",
+      "golesLocal": 2,
+      "golesVisitante": 3,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j06p4",
+      "jornada": 6,
+      "local": "alc",
+      "visitante": "q107",
+      "fecha": "2026-11-29T12:00",
+      "campo": "IBM",
+      "golesLocal": 11,
+      "golesVisitante": 1,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j06p5",
+      "jornada": 6,
+      "local": "cat",
+      "visitante": "gay",
+      "fecha": "2026-11-29T13:00",
+      "campo": "IBM",
+      "golesLocal": 1,
+      "golesVisitante": 6,
+      "estado": "jugado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j07p1",
+      "jornada": 7,
+      "local": "q107",
+      "visitante": "cat",
+      "fecha": "2026-12-13T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j07p2",
+      "jornada": 7,
+      "local": "gay",
+      "visitante": "ceb",
+      "fecha": "2026-12-13T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j07p3",
+      "jornada": 7,
+      "local": "mojo",
+      "visitante": "alc",
+      "fecha": "2026-12-13T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j07p4",
+      "jornada": 7,
+      "local": "mvc",
+      "visitante": "pan",
+      "fecha": "2026-12-13T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j07p5",
+      "jornada": 7,
+      "local": "abl",
+      "visitante": "basi",
+      "fecha": "2026-12-13T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j08p1",
+      "jornada": 8,
+      "local": "alc",
+      "visitante": "mvc",
+      "fecha": "2026-12-20T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j08p2",
+      "jornada": 8,
+      "local": "pan",
+      "visitante": "abl",
+      "fecha": "2026-12-20T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j08p3",
+      "jornada": 8,
+      "local": "ceb",
+      "visitante": "basi",
+      "fecha": "2026-12-20T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j08p4",
+      "jornada": 8,
+      "local": "cat",
+      "visitante": "mojo",
+      "fecha": "2026-12-20T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j08p5",
+      "jornada": 8,
+      "local": "gay",
+      "visitante": "q107",
+      "fecha": "2026-12-20T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j09p1",
+      "jornada": 9,
+      "local": "abl",
+      "visitante": "alc",
+      "fecha": "2027-01-10T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j09p2",
+      "jornada": 9,
+      "local": "mojo",
+      "visitante": "gay",
+      "fecha": "2027-01-10T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j09p3",
+      "jornada": 9,
+      "local": "mvc",
+      "visitante": "cat",
+      "fecha": "2027-01-10T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j09p4",
+      "jornada": 9,
+      "local": "q107",
+      "visitante": "ceb",
+      "fecha": "2027-01-10T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j09p5",
+      "jornada": 9,
+      "local": "basi",
+      "visitante": "pan",
+      "fecha": "2027-01-10T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j10p1",
+      "jornada": 10,
+      "local": "mojo",
+      "visitante": "q107",
+      "fecha": "2027-01-17T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j10p2",
+      "jornada": 10,
+      "local": "basi",
+      "visitante": "alc",
+      "fecha": "2027-01-17T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j10p3",
+      "jornada": 10,
+      "local": "abl",
+      "visitante": "cat",
+      "fecha": "2027-01-17T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j10p4",
+      "jornada": 10,
+      "local": "mvc",
+      "visitante": "gay",
+      "fecha": "2027-01-17T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j10p5",
+      "jornada": 10,
+      "local": "ceb",
+      "visitante": "pan",
+      "fecha": "2027-01-17T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j11p1",
+      "jornada": 11,
+      "local": "mojo",
+      "visitante": "ceb",
+      "fecha": "2027-01-24T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j11p2",
+      "jornada": 11,
+      "local": "q107",
+      "visitante": "mvc",
+      "fecha": "2027-01-24T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j11p3",
+      "jornada": 11,
+      "local": "gay",
+      "visitante": "abl",
+      "fecha": "2027-01-24T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j11p4",
+      "jornada": 11,
+      "local": "cat",
+      "visitante": "basi",
+      "fecha": "2027-01-24T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j11p5",
+      "jornada": 11,
+      "local": "alc",
+      "visitante": "pan",
+      "fecha": "2027-01-24T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j12p1",
+      "jornada": 12,
+      "local": "pan",
+      "visitante": "cat",
+      "fecha": "2027-01-31T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j12p2",
+      "jornada": 12,
+      "local": "ceb",
+      "visitante": "alc",
+      "fecha": "2027-01-31T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j12p3",
+      "jornada": 12,
+      "local": "basi",
+      "visitante": "gay",
+      "fecha": "2027-01-31T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j12p4",
+      "jornada": 12,
+      "local": "abl",
+      "visitante": "q107",
+      "fecha": "2027-01-31T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j12p5",
+      "jornada": 12,
+      "local": "mvc",
+      "visitante": "mojo",
+      "fecha": "2027-01-31T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j13p1",
+      "jornada": 13,
+      "local": "q107",
+      "visitante": "basi",
+      "fecha": "2027-02-07T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j13p2",
+      "jornada": 13,
+      "local": "mojo",
+      "visitante": "abl",
+      "fecha": "2027-02-07T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j13p3",
+      "jornada": 13,
+      "local": "mvc",
+      "visitante": "ceb",
+      "fecha": "2027-02-07T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j13p4",
+      "jornada": 13,
+      "local": "gay",
+      "visitante": "pan",
+      "fecha": "2027-02-07T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j13p5",
+      "jornada": 13,
+      "local": "cat",
+      "visitante": "alc",
+      "fecha": "2027-02-07T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j14p1",
+      "jornada": 14,
+      "local": "basi",
+      "visitante": "mojo",
+      "fecha": "2027-02-21T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j14p2",
+      "jornada": 14,
+      "local": "alc",
+      "visitante": "gay",
+      "fecha": "2027-02-21T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j14p3",
+      "jornada": 14,
+      "local": "pan",
+      "visitante": "q107",
+      "fecha": "2027-02-21T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j14p4",
+      "jornada": 14,
+      "local": "ceb",
+      "visitante": "cat",
+      "fecha": "2027-02-21T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j14p5",
+      "jornada": 14,
+      "local": "abl",
+      "visitante": "mvc",
+      "fecha": "2027-02-21T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j15p1",
+      "jornada": 15,
+      "local": "gay",
+      "visitante": "cat",
+      "fecha": "2027-02-28T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j15p2",
+      "jornada": 15,
+      "local": "mvc",
+      "visitante": "basi",
+      "fecha": "2027-02-28T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j15p3",
+      "jornada": 15,
+      "local": "mojo",
+      "visitante": "pan",
+      "fecha": "2027-02-28T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j15p4",
+      "jornada": 15,
+      "local": "q107",
+      "visitante": "alc",
+      "fecha": "2027-02-28T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j15p5",
+      "jornada": 15,
+      "local": "abl",
+      "visitante": "ceb",
+      "fecha": "2027-02-28T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j16p1",
+      "jornada": 16,
+      "local": "ceb",
+      "visitante": "gay",
+      "fecha": "2027-03-07T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j16p2",
+      "jornada": 16,
+      "local": "cat",
+      "visitante": "q107",
+      "fecha": "2027-03-07T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j16p3",
+      "jornada": 16,
+      "local": "alc",
+      "visitante": "mojo",
+      "fecha": "2027-03-07T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j16p4",
+      "jornada": 16,
+      "local": "pan",
+      "visitante": "mvc",
+      "fecha": "2027-03-07T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j16p5",
+      "jornada": 16,
+      "local": "basi",
+      "visitante": "abl",
+      "fecha": "2027-03-07T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j17p1",
+      "jornada": 17,
+      "local": "abl",
+      "visitante": "pan",
+      "fecha": "2027-03-14T09:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j17p2",
+      "jornada": 17,
+      "local": "basi",
+      "visitante": "ceb",
+      "fecha": "2027-03-14T10:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j17p3",
+      "jornada": 17,
+      "local": "mvc",
+      "visitante": "alc",
+      "fecha": "2027-03-14T11:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j17p4",
+      "jornada": 17,
+      "local": "mojo",
+      "visitante": "cat",
+      "fecha": "2027-03-14T12:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j17p5",
+      "jornada": 17,
+      "local": "q107",
+      "visitante": "gay",
+      "fecha": "2027-03-14T13:00",
+      "campo": "Rosa Jardón",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j18p1",
+      "jornada": 18,
+      "local": "cat",
+      "visitante": "mvc",
+      "fecha": "2027-04-04T09:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j18p2",
+      "jornada": 18,
+      "local": "gay",
+      "visitante": "mojo",
+      "fecha": "2027-04-04T10:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j18p3",
+      "jornada": 18,
+      "local": "ceb",
+      "visitante": "q107",
+      "fecha": "2027-04-04T11:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j18p4",
+      "jornada": 18,
+      "local": "alc",
+      "visitante": "abl",
+      "fecha": "2027-04-04T12:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    },
+    {
+      "id": "j18p5",
+      "jornada": 18,
+      "local": "pan",
+      "visitante": "basi",
+      "fecha": "2027-04-04T13:00",
+      "campo": "IBM",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "estado": "programado",
+      "noPresentado": null,
+      "fechaReprogramada": null
+    }
   ],
-  // Plantilla de Gayolas. "Panadero" y "Pana" son personas distintas. activo: false = no aparece en convocatorias ni participantes.
-  jugadores: [
-    { id: "p01", nombre: "Capi", activo: true },
-    { id: "p02", nombre: "Edu", activo: true },
-    { id: "p03", nombre: "Dani", activo: true },
-    { id: "p04", nombre: "Ignacio", activo: true },
-    { id: "p05", nombre: "Pepe", activo: true },
-    { id: "p06", nombre: "Panadero", activo: true },
-    { id: "p07", nombre: "Pana", activo: true },
-    { id: "p08", nombre: "Rubén", activo: true },
-    { id: "p09", nombre: "Guille", activo: true },
-    { id: "p10", nombre: "José", activo: true },
-    { id: "p11", nombre: "Jorge", activo: true },
-    { id: "p12", nombre: "Carlos", activo: true },
-    { id: "p13", nombre: "Bustos", activo: true },
+  "jugadores": [
+    {
+      "id": "p01",
+      "nombre": "Capi",
+      "activo": true
+    },
+    {
+      "id": "p02",
+      "nombre": "Edu",
+      "activo": true
+    },
+    {
+      "id": "p03",
+      "nombre": "Dani",
+      "activo": true
+    },
+    {
+      "id": "p04",
+      "nombre": "Ignacio",
+      "activo": true
+    },
+    {
+      "id": "p05",
+      "nombre": "Pepe",
+      "activo": true
+    },
+    {
+      "id": "p06",
+      "nombre": "Panadero",
+      "activo": true
+    },
+    {
+      "id": "p07",
+      "nombre": "Pana",
+      "activo": true
+    },
+    {
+      "id": "p08",
+      "nombre": "Rubén",
+      "activo": true
+    },
+    {
+      "id": "p09",
+      "nombre": "Guille",
+      "activo": true
+    },
+    {
+      "id": "p10",
+      "nombre": "José",
+      "activo": true
+    },
+    {
+      "id": "p11",
+      "nombre": "Jorge",
+      "activo": true
+    },
+    {
+      "id": "p12",
+      "nombre": "Carlos",
+      "activo": true
+    },
+    {
+      "id": "p13",
+      "nombre": "Bustos",
+      "activo": true
+    },
+    {
+      "id": "pmxakilahmspb",
+      "nombre": "Edu Cela",
+      "activo": true
+    },
+    {
+      "id": "pmxakirjwhesc",
+      "nombre": "Gusa",
+      "activo": true
+    }
   ],
-  // Detalle de los partidos de Gayolas, por id de partido. Ejemplo de estructura:
-  // "j07p2": {
-  //   participantes: ["p01", "p02"],                 // ids de jugadores que jugaron
-  //   goles: [{ id: "g1", equipo: "gay" | "rival", parte: 1 | 2 | null, minuto: 12 | null,
-  //             goleador: "p01" | "desconocido" | "pp", asistente: "p02" | "desconocido" | "sin" }],
-  //   descanso: { local: 1, visitante: 0 } | null,     // solo se usa si no se puede calcular con los goles
-  //   arbitro: "Texto libre",
-  //   canas: ["p03"],                                   // quién pagó las cañas
-  //   expulsiones: ["p05"],                             // jugadores de Gayolas expulsados
-  //   convocatoria: { "p01": { estado: "convocado" | "baja" | "sin", motivo: "Lesión" | "Viaje" | "Otro" | null, nota: "" } }
-  // }
-  detalleGayolas: {},
-  // Ajustes manuales de puntos (sanciones). Ejemplo: { id: "a1", equipo: "q107", puntos: -3, motivo: "Alineación indebida" }
-  ajustesPuntos: [],
+  "detalleGayolas": {
+    "j18p2": {
+      "participantes": null,
+      "goles": [],
+      "descanso": null,
+      "arbitro": "",
+      "canas": [],
+      "expulsiones": [],
+      "convocatoria": {}
+    },
+    "j01p4": {
+      "participantes": null,
+      "goles": [],
+      "descanso": null,
+      "arbitro": "",
+      "canas": [],
+      "expulsiones": [],
+      "convocatoria": {}
+    },
+    "j06p5": {
+      "participantes": [
+        "p01",
+        "p03",
+        "p05",
+        "p06",
+        "p08",
+        "p11",
+        "pmxakilahmspb",
+        "pmxakirjwhesc"
+      ],
+      "goles": [
+        {
+          "id": "gmx9jma4vej6u",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p05",
+          "asistente": "sin"
+        },
+        {
+          "id": "gmx9jmxm7zz96",
+          "equipo": "rival",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "desconocido",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxaahc85b97k",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p05",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxaahfbvr399",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "pmxakilahmspb",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxaai2xv7g0w",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p06",
+          "asistente": "sin"
+        },
+        {
+          "id": "gmxaki3lhcjoj",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p03",
+          "asistente": "sin"
+        }
+      ],
+      "descanso": null,
+      "arbitro": "Miguel",
+      "canas": [
+        "p02"
+      ],
+      "expulsiones": [],
+      "convocatoria": {}
+    },
+    "j05p2": {
+      "participantes": [],
+      "goles": [],
+      "descanso": null,
+      "arbitro": "",
+      "canas": [],
+      "expulsiones": [],
+      "convocatoria": {}
+    },
+    "j07p2": {
+      "participantes": null,
+      "goles": [],
+      "descanso": null,
+      "arbitro": "",
+      "canas": [],
+      "expulsiones": [],
+      "convocatoria": {
+        "p01": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        },
+        "p02": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        },
+        "p03": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        },
+        "p04": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        },
+        "p05": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        },
+        "p06": {
+          "estado": "convocado",
+          "motivo": null,
+          "nota": ""
+        }
+      }
+    },
+    "j03p1": {
+      "participantes": [
+        "p01",
+        "p02",
+        "p04",
+        "p05",
+        "p10",
+        "p12",
+        "p13",
+        "pmxakirjwhesc"
+      ],
+      "goles": [
+        {
+          "id": "gmxakm1u3b86q",
+          "equipo": "rival",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "desconocido",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxakm7g690rm",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p02",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxakmhijdb4s",
+          "equipo": "rival",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "desconocido",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxakmcmgjwh5",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p02",
+          "asistente": "desconocido"
+        }
+      ],
+      "descanso": {
+        "local": 1,
+        "visitante": 1
+      },
+      "arbitro": "",
+      "canas": [],
+      "expulsiones": [],
+      "convocatoria": {}
+    }
+  },
+  "ajustesPuntos": []
 };
 /* @@DATOS_INICIALES_FIN@@ */
 
@@ -1680,7 +3026,7 @@ const datosDelArchivo = () => normalizarDatos(clonar(DATOS_INICIALES));
  * CARGA. En localStorage se guarda { base, cambios, datos }:
  *  - base: fecha («actualizado») de los datos de archivo de los que parten los de este móvil;
  *  - cambios: si se han tocado datos en este móvil desde entonces.
- * Si se abre un gayolas.html con datos más nuevos que la base: sin cambios propios se cargan
+ * Si se abre un app.html con datos más nuevos que la base: sin cambios propios se cargan
  * directamente; con cambios propios se pregunta al arrancar (archivoPendiente).
  */
 let almacen = { base: FECHA_ARCHIVO, cambios: false };
@@ -2642,7 +3988,7 @@ function abrirAjustes() {
       <button class="tap" data-action="equipos">${ic("edit")}<span><strong>Equipos</strong><small>Editar el nombre y la abreviatura de cada equipo</small></span></button>
       <button class="tap" data-action="campos">${ic("pin")}<span><strong>Campos</strong><small>Añadir o editar los campos y su abreviatura</small></span></button>
       <button class="tap" data-action="ajustes-puntos">${ic("warn")}<span><strong>Ajustes de puntos</strong><small>Sanciones o puntos extra de un equipo${datos.ajustesPuntos.length ? ` (${datos.ajustesPuntos.length})` : ""}</small></span></button>
-      <button class="tap" data-action="compartir-app">${ic("shirt")}<span><strong>Compartir app actualizada</strong><small>Crea un gayolas.html nuevo con todos los datos de este móvil, para enviarlo al equipo</small></span></button>
+      <button class="tap" data-action="compartir-app">${ic("shirt")}<span><strong>Compartir app actualizada</strong><small>Crea un app.html nuevo con todos los datos de este móvil, para enviarlo al equipo</small></span></button>
       <button class="tap" data-action="exportar">${ic("download")}<span><strong>Exportar datos</strong><small>Compartir, descargar o copiar todos los datos</small></span></button>
       <button class="tap" data-action="importar">${ic("upload")}<span><strong>Importar datos</strong><small>Desde un archivo .json o pegando los datos copiados</small></span></button>
       <button class="tap peligro" data-action="restablecer">${ic("restore")}<span><strong>Restablecer datos originales</strong><small>Vuelve a los datos que trae este archivo y borra lo guardado en este móvil</small></span></button></div>
@@ -2658,7 +4004,7 @@ function fmtInstante(iso) {
   return fmtFecha(`${p.y}-${dos(p.mo)}-${dos(p.d)}T${dos(p.h)}:${dos(p.mi)}`);
 }
 
-/** Genera un gayolas.html completo con los datos actuales escritos en DATOS_INICIALES. */
+/** Genera un app.html completo con los datos actuales escritos en DATOS_INICIALES. */
 function generarHtml(fecha) {
   if (!PLANTILLA || !PLANTILLA.script || !PLANTILLA.estilos) throw new Error("no se ha podido leer la página");
   const ini = "/* @@DATOS_INICIALES_" + "INICIO@@ */", fin = "/* @@DATOS_INICIALES_" + "FIN@@ */";
@@ -2686,9 +4032,12 @@ ${PLANTILLA.cuerpo.join("\n\n")}
 `;
 }
 
-/** Ajustes › Compartir app actualizada: un gayolas.html nuevo que ya lleva los datos de este móvil. */
+/** Nombre del archivo que se genera al compartir la app (el mismo que se sube a GitHub, para sustituir al anterior). */
+const NOMBRE_ARCHIVO_APP = "app.html";
+
+/** Ajustes › Compartir app actualizada: un app.html nuevo que ya lleva los datos de este móvil. */
 function abrirCompartirApp() {
-  const compartir = puedeCompartirArchivo("gayolas.html", "text/html");
+  const compartir = puedeCompartirArchivo(NOMBRE_ARCHIVO_APP, "text/html");
   const hecho = (fecha, msg) => {
     datos.actualizado = fecha;
     almacen = { base: fecha, cambios: false };   // este móvil queda igual que el archivo generado
@@ -2698,30 +4047,30 @@ function abrirCompartirApp() {
   const generar = () => { const fecha = new Date().toISOString(); return { fecha, html: generarHtml(fecha) }; };
   abrirOverlay({
     tipo: "sheet", titulo: "Compartir app actualizada",
-    contenido: () => `<p>Se crea un <b>gayolas.html</b> nuevo que ya lleva dentro todos los datos de este móvil: resultados, fichas de Gayolas, convocatorias, jugadores y ajustes de puntos.</p>
+    contenido: () => `<p>Se crea un <b>${NOMBRE_ARCHIVO_APP}</b> nuevo que ya lleva dentro todos los datos de este móvil: resultados, fichas de Gayolas, convocatorias, jugadores y ajustes de puntos.</p>
       <ul class="nota" style="padding-left:20px;margin:0">
         <li>Quien no tenía la app la abre y ve todo, sin importar nada.</li>
         <li>Quien ya la tenía recibe los datos nuevos al abrirlo; si había cambiado algo en su móvil, se le pregunta antes.</li></ul>
       <div class="lista-acc" style="margin-top:8px">
         ${compartir ? `<button class="tap" data-action="app-compartir">${ic("upload")}<span><strong>Enviar por WhatsApp u otra app</strong><small>Abre el menú de compartir del móvil</small></span></button>` : ""}
-        <button class="tap" data-action="app-descargar">${ic("download")}<span><strong>Guardar gayolas.html</strong><small>Después envíalo desde Descargas o Archivos</small></span></button></div>
+        <button class="tap" data-action="app-descargar">${ic("download")}<span><strong>Guardar ${NOMBRE_ARCHIVO_APP}</strong><small>Después envíalo desde Descargas o Archivos</small></span></button></div>
       <p class="nota">Pide que lo abran con Chrome (Archivos › mantener pulsado › Abrir con › Chrome).</p>`,
     acciones: {
       "app-compartir": async () => {
         let g;
         try { g = generar(); } catch (e) { avisar("No se ha podido crear el archivo: " + e.message); return; }
         try {
-          await navigator.share({ files: [new File([g.html], "gayolas.html", { type: "text/html" })], title: "Liga Municipal Chamartín" });
+          await navigator.share({ files: [new File([g.html], NOMBRE_ARCHIVO_APP, { type: "text/html" })], title: "Liga Municipal Chamartín" });
           hecho(g.fecha, "App actualizada compartida");
-        } catch (e) { if (!e || e.name !== "AbortError") avisar("No se ha podido compartir: usa «Guardar gayolas.html»"); }
+        } catch (e) { if (!e || e.name !== "AbortError") avisar(`No se ha podido compartir: usa «Guardar ${NOMBRE_ARCHIVO_APP}»`); }
       },
       "app-descargar": async () => {
         let g;
         try { g = generar(); } catch (e) { avisar("No se ha podido crear el archivo: " + e.message); return; }
         if (descargasClaude) {
           try {
-            const r = await descargasClaude.save({ filename: "gayolas.html", data: g.html });
-            if (r && r.status === "saved") hecho(g.fecha, "gayolas.html guardado");
+            const r = await descargasClaude.save({ filename: NOMBRE_ARCHIVO_APP, data: g.html });
+            if (r && r.status === "saved") hecho(g.fecha, `${NOMBRE_ARCHIVO_APP} guardado`);
           } catch (e) {
             const c = e && e.code;
             if (c === "declined") return;
@@ -2732,10 +4081,10 @@ function abrirCompartirApp() {
         try {
           const url = URL.createObjectURL(new Blob([g.html], { type: "text/html" }));
           const el = document.createElement("a");
-          el.href = url; el.download = "gayolas.html";
+          el.href = url; el.download = NOMBRE_ARCHIVO_APP;
           document.body.appendChild(el); el.click(); el.remove();
           setTimeout(() => URL.revokeObjectURL(url), 5000);
-          hecho(g.fecha, "Descarga iniciada: envía gayolas.html desde Descargas");
+          hecho(g.fecha, `Descarga iniciada: ${NOMBRE_ARCHIVO_APP} está en Descargas`);
         } catch (e) { avisar("No se ha podido guardar el archivo"); }
       },
     },
@@ -3532,7 +4881,7 @@ window.addEventListener("pagehide", () => { if (temporizadorGuardado) guardar(tr
   } catch (e) {
     // Si algo falla al arrancar, se explica en pantalla en lugar de dejarla en blanco.
     $("#vista").innerHTML = `<section class="card sec sin-js"><h2 class="sec__title">${ic("warn")} La app no ha podido arrancar en este visor</h2>
-      <p>Ábrela con <b>Chrome</b> (Archivos › mantén pulsado gayolas.html › Abrir con › Chrome) o con el enlace de la app.</p>
+      <p>Ábrela con <b>Chrome</b> (Archivos › mantén pulsado app.html › Abrir con › Chrome) o con el enlace de la app.</p>
       <p class="nota">Detalle técnico: ${esc(e && e.message ? e.message : e)}</p></section>`;
   }
 })();
