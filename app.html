@@ -1061,58 +1061,75 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .eq-grupo { margin-top: 12px; }
 .eq-grupo__t { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 6px 0; font-size: 16px; font-weight: 800; color: var(--color-brand); border-bottom: 2px solid var(--color-brand-tint); }
 .eq-grupo__t small { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--grey-ink); white-space: nowrap; }
+
+/* Publicar en GitHub */
+.gh-ayuda { margin: 4px 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--color-surface); font-size: 14px; }
+.gh-ayuda summary { min-height: 40px; display: flex; align-items: center; font-weight: 700; color: var(--color-brand); cursor: pointer; }
+.gh-ayuda ol { margin: 4px 0 4px; padding-left: 20px; line-height: 1.45; }
+.gh-ayuda li + li { margin-top: 4px; }
+.gh-ayuda a { color: var(--color-brand); font-weight: 700; }
+.gh-ayuda code { font-size: 13px; background: var(--color-bg); padding: 1px 4px; border-radius: 4px; }
+.gh-nota { display: flex; gap: 6px; align-items: flex-start; }
+.gh-nota .ic { flex: none; margin-top: 3px; }
+.aviso-gh { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4;
+  background: var(--draw-tint); color: var(--draw-ink); border: 1px solid #e8c15a; }
+.aviso-gh > .ic { flex: none; margin-top: 2px; }
+.aviso-gh--error { background: #fdecec; color: #8f1d1d; border-color: #f1b5b5; }
+.aviso-gh__acc { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
+<!-- Iconos SVG (sin recursos externos) -->
 <svg id="app-iconos" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"></path></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"></path><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"></path></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"></path><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"></path></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"></path></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"></path><path d="M13.5 6.5l4 4"></path></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"></path></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></symbol>
-  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"></circle><path d="M8.5 9H21v4.5h-6.6"></path><circle cx="8.5" cy="14.5" r="1.4"></circle><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"></path></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"></path><circle cx="12" cy="12" r="3.2"></circle></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"></path></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"></path></symbol>
-  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"></path><path d="M4.5 4.5V9H9"></path></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"></path></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"></path></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"></path></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"></path></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></symbol>
-  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"></rect><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"></rect><path d="M10 7.25h4M10 16.75h4"></path></symbol>
-<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"></rect></symbol>
-<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"></path></symbol>
-<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"></path><rect x="10" y="9.8" width="4" height="4.4" rx="1"></rect></symbol>
-<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"></path></symbol>
-<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"></path><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"></path></symbol>
-<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"></path><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"></path><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"></path><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"></circle><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"></circle><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"></ellipse><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"></path><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"></path><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"></path><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"></path><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"></path></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"></circle><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"></path></symbol>
-<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"></circle><circle cx="6.4" cy="16.4" r="3.4"></circle><circle cx="17.6" cy="16.4" r="3.4"></circle></symbol>
-<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"></path><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"></path><path d="M8 3.5v2.5M12 3.5v2.5"></path></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.1"></path></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h5v-6h4v6h5V9.5"></path></symbol>
-  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"></path><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"></path><path d="M8.5 12.5v5M11.5 12.5v5"></path></symbol>
-  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"></circle><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"></path><path d="M15.5 4.8L19.5 8.5 15.6 12"></path></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"></path></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-6.6"/><circle cx="8.5" cy="14.5" r="1.4"/><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"/><path d="M10 7.25h4M10 16.75h4"/></symbol>
+<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
+<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"/><rect x="10" y="9.8" width="4" height="4.4" rx="1"/></symbol>
+<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
+<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"/><circle cx="6.4" cy="16.4" r="3.4"/><circle cx="17.6" cy="16.4" r="3.4"/></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
+  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"/><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"/><path d="M15.5 4.8L19.5 8.5 15.6 12"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
 </svg>
 
 <header class="appbar" id="app-barra">
   <div class="appbar__inner" id="appbar-inner">
-    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
     <button class="appbar__edicion tap" data-action="ajustes" aria-label="Modo edición activado. Abrir ajustes"><svg class="ic ic--xs" aria-hidden="true"><use href="#i-edit"></use></svg> Edición</button>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
@@ -1142,10 +1159,8 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 </nav>
 
 <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
-
-<input type="file" id="input-importar" accept=".json,application/json" hidden="">
-
-<input type="file" id="input-web" hidden="">
+<input type="file" id="input-importar" accept=".json,application/json" hidden>
+<input type="file" id="input-web" hidden>
 
 <script id="app-script">
 "use strict";
@@ -9349,6 +9364,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
+const VERSION_APP = "2026-12-08T20:10Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -10994,6 +11010,7 @@ function abrirAjustes() {
       <button class="tap" data-action="equipos">${ic("edit")}<span><strong>Equipos</strong><small>Editar el nombre y la abreviatura de cada equipo, por grupos</small></span></button>
       <button class="tap" data-action="campos">${ic("pin")}<span><strong>Campos</strong><small>Añadir o editar los campos y su abreviatura</small></span></button>
       <button class="tap" data-action="ajustes-puntos">${ic("warn")}<span><strong>Ajustes de puntos</strong><small>Sanciones o puntos extra de un equipo${datos.ajustesPuntos.length ? ` (${datos.ajustesPuntos.length})` : ""}</small></span></button>
+      <button class="tap" data-action="publicar-github">${ic("upload")}<span><strong>Publicar en GitHub</strong><small>${leerGithub() ? `Sube la app con los datos de este móvil a ${esc(leerGithub().repo)}` : "Sube la app con los datos de este móvil directamente a la web (la primera vez pide un token)"}</small></span></button>
       <button class="tap" data-action="compartir-app">${ic("shirt")}<span><strong>Compartir app actualizada</strong><small>Crea un app.html nuevo con todos los datos de este móvil, para enviarlo al equipo</small></span></button>
       ` : ""}<button class="tap" data-action="exportar">${ic("download")}<span><strong>Exportar datos</strong><small>Compartir, descargar o copiar todos los datos</small></span></button>
       ${modoEdicion ? `<button class="tap" data-action="importar">${ic("upload")}<span><strong>Importar datos</strong><small>Desde un archivo .json o pegando los datos copiados</small></span></button>
@@ -11740,6 +11757,186 @@ function abrirRevisionWeb(web) {
 }
 
 /* =====================================================================
+   9 ter. PUBLICAR EN GITHUB — sube el app.html con los datos de este móvil
+   al repositorio de la web (GitHub Pages), sin descargar ni subir a mano.
+   Usa un token de GitHub que se guarda SOLO en este dispositivo: nunca va
+   dentro del app.html que se genera ni en los datos exportados.
+   ===================================================================== */
+const CLAVE_GITHUB = "ligaChamartin.gayolas.github";   // { repo: "usuario/repositorio", ruta: "app.html", token }
+const API_GITHUB = "https://api.github.com";
+
+/** Repositorio y archivo por defecto: los de la propia web si se abre desde GitHub Pages (usuario.github.io/Repo/archivo.html). */
+function githubPorDefecto() {
+  let repo = "gurbin11/Gayolas", ruta = NOMBRE_ARCHIVO_APP;
+  try {
+    const h = location.hostname.toLowerCase(), partes = location.pathname.split("/").filter(Boolean);
+    if (h.endsWith(".github.io") && partes.length >= 1) {
+      repo = h.slice(0, -".github.io".length) + "/" + decodeURIComponent(partes[0]);
+      ruta = partes.length > 1 ? partes.slice(1).map(decodeURIComponent).join("/") : "index.html";
+    }
+  } catch (e) { /* sin dirección: se quedan los de siempre */ }
+  return { repo, ruta, token: "" };
+}
+function leerGithub() {
+  try { const g = JSON.parse(localStorage.getItem(CLAVE_GITHUB) || "null"); if (g && g.token) return g; } catch (e) { /* nada guardado */ }
+  return null;
+}
+function guardarGithub(g) { try { localStorage.setItem(CLAVE_GITHUB, JSON.stringify(g)); return true; } catch (e) { return false; } }
+function olvidarGithub() { try { localStorage.removeItem(CLAVE_GITHUB); } catch (e) { /* nada */ } }
+
+/** Texto (UTF-8) a base64, por trozos para no desbordar la pila con archivos grandes. */
+function aBase64(texto) {
+  const bytes = new TextEncoder().encode(texto);
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+const rutaApi = g => `${API_GITHUB}/repos/${g.repo.split("/").map(encodeURIComponent).join("/")}/contents/${g.ruta.split("/").map(encodeURIComponent).join("/")}`;
+
+/** Llamada a la API de GitHub. Devuelve la respuesta; los errores de red se convierten en un mensaje claro. */
+async function pedirGithub(g, opciones = {}, aceptar = "application/vnd.github+json") {
+  let r;
+  try {
+    r = await fetch(rutaApi(g), {
+      ...opciones, cache: "no-store",
+      headers: { Accept: aceptar, Authorization: "Bearer " + g.token, "X-GitHub-Api-Version": "2022-11-28", ...(opciones.body ? { "Content-Type": "application/json" } : {}) },
+    });
+  } catch (e) { throw new Error("No hay conexión con GitHub. Comprueba internet y vuelve a intentarlo."); }
+  return r;
+}
+async function errorGithub(r) {
+  let m = "";
+  try { m = (await r.json()).message || ""; } catch (e) { /* sin cuerpo */ }
+  if (r.status === 401) return "GitHub no acepta el token: puede estar mal copiado o haber caducado. Pon uno nuevo.";
+  if (r.status === 403 || r.status === 404) return "El token no tiene permiso para escribir en ese repositorio (o el repositorio no existe). Revisa que tenga «Contents: Read and write» sobre él.";
+  if (r.status === 409) return "Alguien ha subido otra versión justo ahora. Vuelve a intentarlo.";
+  if (r.status === 422) return "GitHub no ha aceptado el archivo" + (m ? `: ${m}` : ".");
+  return `GitHub ha respondido con un error (${r.status})${m ? `: ${m}` : ""}.`;
+}
+
+/** Fecha de los datos y versión de la app que hay ahora en GitHub (para no pisar nada más nuevo). */
+function infoDeHtml(texto) {
+  const i = texto.indexOf("const DATOS_INICIALES");
+  const act = i >= 0 ? /actualizado"?\s*:\s*"([^"]+)"/.exec(texto.slice(i, i + 4000)) : null;
+  const ver = /const VERSION_APP = "([^"]*)"/.exec(texto);
+  return { actualizado: act ? act[1] : null, version: ver && !ver[1].startsWith("@@") ? ver[1] : "" };
+}
+
+/** Ajustes › Publicar en GitHub. */
+function abrirPublicarGithub() {
+  const def = githubPorDefecto();
+  let g = leerGithub();
+  const st = { editar: !g, borrador: { ...(g || def), token: "" }, error: "", ocupado: false, aviso: null };
+  const marcarPublicado = fecha => {
+    datos.actualizado = fecha;
+    almacen = { base: fecha, cambios: false };   // este móvil queda igual que lo publicado
+    guardar(true);
+  };
+  const publicar = async (forzar) => {
+    if (st.ocupado) return;
+    st.ocupado = true; st.error = ""; st.aviso = null; o.pintar();
+    try {
+      // 1. Lo que hay ahora en GitHub: su identificador (sha) y su contenido
+      const meta = await pedirGithub(g);
+      let sha = null, remoto = null;
+      if (meta.status === 200) {
+        sha = (await meta.json()).sha;
+        const raw = await pedirGithub(g, {}, "application/vnd.github.raw+json");
+        if (raw.ok) remoto = infoDeHtml(await raw.text());
+      } else if (meta.status !== 404) throw new Error(await errorGithub(meta));
+      // 2. No pisar una app más nueva (cambios de diseño) ni datos publicados después de los de este móvil
+      if (remoto && remoto.version && VERSION_APP && remoto.version > VERSION_APP) {
+        st.aviso = { tipo: "version" }; return;
+      }
+      const base = Date.parse(almacen.base || ""), remota = Date.parse((remoto && remoto.actualizado) || "");
+      if (!forzar && Number.isFinite(remota) && (!Number.isFinite(base) || remota > base + 1000)) {
+        st.aviso = { tipo: "datos", fecha: remoto.actualizado }; return;
+      }
+      // 3. Subir el app.html nuevo
+      const fecha = new Date().toISOString();
+      const html = generarHtml(fecha);
+      const r = await pedirGithub(g, { method: "PUT", body: JSON.stringify({
+        message: `Datos actualizados desde la app (${fmtInstante(fecha)})`, content: aBase64(html), ...(sha ? { sha } : {}),
+      }) });
+      if (!r.ok) throw new Error(await errorGithub(r));
+      marcarPublicado(fecha);
+      st.cerrado = true;
+      cerrarTodo(() => avisar("Publicado en GitHub. La web se actualiza en 1 o 2 minutos"));
+    } catch (e) {
+      st.error = e && e.message ? e.message : "No se ha podido publicar.";
+    } finally {
+      st.ocupado = false;
+      if (!st.cerrado) o.pintar();
+    }
+  };
+  const ayuda = `<details class="gh-ayuda"><summary>Cómo conseguir el token (una sola vez)</summary>
+      <ol>
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com › Settings › Developer settings › Fine-grained tokens › Generate new token</a> con tu cuenta.</li>
+        <li>Ponle un nombre («App Gayolas») y la caducidad que quieras.</li>
+        <li><b>Repository access</b>: <i>Only select repositories</i> y elige solo el repositorio de la app.</li>
+        <li><b>Permissions › Repository permissions › Contents</b>: <i>Read and write</i>.</li>
+        <li>Pulsa <b>Generate token</b>, cópialo (empieza por <code>github_pat_</code>) y pégalo aquí.</li>
+      </ol></details>`;
+  const pie = () => st.editar
+    ? `<button class="btn btn--text tap" data-action="${g ? "gh-volver" : "ov-cerrar"}">Cancelar</button><button class="btn btn--primary tap" data-action="gh-guardar">${ic("check")} Guardar en este móvil</button>`
+    : `<button class="btn btn--text tap" data-action="ov-cerrar">Cerrar</button><button class="btn btn--primary tap" data-action="gh-publicar" ${st.ocupado || (st.aviso && st.aviso.tipo === "version") ? "disabled" : ""}>${ic("upload")} ${st.ocupado ? "Publicando…" : "Publicar ahora"}</button>`;
+  const contenido = () => {
+    if (st.editar) {
+      const b = st.borrador;
+      return `<p>Sube la app con los datos de este móvil directamente al repositorio de la web: todos verán los cambios al abrir el enlace.</p>
+        <label class="campo">Repositorio (usuario/repositorio)<input class="input" type="text" data-k="repo" value="${esc(b.repo)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="campo">Archivo<input class="input" type="text" data-k="ruta" value="${esc(b.ruta)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="campo">Token de GitHub<input class="input" type="password" data-k="token" value="" placeholder="${g ? "Vacío: se sigue usando el actual" : "github_pat_…"}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        ${ayuda}
+        <p class="nota gh-nota">${ic("lock", "ic--xs")} El token se guarda solo en este móvil: no va dentro de la app que se publica ni en los datos exportados. Quien lo tenga puede cambiar ese repositorio, así que no lo compartas.</p>
+        <p class="error" role="alert">${esc(st.error)}</p>`;
+    }
+    const av = st.aviso;
+    const avisoHtml = !av ? "" : av.tipo === "version"
+      ? `<div class="aviso-gh aviso-gh--error" role="alert">${ic("warn")}<div><b>En GitHub hay una versión más nueva de la app.</b> Cierra y vuelve a abrir el enlace para cargarla (tus datos se conservan) y publica después. Así no se pierden los cambios de diseño.</div></div>`
+      : `<div class="aviso-gh" role="alert">${ic("warn")}<div><b>En GitHub hay datos publicados el ${esc(fmtInstante(av.fecha))}</b>, más nuevos que los que cargó este móvil. Si publicas, se sustituirán por los de este móvil.
+          <div class="aviso-gh__acc"><button class="btn btn--text tap" data-action="gh-cancelar">Cancelar</button><button class="btn btn--tonal tap" data-action="gh-forzar">Publicar igualmente</button></div></div></div>`;
+    return `<p>Se sube un <b>${esc(g.ruta)}</b> nuevo con todos los datos de este móvil (resultados, fichas, convocatorias, jugadores y otros grupos) a <b>${esc(g.repo)}</b>. La web se actualiza para todos en 1 o 2 minutos.</p>
+      <p class="nota">Datos de este móvil: los del ${esc(fmtInstante(almacen.base))}${almacen.cambios ? ", con cambios propios sin publicar" : ", sin cambios propios"}.</p>
+      ${avisoHtml}
+      <p class="error" role="alert">${esc(st.error)}</p>
+      <div class="lista-acc">
+        <button class="tap" data-action="gh-config">${ic("edit")}<span><strong>Cambiar repositorio o token</strong><small>${esc(g.repo)} · ${esc(g.ruta)}</small></span></button>
+        <button class="tap" data-action="gh-olvidar">${ic("close")}<span><strong>Olvidar el token</strong><small>Se borra de este móvil</small></span></button></div>`;
+  };
+  const o = abrirOverlay({
+    tipo: "sheet", titulo: "Publicar en GitHub", contenido, pie: pie(),
+    acciones: {
+      "gh-guardar": () => {
+        const b = st.borrador, repo = b.repo.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, ""), ruta = b.ruta.trim().replace(/^\/+/, "");
+        const token = (b.token || "").trim() || (g ? g.token : "");
+        if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) st.error = "Escribe el repositorio como usuario/repositorio (por ejemplo, gurbin11/Gayolas).";
+        else if (!ruta) st.error = "Escribe el nombre del archivo (por ejemplo, app.html).";
+        else if (!token) st.error = "Pega el token de GitHub.";
+        else if (/\s/.test(token)) st.error = "El token no puede tener espacios: cópialo de nuevo.";
+        else {
+          const nuevo = { repo, ruta, token };
+          if (!guardarGithub(nuevo)) st.error = "No se ha podido guardar en este móvil.";
+          else { g = nuevo; st.editar = false; st.error = ""; st.aviso = null; }
+        }
+        o.pintar();
+      },
+      "gh-volver": () => { st.editar = false; st.error = ""; o.pintar(); },
+      "gh-config": () => { st.editar = true; st.error = ""; st.borrador = { ...g, token: "" }; o.pintar(); },
+      "gh-olvidar": () => { olvidarGithub(); g = null; st.editar = true; st.borrador = { ...def, token: "" }; st.error = ""; st.aviso = null; o.pintar(); avisar("Token olvidado en este móvil"); },
+      "gh-publicar": () => publicar(false),
+      "gh-forzar": () => publicar(true),
+      "gh-cancelar": () => { st.aviso = null; o.pintar(); },
+    },
+    alEntrada: el => { if (el.dataset.k && st.editar) st.borrador[el.dataset.k] = el.value; },
+  });
+  // El pie (botones) cambia según el paso: se vuelve a pintar con el contenido
+  const pintarBase = o.pintar;
+  o.pintar = () => { pintarBase(); const f = $(".ov__foot", o.el); if (f) f.innerHTML = pie(); };
+  return o;
+}
+
+/* =====================================================================
    9b. PARTIDO DE GAYOLAS: DETALLE, CONVOCATORIA Y FICHA DE JUGADOR
    ===================================================================== */
 /** Partido de Gayolas: si ya pasó abre su detalle; si es futuro, su convocatoria. */
@@ -12090,7 +12287,7 @@ const golDe = el => detalle(el.dataset.p).goles.find(g => g.id === el.dataset.g)
 /** Acciones que cambian datos o abren pantallas de edición: solo en modo edición. */
 const ACCIONES_EDICION = new Set(["jugador-nuevo", "jugador-editar", "det-editar", "conv-editar", "jor-editar", "liga-edicion", "editar",
   "equipos", "campos", "ajustes-puntos", "actualizar-web", "web-archivo", "importar", "importar-archivo", "importar-texto", "restablecer",
-  "compartir-app", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
+  "compartir-app", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
 
 const ACCIONES = {
   tab: el => {
@@ -12144,6 +12341,7 @@ const ACCIONES = {
   ajustes: () => abrirAjustes(),
   exportar: () => abrirExportar(),
   "compartir-app": () => abrirCompartirApp(),
+  "publicar-github": () => abrirPublicarGithub(),
   importar: () => abrirImportar(),
   "importar-archivo": () => { const i = $("#input-importar"); i.value = ""; i.click(); },
   restablecer: () => restablecer(),
