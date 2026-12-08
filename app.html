@@ -1076,6 +1076,12 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .aviso-gh > .ic { flex: none; margin-top: 2px; }
 .aviso-gh--error { background: #fdecec; color: #8f1d1d; border-color: #f1b5b5; }
 .aviso-gh__acc { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+/* Jugadores: bloques Partidos | Actuación individual */
+.seg--jug > button { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.ptable--jug thead th button .ic { width: 18px; height: 18px; vertical-align: middle; }
+.jp-bloque { margin: 14px 0 6px; font-size: 15px; font-weight: 800; color: var(--grey-ink); }
+.jp-cab + .jp-bloque { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -9396,7 +9402,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-08T20:31Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-08T21:11Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -10004,13 +10010,13 @@ function guardarPronto(sinCambios) {
 const ui = {
   tab: "inicio",                       // inicio | clasificacion | partidos | equipo | grupos (otros grupos)
   subPartidos: "calendario",           // calendario | liga | cruzada
-  subEquipo: "rankings",               // rankings | jugadores
+  subEquipo: "rankings",               // rankings (pestaña «Destacados») | jugadores
   filtroLiga: { j: "", e: [], estado: "todos", gay: false },   // e: equipos elegidos (vacío = todos); gay: solo Gayolas (vista de sus partidos)
   ligaEdicion: false,                  // modo edición de resultados en Liga
   ligaIrAJornada: false,               // al entrar en Liga, llevar la vista a la próxima jornada
   clasifJornada: "",                   // "" = clasificación actual; número = tras esa jornada
-  ordenJug: "pj",                      // pj | pg | pp | goles | asist | canas | exp | crack | dandy | vayadia | duro | nombre
-  grupoJug: "juego",                   // juego | dest (destacados): columnas de la tabla de jugadores
+  ordenJug: "pj",                      // pj | pg | pctg | pp | pctp | canas | goles | asist | exp | crack | dandy | vayadia | duro | nombre
+  grupoJug: "partidos",                // partidos | indiv (actuación individual): columnas de la tabla de jugadores
   grupo: "",                           // Otros grupos: id del grupo que se ve ("" = el primero)
   subGrupo: "clasificacion",           // clasificacion | calendario | partidos | cruzada
   filtroGrupo: { j: "", e: [], estado: "todos" },  // filtros de Otros grupos › Partidos
@@ -10861,13 +10867,21 @@ function vistaCruzada(L = ligaPropia()) {
 
 /* ---------- 4. EQUIPO: rankings y jugadores ---------- */
 // [clave, nombre, abreviatura de columna, icono, grupo]: «juego» o «dest» (destacados de los partidos)
+/* Estadísticas de los jugadores: [clave, nombre, cabecera de la tabla, icono, bloque, es porcentaje].
+   Bloques de la tabla de Jugadores: «partidos» (los partidos en que ha jugado) e «indiv» (actuación individual). */
 const ESTADISTICAS = [
-  ["pj", "Partidos jugados", "PJ", "shirt", "juego"], ["pg", "Partidos ganados", "PG", "trophy", "juego"], ["pp", "Partidos perdidos", "PP", "cross", "juego"],
-  ["goles", "Goles", "Gol", "ball", "juego"], ["asist", "Asistencias", "Asis", "asist", "juego"], ["canas", "Cañas pagadas", "Cañ", "beer", "juego"],
-  ["exp", "Expulsiones", "Exp", "tarjeta", "juego"],
-  ["crack", "El crack", "Crack", "estrella", "dest"], ["dandy", "El dandy", "Dandy", "dandy", "dest"],
-  ["vayadia", "Vaya día", "Vaya", "vayadia", "dest"], ["duro", "El duro", "Duro", "duro", "dest"],
+  ["pj", "Partidos jugados", "PJ", "shirt", "partidos"], ["pg", "Partidos ganados", "PG", "trophy", "partidos"],
+  ["pctg", "% partidos ganados", "%G", "trophy", "partidos", true], ["pp", "Partidos perdidos", "PP", "cross", "partidos"],
+  ["pctp", "% partidos perdidos", "%P", "cross", "partidos", true], ["canas", "Cañas pagadas", "Cañ", "beer", "partidos"],
+  ["goles", "Goles", "Gol", "ball", "indiv"], ["asist", "Asistencias", "Asis", "asist", "indiv"], ["exp", "Expulsiones", "Exp", "tarjeta", "indiv"],
+  ["crack", "El crack", "", "estrella", "indiv"], ["dandy", "El dandy", "", "dandy", "indiv"],
+  ["vayadia", "Vaya día", "", "vayadia", "indiv"], ["duro", "El duro", "", "duro", "indiv"],
 ];
+const BLOQUES_JUG = [["partidos", "Partidos", "shirt"], ["indiv", "Actuación individual", "estrella"]];
+/** Valor para mostrar: los porcentajes con «%» (y «–» si aún no ha jugado). */
+const valorEst = (k, v) => (ESTADISTICAS.find(e => e[0] === k) || [])[5] ? (v === null ? "–" : v + "%") : v;
+/** Nombre corto (botones de ordenar y ficha del jugador). */
+const nombreCortoEst = t => { const c = t.replace(/^% partidos /, "% ").replace(/^Partidos /, "").replace(" pagadas", ""); return c.charAt(0).toUpperCase() + c.slice(1); };
 /** Estadísticas por jugador a partir de las fichas (incluye partidos anulados). */
 function estadisticasJugadores() {
   const m = new Map(datos.jugadores.map(j => [j.id, { pj: 0, pg: 0, pe: 0, pp: 0, goles: 0, asist: 0, canas: 0, exp: 0, crack: 0, dandy: 0, vayadia: 0, duro: 0, propia: 0, conv: 0 }]));
@@ -10891,10 +10905,12 @@ function estadisticasJugadores() {
     PREMIOS.forEach(([k]) => { const id = d.premios && d.premios[k]; if (id && m.has(id)) m.get(id)[k]++; });
     Object.keys(d.convocatoria || {}).forEach(id => { if (m.has(id) && d.convocatoria[id] && d.convocatoria[id].estado && d.convocatoria[id].estado !== "sin") m.get(id).conv++; });
   });
+  // Porcentaje de partidos ganados y perdidos sobre los jugados (null si aún no ha jugado)
+  m.forEach(x => { x.pctg = x.pj ? Math.round(100 * x.pg / x.pj) : null; x.pctp = x.pj ? Math.round(100 * x.pp / x.pj) : null; });
   return m;
 }
 function vistaEquipo() {
-  const tabs = pestañas("sub-equipo", ui.subEquipo, [["rankings", "Rankings", "trophy"], ["jugadores", "Jugadores", "users"]]);
+  const tabs = pestañas("sub-equipo", ui.subEquipo, [["rankings", "Destacados", "estrella"], ["jugadores", "Jugadores", "users"]]);
   return tabs + (ui.subEquipo === "jugadores" ? vistaJugadores() : vistaRankings());
 }
 function vistaRankings() {
@@ -10911,32 +10927,33 @@ function vistaRankings() {
         : `<p class="nota">Sin datos todavía</p>`}
       ${resto.length ? `<p class="rk-resto">${resto.map(x => `${esc(x.j.nombre)} ${x.v}`).join(" · ")}</p>` : ""}</section>`;
   };
-  return `<div class="rk-grid">${ESTADISTICAS.map(tarjeta).join("")}</div>
+  return `<div class="rk-grid">${ESTADISTICAS.filter(e => !e[5]).map(tarjeta).join("")}</div>
     <p class="nota">Salen de los detalles de los partidos de Gayolas (los destacados, de lo que se elige en cada partido jugado).</p>`;
 }
 function vistaJugadores() {
   const st = estadisticasJugadores();
-  const grupo = ui.grupoJug === "dest" ? "dest" : "juego";
-  // Columnas: las de juego, o los destacados (con los partidos jugados como referencia)
-  const cols = ESTADISTICAS.filter(e => e[4] === grupo || (grupo === "dest" && e[0] === "pj"));
-  const k = cols.some(e => e[0] === ui.ordenJug) || ui.ordenJug === "nombre" ? ui.ordenJug : cols[grupo === "dest" ? 1 : 0][0];
+  const bloque = ui.grupoJug === "indiv" ? "indiv" : "partidos";
+  const cols = ESTADISTICAS.filter(e => e[4] === bloque);
+  const k = cols.some(e => e[0] === ui.ordenJug) || ui.ordenJug === "nombre" ? ui.ordenJug : cols[0][0];
+  const num = v => (v === null ? -1 : v);   // los porcentajes sin partidos jugados van al final
   const lista = [...datos.jugadores].sort((a, b) => {
     if (a.activo !== b.activo) return a.activo ? -1 : 1;
     const nom = a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" });
-    return k === "nombre" ? nom : (st.get(b.id)[k] - st.get(a.id)[k]) || nom;
+    return k === "nombre" ? nom : (num(st.get(b.id)[k]) - num(st.get(a.id)[k])) || nom;
   });
-  const chips = [...cols.map(([c, t]) => [c, t.replace("Partidos jugados", "Partidos").replace("Partidos ganados", "Ganados").replace("Partidos perdidos", "Perdidos").replace("Cañas pagadas", "Cañas")]), ["nombre", "A-Z"]];
-  const selGrupo = `<div class="seg seg--grupo" role="group" aria-label="Estadísticas que se muestran">${[["juego", "Estadísticas"], ["dest", "Destacados"]].map(([v, t]) =>
-    `<button class="${v === grupo ? "on" : ""}" data-action="grupo-jug" data-v="${v}" aria-pressed="${v === grupo}">${v === "dest" ? ic("estrella", "ic--s") : ic("list", "ic--s")} ${t}</button>`).join("")}</div>`;
+  const chips = [...cols.map(([c, t]) => [c, nombreCortoEst(t)]), ["nombre", "A-Z"]];
+  // Selector de bloque: Partidos | Actuación individual (con su icono)
+  const selGrupo = `<div class="seg seg--grupo seg--jug" role="group" aria-label="Estadísticas que se muestran">${BLOQUES_JUG.map(([v, t, icono]) =>
+    `<button class="${v === bloque ? "on" : ""}" data-action="grupo-jug" data-v="${v}" aria-pressed="${v === bloque}">${ic(icono, "ic--s")} ${t}</button>`).join("")}</div>`;
   const filas = lista.map(j => {
     const x = st.get(j.id);
     return `<tr class="${j.activo ? "" : "inactivo"}" data-action="jugador-detalle" data-id="${j.id}"><td><button class="pj-nombre tap" data-action="jugador-detalle" data-id="${j.id}" aria-label="Ver la ficha de ${esc(j.nombre)}"><span>${esc(j.nombre)}</span>${j.activo ? "" : `<span class="chip">Inactivo</span>`}</button></td>
-      ${cols.map(([c]) => `<td class="${c === k ? "col-orden" : ""}">${x[c]}</td>`).join("")}</tr>`;
+      ${cols.map(([c]) => `<td class="${c === k ? "col-orden" : ""}">${valorEst(c, x[c])}</td>`).join("")}</tr>`;
   }).join("");
   return `${selGrupo}<div class="chips-orden" role="group" aria-label="Ordenar por">${ic("sort", "ic--s")}${chips.map(([c, t]) => `<button class="chip-btn ${c === k ? "on" : ""}" data-action="ordenar" data-col="${c}" aria-pressed="${c === k}">${t}</button>`).join("")}</div>
     ${datos.jugadores.length ? `<div class="table-wrap"><table class="ptable ptable--jug">
       <caption class="sr-only">Estadísticas de los jugadores de Gayolas</caption>
-      <thead><tr><th scope="col">Jugador</th>${cols.map(([c, t, corto]) => `<th scope="col" class="${c === k ? "col-orden" : ""}" title="${t}"><button data-action="ordenar" data-col="${c}">${corto}</button></th>`).join("")}</tr></thead>
+      <thead><tr><th scope="col">Jugador</th>${cols.map(([c, t, corto, icono]) => `<th scope="col" class="${c === k ? "col-orden" : ""}" title="${t}"><button data-action="ordenar" data-col="${c}" aria-label="${esc(t)}">${corto || ic(icono, "ic--s")}</button></th>`).join("")}</tr></thead>
       <tbody>${filas}</tbody></table></div>`
     : vacio(modoEdicion ? "Aún no hay jugadores. Añade el primero con el botón +" : "Aún no hay jugadores", "users")}
     ${modoEdicion ? `<button class="fab tap" data-action="jugador-nuevo" aria-label="Añadir jugador">${ic("plus")} Jugador</button>` : ""}`;
@@ -12228,8 +12245,9 @@ function contenidoJugador(id) {
   const j = jugadorPorId(id);
   if (!j) return vacio("Este jugador ya no existe", "users");
   const x = estadisticasJugadores().get(id);
-  const corto = t => { const c = t.replace("Partidos ", "").replace(" pagadas", ""); return c.charAt(0).toUpperCase() + c.slice(1); };
-  const stats = ESTADISTICAS.map(([k, t, , icono]) => `<div class="jp-stat">${ic(icono, "ic--s")}<b>${x[k]}</b><small>${corto(t)}</small></div>`).join("");
+  // Estadísticas en los dos bloques de la tabla de Jugadores
+  const stats = BLOQUES_JUG.map(([b, titulo]) => `<h4 class="jp-bloque">${titulo}</h4><div class="jp-stats">${ESTADISTICAS.filter(e => e[4] === b)
+    .map(([k, t, , icono]) => `<div class="jp-stat">${ic(icono, "ic--s")}<b>${valorEst(k, x[k])}</b><small>${nombreCortoEst(t)}</small></div>`).join("")}</div>`).join("");
   const filas = partidosGay().map(p => {
     const s = situacion(p), d = verDetalle(p.id), local = p.local === EQUIPO_PROPIO;
     const info = `<span class="jp-j">J${p.jornada}</span><span class="jp-info"><b>${esc(abrevEq(rivalDe(p)))}</b> <small>${local ? "Local" : "Visit."} · ${esc(fmtDia(s.fecha))}</small></span>`;
@@ -12260,7 +12278,7 @@ function contenidoJugador(id) {
   }).join("");
   return `<div class="jp-cab"><h2>${esc(j.nombre)}</h2>${j.activo ? "" : `<span class="chip">Inactivo</span>`}
       ${modoEdicion ? `<button class="btn btn--tonal tap" data-action="jugador-editar" data-id="${id}">${ic("edit")} Editar</button>` : ""}</div>
-    <div class="jp-stats">${stats}</div>
+    ${stats}
     <h3 class="mes__titulo">Partidos de Gayolas</h3>
     <div class="jp-lista">${filas}</div>`;
 }
@@ -12440,7 +12458,7 @@ const ACCIONES = {
   ordenar: el => { ui.ordenJug = el.dataset.col; render(); },
   "grupo-jug": el => {
     ui.grupoJug = el.dataset.v;
-    if (ui.ordenJug !== "nombre") ui.ordenJug = ui.grupoJug === "dest" ? "crack" : "pj";   // cada grupo empieza por su columna principal
+    if (ui.ordenJug !== "nombre") ui.ordenJug = ui.grupoJug === "indiv" ? "goles" : "pj";   // cada bloque empieza por su columna principal
     render();
   },
   "jugador-nuevo": () => abrirJugador(null),
