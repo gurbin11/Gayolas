@@ -1096,59 +1096,92 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .leyenda-jug--cols { flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
 .leyenda-jug--cols span { display: inline-flex; align-items: center; gap: 4px; }
 .leyenda-jug--cols b { color: var(--color-text); }
+
+/* El tiempo del próximo partido */
+.tiempo { font-size: 14px; }
+.tiempo__linea { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.tiempo__linea b { font-size: 16px; font-weight: 800; margin-left: -4px; }
+.tiempo__dato { display: inline-flex; align-items: center; gap: 3px; }
+.ic.ic--tiempo { width: 24px; height: 24px; }
+.tiempo__nota { display: inline-flex; align-items: center; gap: 6px; }
+/* Inicio: a la derecha del rival, en dos líneas cortas (icono y temperatura; lluvia), para no alargar la tarjeta */
+.home-prox__fila { display: flex; align-items: center; gap: 8px; }
+.home-prox__fila .home-prox__rival { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.tiempo--hero { flex: none; color: #e3e9f4; margin: -6px 0 -6px; }
+.tiempo__mini { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.tiempo__mini > span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tiempo__mini b { font-size: 17px; font-weight: 800; color: #fff; }
+.tiempo__mini .ic--tiempo { width: 22px; height: 22px; }
+.tiempo--det { margin: -2px 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text); }
+.tiempo--det .ic--tiempo { color: var(--color-brand); }
+.tiempo--det .tiempo__nota { color: var(--grey-ink); }
+.tiempo__fuente { display: block; margin-top: 4px; font-size: 13px; color: var(--grey-ink); }
+.tiempo__fuente a { color: var(--color-brand); font-weight: 600; }
+
 </style>
 </head>
 <body>
+<!-- Iconos SVG (sin recursos externos) -->
 <svg id="app-iconos" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"></path></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"></path><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"></path></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"></path><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"></path></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"></path></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"></path><path d="M13.5 6.5l4 4"></path></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"></path></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></symbol>
-  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"></circle><path d="M8.5 9H21v4.5h-6.6"></path><circle cx="8.5" cy="14.5" r="1.4"></circle><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"></path></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"></path><circle cx="12" cy="12" r="3.2"></circle></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"></path></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"></path></symbol>
-  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"></path><path d="M4.5 4.5V9H9"></path></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"></path></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"></path></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"></path></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"></path></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></symbol>
-  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"></rect><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"></rect><path d="M10 7.25h4M10 16.75h4"></path></symbol>
-<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"></rect></symbol>
-<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"></path></symbol>
-<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"></path><rect x="10" y="9.8" width="4" height="4.4" rx="1"></rect></symbol>
-<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"></path></symbol>
-<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"></path><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"></path></symbol>
-<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"></path><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"></path><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"></path><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"></circle><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"></circle><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"></ellipse><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"></path><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"></path><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"></path><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"></path><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"></path></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"></circle><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"></path></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></symbol>
-<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"></circle><circle cx="6.4" cy="16.4" r="3.4"></circle><circle cx="17.6" cy="16.4" r="3.4"></circle></symbol>
-<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"></path><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"></path><path d="M8 3.5v2.5M12 3.5v2.5"></path></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.1"></path></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h5v-6h4v6h5V9.5"></path></symbol>
-  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"></path><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"></path><path d="M8.5 12.5v5M11.5 12.5v5"></path></symbol>
-  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"></circle><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"></path><path d="M15.5 4.8L19.5 8.5 15.6 12"></path></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"></path></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-6.6"/><circle cx="8.5" cy="14.5" r="1.4"/><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"/><path d="M10 7.25h4M10 16.75h4"/></symbol>
+<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
+<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"/><rect x="10" y="9.8" width="4" height="4.4" rx="1"/></symbol>
+<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
+<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+<symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"/></symbol>
+<symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"/></symbol>
+<symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></symbol>
+<symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8 19h.01M12 18h.01M16 19h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/></symbol>
+<symbol id="i-niebla" viewBox="0 0 24 24"><path d="M7.5 12h10a4 4 0 0 0 .3-7.98A5.6 5.6 0 0 0 7.2 4.2"/><path d="M4 15.5h16M6 19h12M8 22h8"/></symbol>
+<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/></symbol>
+<symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"/></symbol>
+<symbol id="i-techo" viewBox="0 0 24 24"><path d="M3 11l9-6 9 6M5 10v10h14V10"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"/><circle cx="6.4" cy="16.4" r="3.4"/><circle cx="17.6" cy="16.4" r="3.4"/></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
+  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"/><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"/><path d="M15.5 4.8L19.5 8.5 15.6 12"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
 </svg>
 
 <header class="appbar" id="app-barra">
   <div class="appbar__inner" id="appbar-inner">
-    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
     <button class="appbar__edicion tap" data-action="ajustes" aria-label="Modo edición activado. Abrir ajustes"><svg class="ic ic--xs" aria-hidden="true"><use href="#i-edit"></use></svg> Edición</button>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
@@ -1178,10 +1211,8 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 </nav>
 
 <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
-
-<input type="file" id="input-importar" accept=".json,application/json" hidden="">
-
-<input type="file" id="input-web" hidden="">
+<input type="file" id="input-importar" accept=".json,application/json" hidden>
+<input type="file" id="input-web" hidden>
 
 <script id="app-script">
 "use strict";
@@ -9504,7 +9535,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-09T13:45Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T11:30Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -10596,7 +10627,8 @@ function vistaInicio() {
         <path d="M10 40a60 60 0 0 1 0 120M390 40a60 60 0 0 0 0 120"/></g></svg>
       <div class="home-prox__top"><span class="hero__overline">${ic("ball", "ic--s")} ${esHoy ? "Hoy" : futuro ? "Próximo" : "Último"} · J${pg.jornada} · ${local ? "Local" : "Visitante"}</span>
         ${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}</div>
-      <div class="home-prox__rival"><span class="sr-only">Rival: </span>${esc(nombreEq(rivalDe(pg)))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pg))}</span>` : ""}</div>
+      <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival: </span>${esc(nombreEq(rivalDe(pg)))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pg))}</span>` : ""}</div>
+        ${futuro ? bloqueTiempo(pg, "tiempo--hero", "mini") : ""}</div>
       <div class="home-prox__meta"><span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${fmtHora(s.fecha) ? `<span>${ic("clock", "ic--s")} ${esc(fmtHora(s.fecha))}</span>` : ""}<span>${ic("pin", "ic--s")} ${esc(pg.campo || "Sin campo")}</span></div>
       <div class="home-prox__btns">
         ${futuro ? `<button class="btn btn--blanco tap" data-action="convocatoria" data-id="${pg.id}">${ic("users")} Convocatoria</button>`
@@ -12108,6 +12140,127 @@ function abrirPublicarGithub() {
 }
 
 /* =====================================================================
+   9 quater. EL TIEMPO del próximo partido (previsión por horas de Open-Meteo, zona de Chamartín).
+   eltiempo.es no ofrece datos para otras webs; Open-Meteo sí (gratis, sin clave, licencia CC BY 4.0).
+   La previsión llega hasta unos 16 días; se guarda en el móvil y se renueva cada hora.
+   ===================================================================== */
+const TIEMPO_LUGAR = { lat: 40.452, lon: -3.674, nombre: "Chamartín" };
+const CLAVE_TIEMPO = "ligaChamartin.gayolas.tiempo";
+const URL_AEMET_MADRID = "https://www.aemet.es/es/eltiempo/prediccion/municipios/horas/tabla/madrid-id28079";
+const TIEMPO_CADUCA = 60 * 60 * 1000;     // se pide de nuevo pasada una hora
+const TIEMPO_REINTENTO = 5 * 60 * 1000;   // tras un fallo (sin conexión), no se reintenta antes de 5 minutos
+let previsionTiempo = null;               // { t: cuándo se pidió, hasta: última hora, horas: { "AAAA-MM-DDTHH:00": [temp, prob. lluvia, mm, código, viento] } }
+let tiempoPidiendo = false, tiempoFallo = 0;
+try {
+  const g = JSON.parse(localStorage.getItem(CLAVE_TIEMPO) || "null");
+  if (g && g.horas && g.hasta) previsionTiempo = g;
+} catch (e) { /* sin previsión guardada */ }
+
+/** Código WMO del estado del cielo → [texto, icono]. */
+function estadoCielo(c) {
+  if (c === 0) return ["Despejado", "sol"];
+  if (c === 1) return ["Poco nuboso", "solnube"];
+  if (c === 2) return ["Intervalos nubosos", "solnube"];
+  if (c === 3) return ["Nublado", "nube"];
+  if (c === 45 || c === 48) return ["Niebla", "niebla"];
+  if (c >= 51 && c <= 57) return ["Llovizna", "lluvia"];
+  if (c === 65 || c === 67) return ["Lluvia fuerte", "lluvia"];
+  if (c >= 61 && c <= 67) return ["Lluvia", "lluvia"];
+  if (c >= 71 && c <= 77) return ["Nieve", "nieve"];
+  if (c >= 80 && c <= 82) return ["Chubascos", "lluvia"];
+  if (c === 85 || c === 86) return ["Chubascos de nieve", "nieve"];
+  if (c >= 95) return ["Tormenta", "tormenta"];
+  return ["", "nube"];
+}
+/** Campo cubierto (pabellón): el tiempo importa menos. Se reconoce por su nombre en la web («PAB») o en la app. */
+function campoCubierto(nombre) {
+  const c = (datos.campos || []).find(x => x.nombre === nombre);
+  const textos = [nombre || "", ...((c && c.aliasWeb) || [])];
+  return textos.some(t => /\bPAB\b|pabell/i.test(t));
+}
+/** Hora de la previsión ("AAAA-MM-DDTHH:00") desplazada n horas. */
+function horaMas(clave, n) {
+  const f = parseFecha(clave);
+  const d = new Date(Date.UTC(f.y, f.mo - 1, f.d, f.h + n));
+  return d.toISOString().slice(0, 13) + ":00";
+}
+
+/** Pide la previsión si no hay una reciente; al llegar, actualiza lo que haya en pantalla. */
+async function actualizarTiempo() {
+  if (tiempoPidiendo || typeof fetch !== "function") return;
+  if (previsionTiempo && Date.now() - previsionTiempo.t < TIEMPO_CADUCA) return;
+  if (Date.now() - tiempoFallo < TIEMPO_REINTENTO) return;
+  tiempoPidiendo = true;
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${TIEMPO_LUGAR.lat}&longitude=${TIEMPO_LUGAR.lon}` +
+      "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m&timezone=Europe%2FMadrid&forecast_days=16";
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const h = (await r.json()).hourly;
+    if (!h || !Array.isArray(h.time) || !h.time.length) throw new Error("Sin datos");
+    const horas = {};
+    const n = (lista, i) => (lista && Number.isFinite(lista[i]) ? lista[i] : null);
+    h.time.forEach((t, i) => {
+      horas[t.slice(0, 13) + ":00"] = [n(h.temperature_2m, i), n(h.precipitation_probability, i), n(h.precipitation, i), n(h.weather_code, i), n(h.wind_speed_10m, i)];
+    });
+    previsionTiempo = { t: Date.now(), hasta: h.time[h.time.length - 1].slice(0, 13) + ":00", horas };
+    try { localStorage.setItem(CLAVE_TIEMPO, JSON.stringify(previsionTiempo)); } catch (e) { /* sin espacio: se usa solo ahora */ }
+  } catch (e) {
+    tiempoFallo = Date.now();   // sin conexión o sin acceso: se queda la previsión guardada (si la hay)
+  } finally {
+    tiempoPidiendo = false;
+    pintarTiempos();
+  }
+}
+function pintarTiempos() {
+  document.querySelectorAll("[data-tiempo]").forEach(el => {
+    const p = partidoPorId(el.dataset.tiempo);
+    const html = p ? contenidoTiempo(p, el.dataset.tiempoModo) : "";
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.hidden = !html;
+  });
+}
+
+/** Lo que se muestra del tiempo de un partido por jugar (vacío si ya se jugó, no tiene fecha o no hay previsión).
+ *  modo "det": línea completa con la fuente (detalle y convocatoria); "mini": icono, temperatura y lluvia en dos líneas (Inicio). */
+function contenidoTiempo(p, modo) {
+  const detalle = modo === "det", mini = modo === "mini";
+  const s = situacion(p);
+  if (esPasado(s) || !s.fecha) return "";
+  const clave = (s.fecha.length > 10 ? s.fecha.slice(0, 13) : s.fecha + "T12") + ":00";
+  const cubierto = campoCubierto(p.campo);
+  const fuente = detalle ? `<small class="tiempo__fuente">Previsión para ${TIEMPO_LUGAR.nombre}: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="${URL_AEMET_MADRID}" target="_blank" rel="noopener">ver en AEMET</a></small>` : "";
+  if (!previsionTiempo) return tiempoPidiendo && !mini ? `<span class="tiempo__nota">${ic("nube", "ic--s")} Consultando el tiempo…</span>` : "";
+  const x = previsionTiempo.horas[clave];
+  if (!x) {
+    if (clave > previsionTiempo.hasta && !mini) {
+      const desde = horaMas(clave, -15 * 24).slice(0, 10);
+      return `<span class="tiempo__nota">${ic("nube", "ic--s")} El tiempo previsto se verá desde el ${esc(fmtDia(desde).replace(/^\S+ /, ""))}</span>`;
+    }
+    return "";
+  }
+  // Lluvia: la probabilidad más alta entre la hora del partido y la siguiente (lo que dura el partido)
+  const sig = previsionTiempo.horas[horaMas(clave, 1)];
+  const prob = Math.max(x[1] || 0, (sig && sig[1]) || 0);
+  const [texto, icono] = estadoCielo(x[3]);
+  const temp = x[0] === null ? "" : `<b>${Math.round(x[0])}°</b>`;
+  const viejo = Date.now() - previsionTiempo.t > 6 * TIEMPO_CADUCA ? ` <small>(previsión de ${esc(fmtInstante(new Date(previsionTiempo.t).toISOString()))})</small>` : "";
+  const aria = `Tiempo previsto: ${texto}, ${x[0] === null ? "" : Math.round(x[0]) + " grados, "}${prob}% de probabilidad de lluvia, viento ${Math.round(x[4] || 0)} km/h${cubierto ? ", pista cubierta" : ""}`;
+  if (mini) return `<span class="tiempo__mini" role="img" aria-label="${esc(aria)}" title="${esc(texto)}"><span>${ic(icono, "ic--tiempo")}${temp}</span>
+      <span>${ic(cubierto ? "techo" : "gota", "ic--xs")} ${cubierto ? "Cubierta" : prob + "%"}</span></span>`;
+  return `<span class="tiempo__linea" role="img" aria-label="${esc(aria)}">${ic(icono, "ic--tiempo")}${temp}<span class="tiempo__txt">${esc(texto)}</span>
+      <span class="tiempo__dato">${ic("gota", "ic--xs")} ${prob}%</span><span class="tiempo__dato">${ic("viento", "ic--xs")} ${Math.round(x[4] || 0)} km/h</span>${cubierto ? `<span class="tiempo__dato">${ic("techo", "ic--xs")} Cubierta</span>` : ""}</span>${viejo}${fuente}`;
+}
+/** Bloque del tiempo para insertar en una vista: se rellena (o se actualiza) cuando llega la previsión. */
+function bloqueTiempo(p, clase = "", modo = "") {
+  const s = situacion(p);
+  if (esPasado(s) || !s.fecha) return "";
+  setTimeout(actualizarTiempo, 0);
+  const html = contenidoTiempo(p, modo);
+  return `<div class="tiempo ${clase}" data-tiempo="${p.id}" data-tiempo-modo="${modo}" ${html ? "" : "hidden"}>${html}</div>`;
+}
+
+/* =====================================================================
    9b. PARTIDO DE GAYOLAS: DETALLE, CONVOCATORIA Y FICHA DE JUGADOR
    ===================================================================== */
 /** Partido de Gayolas: si ya pasó abre su detalle; si es futuro, su convocatoria. */
@@ -12119,7 +12272,8 @@ function abrirPartidoGay(id) {
 function metaPartido(p) {
   const s = situacion(p);
   return `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(fmtDia(s.fecha))}${fmtHora(s.fecha) ? ` · ${esc(fmtHora(s.fecha))}` : ""}</span> <span class="nowrap">${ic("pin", "ic--s")} ${esc(p.campo || "Sin campo")}</span></p>
-    ${p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (fecha original: ${esc(fmtDia(p.fecha))})</p>` : ""}`;
+    ${p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (fecha original: ${esc(fmtDia(p.fecha))})</p>` : ""}
+    ${esGay(p) ? bloqueTiempo(p, "tiempo--det", "det") : ""}`;
 }
 function marcadorGrande(p, d) {
   const s = situacion(p), local = p.local === EQUIPO_PROPIO;
