@@ -1,6 +1,7 @@
 # Mantiene al día la liga «Federación» (Tercera División FS, Grupo 4) con el calendario de la RFFM:
 # compara los partidos de app.html con los de la web (resultados, días, horas y pabellones) y,
-# solo si hay algo distinto, lo guarda en app.html y vuelve a publicar la web. Hora de Madrid:
+# solo si hay algo distinto, lo guarda en app.html y vuelve a publicar la web. Además guarda en
+# federacion_actas.json el acta de cada partido jugado (goles, tarjetas, alineaciones). Hora de Madrid:
 #  - días de partido de la Federación: cada 10 minutos, de 9:00 a 23:59;
 #  - resto de días: cada hora, de 7 a 23.
 # (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
@@ -38,8 +39,9 @@ jobs:
           for intento in 1 2 3; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
             python3 herramientas/actualizar_federacion.py app.html $MODO
-            if git diff --quiet; then exit 0; fi
-            git commit -q -am "Federación: datos de la RFFM ($(TZ=Europe/Madrid date '+%d/%m %H:%M'))"
+            git add app.html federacion_actas.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Federación: datos y actas de la RFFM ($(TZ=Europe/Madrid date '+%d/%m %H:%M'))"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then
               # Lo que se sube desde aquí no vuelve a publicar la web por sí solo: se pide a GitHub Pages
               curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \

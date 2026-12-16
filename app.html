@@ -1077,6 +1077,36 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .manual__txt table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; line-height: 1.35; }
 .manual__txt th, .manual__txt td { padding: 7px 6px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
 .manual__txt th { background: var(--color-surface); font-weight: 800; color: var(--grey-ink); }
+/* Federación › acta de un partido */
+.acta-sec { margin-top: 12px; }
+.acta-lista { list-style: none; margin: 0; padding: 0; }
+.acta-fila { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 15px; }
+.acta-fila:last-child { border-bottom: 0; }
+.acta-min { flex: none; width: 34px; font-weight: 700; color: var(--grey-ink); font-variant-numeric: tabular-nums; }
+.acta-marc { flex: none; min-width: 38px; padding: 1px 6px; border-radius: 8px; background: var(--color-surface); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.acta-txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+.acta-txt .ic { vertical-align: -2px; color: var(--grey-ink); }
+.acta-txt small { color: var(--grey-ink); }
+.acta-eq { flex: none; font-size: 13px; font-weight: 800; color: var(--grey-ink); }
+.acta-eq.es-propio, .acta-col h4.es-propio { color: var(--color-brand); }
+.tarj { flex: none; display: inline-block; width: 12px; height: 16px; border-radius: 2px; background: var(--draw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.tarj--R { background: var(--loss); }
+.tarj--2A { background: linear-gradient(135deg, var(--draw) 0 50%, var(--loss) 50% 100%); }
+.tarj--mini { width: 9px; height: 12px; }
+.acta-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.acta-col h4 { margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.acta-jug { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-height: 32px; padding: 3px 0; font-size: 14px; line-height: 1.2; }
+.acta-jug .dorsal { width: 22px; height: 22px; flex: none; }
+.acta-jug .dorsal b { font-size: 11px; margin-top: 3px; }
+.acta-jug__n { flex: 1 1 0; min-width: 0; }
+.acta-jug small { flex-basis: 100%; padding-left: 27px; font-size: 12px; color: var(--grey-ink); }
+.acta-jug--no { color: #667085; }
+.acta-jug--no .dorsal { opacity: .5; }
+.acta-tag { display: inline-block; padding: 0 4px; border-radius: 4px; background: var(--color-brand-tint); color: var(--color-brand); font-size: 11px; font-weight: 800; }
+.acta-ic { display: inline-flex; align-items: center; gap: 1px; font-size: 12px; font-weight: 700; }
+.acta-sub { margin: 8px 0 2px; font-size: 13px; font-weight: 800; color: var(--grey-ink); text-transform: uppercase; letter-spacing: .03em; }
+.acta-ent { margin: 8px 0 0; font-size: 13px; color: var(--grey-ink); }
+.acta-arb { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: 14px; color: var(--grey-ink); }
 .man-etq { white-space: nowrap; }
 .man-color { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .man-color--verde { background: var(--win); } .man-color--amarillo { background: var(--draw); } .man-color--rojo { background: var(--loss); } .man-color--gris { background: #9aa4b2; }
@@ -9814,7 +9844,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575275"
         },
         {
           "id": "fed_j01p2",
@@ -9825,7 +9856,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Navacerrada",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575281"
         },
         {
           "id": "fed_j01p3",
@@ -9836,7 +9868,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575274"
         },
         {
           "id": "fed_j01p4",
@@ -9847,7 +9880,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Margot Moles",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575277"
         },
         {
           "id": "fed_j01p5",
@@ -9858,7 +9892,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575276"
         },
         {
           "id": "fed_j01p6",
@@ -9869,7 +9904,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575280"
         },
         {
           "id": "fed_j01p7",
@@ -9880,7 +9916,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575278"
         },
         {
           "id": "fed_j01p8",
@@ -9891,7 +9928,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 11
+          "golesVisitante": 11,
+          "acta": "5575279"
         },
         {
           "id": "fed_j02p1",
@@ -9902,7 +9940,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575286"
         },
         {
           "id": "fed_j02p2",
@@ -9913,7 +9952,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575287"
         },
         {
           "id": "fed_j02p3",
@@ -9924,7 +9964,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575289"
         },
         {
           "id": "fed_j02p4",
@@ -9935,7 +9976,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575282"
         },
         {
           "id": "fed_j02p5",
@@ -9946,7 +9988,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575288"
         },
         {
           "id": "fed_j02p6",
@@ -9957,7 +10000,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Ntra. Sra. del Pilar",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575285"
         },
         {
           "id": "fed_j02p7",
@@ -9968,7 +10012,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575283"
         },
         {
           "id": "fed_j02p8",
@@ -9979,7 +10024,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 0
+          "golesVisitante": 0,
+          "acta": "5575284"
         },
         {
           "id": "fed_j03p1",
@@ -9990,7 +10036,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575292"
         },
         {
           "id": "fed_j03p2",
@@ -10001,7 +10048,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575291"
         },
         {
           "id": "fed_j03p3",
@@ -10012,7 +10060,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Margot Moles",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575294"
         },
         {
           "id": "fed_j03p4",
@@ -10023,7 +10072,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575293"
         },
         {
           "id": "fed_j03p5",
@@ -10034,7 +10084,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575290"
         },
         {
           "id": "fed_j03p6",
@@ -10045,7 +10096,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575296"
         },
         {
           "id": "fed_j03p7",
@@ -10056,7 +10108,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Navacerrada",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575297"
         },
         {
           "id": "fed_j03p8",
@@ -10067,7 +10120,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575295"
         },
         {
           "id": "fed_j04p1",
@@ -10078,7 +10132,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575302"
         },
         {
           "id": "fed_j04p2",
@@ -10089,7 +10144,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Majalastablas Los Molinos",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 7
+          "golesVisitante": 7,
+          "acta": "5575298"
         },
         {
           "id": "fed_j04p3",
@@ -10100,7 +10156,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575305"
         },
         {
           "id": "fed_j04p4",
@@ -10111,7 +10168,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575299"
         },
         {
           "id": "fed_j04p5",
@@ -10122,7 +10180,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. José Antonio Paraíso",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575303"
         },
         {
           "id": "fed_j04p6",
@@ -10133,7 +10192,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575304"
         },
         {
           "id": "fed_j04p7",
@@ -10144,7 +10204,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Ntra. Sra. del Pilar",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575300"
         },
         {
           "id": "fed_j04p8",
@@ -10155,7 +10216,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575301"
         },
         {
           "id": "fed_j05p1",
@@ -10166,7 +10228,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Majalastablas Los Molinos",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575306"
         },
         {
           "id": "fed_j05p2",
@@ -10177,7 +10240,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Navacerrada",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575313"
         },
         {
           "id": "fed_j05p3",
@@ -10188,7 +10252,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 8
+          "golesVisitante": 8,
+          "acta": "5575309"
         },
         {
           "id": "fed_j05p4",
@@ -10199,7 +10264,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575312"
         },
         {
           "id": "fed_j05p5",
@@ -10210,7 +10276,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Margot Moles",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575311"
         },
         {
           "id": "fed_j05p6",
@@ -10221,7 +10288,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575310"
         },
         {
           "id": "fed_j05p7",
@@ -10232,7 +10300,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575308"
         },
         {
           "id": "fed_j05p8",
@@ -10243,7 +10312,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575307"
         },
         {
           "id": "fed_j06p1",
@@ -10254,7 +10324,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575320"
         },
         {
           "id": "fed_j06p2",
@@ -10265,7 +10336,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 9,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575321"
         },
         {
           "id": "fed_j06p3",
@@ -10276,7 +10348,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 0
+          "golesVisitante": 0,
+          "acta": "5575319"
         },
         {
           "id": "fed_j06p4",
@@ -10287,7 +10360,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 9,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575317"
         },
         {
           "id": "fed_j06p5",
@@ -10298,7 +10372,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575316"
         },
         {
           "id": "fed_j06p6",
@@ -10309,7 +10384,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
           "estado": "jugado",
           "golesLocal": 9,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575318"
         },
         {
           "id": "fed_j06p7",
@@ -10320,7 +10396,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Ntra. Sra. del Pilar",
           "estado": "jugado",
           "golesLocal": 14,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575315"
         },
         {
           "id": "fed_j06p8",
@@ -10331,7 +10408,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575314"
         },
         {
           "id": "fed_j07p1",
@@ -10342,7 +10420,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 0,
-          "golesVisitante": 7
+          "golesVisitante": 7,
+          "acta": "5575322"
         },
         {
           "id": "fed_j07p2",
@@ -10353,7 +10432,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Majalastablas Los Molinos",
           "estado": "jugado",
           "golesLocal": 0,
-          "golesVisitante": 11
+          "golesVisitante": 11,
+          "acta": "5575323"
         },
         {
           "id": "fed_j07p3",
@@ -10364,7 +10444,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575326"
         },
         {
           "id": "fed_j07p4",
@@ -10375,7 +10456,8 @@ const DATOS_INICIALES = {
           "campo": "C.D.M. Faustina Valladolid",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575328"
         },
         {
           "id": "fed_j07p5",
@@ -10386,7 +10468,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 7
+          "golesVisitante": 7,
+          "acta": "5575325"
         },
         {
           "id": "fed_j07p6",
@@ -10397,7 +10480,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575327"
         },
         {
           "id": "fed_j07p7",
@@ -10408,7 +10492,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Navacerrada",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575329"
         },
         {
           "id": "fed_j07p8",
@@ -10419,7 +10504,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575324"
         },
         {
           "id": "fed_j08p1",
@@ -10430,7 +10516,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575337"
         },
         {
           "id": "fed_j08p2",
@@ -10441,7 +10528,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575333"
         },
         {
           "id": "fed_j08p3",
@@ -10452,7 +10540,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575335"
         },
         {
           "id": "fed_j08p4",
@@ -10463,7 +10552,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575334"
         },
         {
           "id": "fed_j08p5",
@@ -10474,7 +10564,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575332"
         },
         {
           "id": "fed_j08p6",
@@ -10485,7 +10576,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575336"
         },
         {
           "id": "fed_j08p7",
@@ -10496,7 +10588,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575331"
         },
         {
           "id": "fed_j08p8",
@@ -10504,7 +10597,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed04",
           "fecha": "2027-01-14T21:25",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575330"
         },
         {
           "id": "fed_j09p1",
@@ -10515,7 +10609,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Majalastablas Los Molinos",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 9
+          "golesVisitante": 9,
+          "acta": "5575340"
         },
         {
           "id": "fed_j09p2",
@@ -10526,7 +10621,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575343"
         },
         {
           "id": "fed_j09p3",
@@ -10537,7 +10633,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575342"
         },
         {
           "id": "fed_j09p4",
@@ -10548,7 +10645,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575344"
         },
         {
           "id": "fed_j09p5",
@@ -10559,7 +10657,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575341"
         },
         {
           "id": "fed_j09p6",
@@ -10570,7 +10669,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Ntra. Sra. del Pilar",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575338"
         },
         {
           "id": "fed_j09p7",
@@ -10581,7 +10681,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575339"
         },
         {
           "id": "fed_j09p8",
@@ -10592,7 +10693,8 @@ const DATOS_INICIALES = {
           "campo": "Navalagamella - P.M. La Solana",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575345"
         },
         {
           "id": "fed_j10p1",
@@ -10603,7 +10705,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575351"
         },
         {
           "id": "fed_j10p2",
@@ -10614,7 +10717,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575352"
         },
         {
           "id": "fed_j10p3",
@@ -10625,7 +10729,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575350"
         },
         {
           "id": "fed_j10p4",
@@ -10636,7 +10741,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 8
+          "golesVisitante": 8,
+          "acta": "5575348"
         },
         {
           "id": "fed_j10p5",
@@ -10647,7 +10753,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Margot Moles",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575353"
         },
         {
           "id": "fed_j10p6",
@@ -10658,7 +10765,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 8,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575349"
         },
         {
           "id": "fed_j10p7",
@@ -10669,7 +10777,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575347"
         },
         {
           "id": "fed_j10p8",
@@ -10680,7 +10789,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575346"
         },
         {
           "id": "fed_j11p1",
@@ -10691,7 +10801,8 @@ const DATOS_INICIALES = {
           "campo": "Complejo Deportivo Los Ángeles",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "acta": "5575360"
         },
         {
           "id": "fed_j11p2",
@@ -10702,7 +10813,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Navacerrada",
           "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "acta": "5575361"
         },
         {
           "id": "fed_j11p3",
@@ -10713,7 +10825,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575359"
         },
         {
           "id": "fed_j11p4",
@@ -10724,7 +10837,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 7,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575358"
         },
         {
           "id": "fed_j11p5",
@@ -10735,7 +10849,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575354"
         },
         {
           "id": "fed_j11p6",
@@ -10746,7 +10861,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Ntra. Sra. del Pilar",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575355"
         },
         {
           "id": "fed_j11p7",
@@ -10757,7 +10873,8 @@ const DATOS_INICIALES = {
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 3,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575356"
         },
         {
           "id": "fed_j11p8",
@@ -10765,7 +10882,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed12",
           "fecha": "2027-02-07T13:00",
-          "campo": "P.M. Majalastablas Los Molinos"
+          "campo": "P.M. Majalastablas Los Molinos",
+          "acta": "5575357"
         },
         {
           "id": "fed_j12p1",
@@ -10776,7 +10894,8 @@ const DATOS_INICIALES = {
           "campo": "Col. Agustiniano",
           "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575367"
         },
         {
           "id": "fed_j12p2",
@@ -10787,7 +10906,8 @@ const DATOS_INICIALES = {
           "campo": "Alcalá - P.M. El Juncal",
           "estado": "jugado",
           "golesLocal": 0,
-          "golesVisitante": 4
+          "golesVisitante": 4,
+          "acta": "5575365"
         },
         {
           "id": "fed_j12p3",
@@ -10798,7 +10918,8 @@ const DATOS_INICIALES = {
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575363"
         },
         {
           "id": "fed_j12p4",
@@ -10809,7 +10930,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. Margot Moles",
           "estado": "jugado",
           "golesLocal": 9,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "acta": "5575368"
         },
         {
           "id": "fed_j12p5",
@@ -10820,7 +10942,8 @@ const DATOS_INICIALES = {
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
           "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 7
+          "golesVisitante": 7,
+          "acta": "5575364"
         },
         {
           "id": "fed_j12p6",
@@ -10831,7 +10954,8 @@ const DATOS_INICIALES = {
           "campo": "S.S. Reyes - P.M. Valvanera",
           "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575362"
         },
         {
           "id": "fed_j12p7",
@@ -10842,7 +10966,8 @@ const DATOS_INICIALES = {
           "campo": "P.M. La Maso",
           "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 1
+          "golesVisitante": 1,
+          "acta": "5575369"
         },
         {
           "id": "fed_j12p8",
@@ -10853,7 +10978,8 @@ const DATOS_INICIALES = {
           "campo": "Polid. Colegio El Valle Sanchinarro",
           "estado": "jugado",
           "golesLocal": 9,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "acta": "5575366"
         },
         {
           "id": "fed_j13p1",
@@ -10861,7 +10987,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed01",
           "fecha": "2026-12-17T21:00",
-          "campo": "P.M. Majalastablas Los Molinos"
+          "campo": "P.M. Majalastablas Los Molinos",
+          "acta": "5575374"
         },
         {
           "id": "fed_j13p2",
@@ -10869,7 +10996,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed07",
           "fecha": "2026-12-19T16:00",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575373"
         },
         {
           "id": "fed_j13p3",
@@ -10877,7 +11005,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed13",
           "fecha": "2026-12-19T17:00",
-          "campo": "P.M. Navacerrada"
+          "campo": "P.M. Navacerrada",
+          "acta": "5575377"
         },
         {
           "id": "fed_j13p4",
@@ -10885,7 +11014,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed09",
           "fecha": "2026-12-19T19:00",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575376"
         },
         {
           "id": "fed_j13p5",
@@ -10893,7 +11023,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed16",
           "fecha": "2026-12-19T19:45",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575370"
         },
         {
           "id": "fed_j13p6",
@@ -10901,7 +11032,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed02",
           "fecha": "2026-12-19T21:00",
-          "campo": "P.M. Canal Isabel II"
+          "campo": "P.M. Canal Isabel II",
+          "acta": "5575375"
         },
         {
           "id": "fed_j13p7",
@@ -10909,7 +11041,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed15",
           "fecha": "2026-12-20T13:30",
-          "campo": "Torrejón de Ardoz - P.M. Javi Limones"
+          "campo": "Torrejón de Ardoz - P.M. Javi Limones",
+          "acta": "5575371"
         },
         {
           "id": "fed_j13p8",
@@ -10917,7 +11050,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed12",
           "fecha": "2026-12-20T14:00",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575372"
         },
         {
           "id": "fed_j14p1",
@@ -10925,7 +11059,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed16",
           "fecha": "2027-01-10",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575378"
         },
         {
           "id": "fed_j14p2",
@@ -10933,7 +11068,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed03",
           "fecha": "2027-01-10",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575380"
         },
         {
           "id": "fed_j14p3",
@@ -10941,7 +11077,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed14",
           "fecha": "2027-01-10",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575381"
         },
         {
           "id": "fed_j14p4",
@@ -10949,7 +11086,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed10",
           "fecha": "2027-01-10",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575382"
         },
         {
           "id": "fed_j14p5",
@@ -10957,7 +11095,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed05",
           "fecha": "2027-01-10",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575383"
         },
         {
           "id": "fed_j14p6",
@@ -10965,7 +11104,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed08",
           "fecha": "2027-01-09T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575385"
         },
         {
           "id": "fed_j14p7",
@@ -10973,7 +11113,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed11",
           "fecha": "2027-01-09T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575379"
         },
         {
           "id": "fed_j14p8",
@@ -10981,7 +11122,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed06",
           "fecha": "2027-01-09T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575384"
         },
         {
           "id": "fed_j15p1",
@@ -10989,7 +11131,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed15",
           "fecha": "2027-01-17",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575386"
         },
         {
           "id": "fed_j15p2",
@@ -10997,7 +11140,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed12",
           "fecha": "2027-01-17",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575387"
         },
         {
           "id": "fed_j15p3",
@@ -11005,7 +11149,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed07",
           "fecha": "2027-01-17",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575388"
         },
         {
           "id": "fed_j15p4",
@@ -11013,7 +11158,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed01",
           "fecha": "2027-01-17",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575389"
         },
         {
           "id": "fed_j15p5",
@@ -11021,7 +11167,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed02",
           "fecha": "2027-01-17",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575390"
         },
         {
           "id": "fed_j15p6",
@@ -11029,7 +11176,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed09",
           "fecha": "2027-01-17",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575391"
         },
         {
           "id": "fed_j15p7",
@@ -11037,7 +11185,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed13",
           "fecha": "2027-01-17",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575392"
         },
         {
           "id": "fed_j15p8",
@@ -11045,7 +11194,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed04",
           "fecha": "2027-01-17",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575393"
         },
         {
           "id": "fed_j16p1",
@@ -11053,7 +11203,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed08",
           "fecha": "2027-01-24",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575394"
         },
         {
           "id": "fed_j16p2",
@@ -11061,7 +11212,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed13",
           "fecha": "2027-01-24",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575395"
         },
         {
           "id": "fed_j16p3",
@@ -11069,7 +11221,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed09",
           "fecha": "2027-01-24",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575396"
         },
         {
           "id": "fed_j16p4",
@@ -11077,7 +11230,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed02",
           "fecha": "2027-01-24",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575397"
         },
         {
           "id": "fed_j16p5",
@@ -11085,7 +11239,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed01",
           "fecha": "2027-01-24",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575398"
         },
         {
           "id": "fed_j16p6",
@@ -11093,7 +11248,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed07",
           "fecha": "2027-01-24",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575399"
         },
         {
           "id": "fed_j16p7",
@@ -11101,7 +11257,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed12",
           "fecha": "2027-01-24",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575400"
         },
         {
           "id": "fed_j16p8",
@@ -11109,7 +11266,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed04",
           "fecha": "2027-01-23T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575401"
         },
         {
           "id": "fed_j17p1",
@@ -11117,7 +11275,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed06",
           "fecha": "2027-01-31",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575402"
         },
         {
           "id": "fed_j17p2",
@@ -11125,7 +11284,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed05",
           "fecha": "2027-01-31",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575403"
         },
         {
           "id": "fed_j17p3",
@@ -11133,7 +11293,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed03",
           "fecha": "2027-01-31",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575406"
         },
         {
           "id": "fed_j17p4",
@@ -11141,7 +11302,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed11",
           "fecha": "2027-01-31",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575407"
         },
         {
           "id": "fed_j17p5",
@@ -11149,7 +11311,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed16",
           "fecha": "2027-01-31",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575408"
         },
         {
           "id": "fed_j17p6",
@@ -11157,7 +11320,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed15",
           "fecha": "2027-01-31",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575409"
         },
         {
           "id": "fed_j17p7",
@@ -11165,7 +11329,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed10",
           "fecha": "2027-01-30T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575404"
         },
         {
           "id": "fed_j17p8",
@@ -11173,7 +11338,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed14",
           "fecha": "2027-01-30T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575405"
         },
         {
           "id": "fed_j18p1",
@@ -11181,7 +11347,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed06",
           "fecha": "2027-02-07",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575410"
         },
         {
           "id": "fed_j18p2",
@@ -11189,7 +11356,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed08",
           "fecha": "2027-02-07",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575411"
         },
         {
           "id": "fed_j18p3",
@@ -11197,7 +11365,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed13",
           "fecha": "2027-02-07",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575412"
         },
         {
           "id": "fed_j18p4",
@@ -11205,7 +11374,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed09",
           "fecha": "2027-02-07",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575413"
         },
         {
           "id": "fed_j18p5",
@@ -11213,7 +11383,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed02",
           "fecha": "2027-02-07",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575414"
         },
         {
           "id": "fed_j18p6",
@@ -11221,7 +11392,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed01",
           "fecha": "2027-02-07",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575415"
         },
         {
           "id": "fed_j18p7",
@@ -11229,7 +11401,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed04",
           "fecha": "2027-02-07",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575417"
         },
         {
           "id": "fed_j18p8",
@@ -11237,7 +11410,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed07",
           "fecha": "2027-02-06T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575416"
         },
         {
           "id": "fed_j19p1",
@@ -11245,7 +11419,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed05",
           "fecha": "2027-02-14",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575418"
         },
         {
           "id": "fed_j19p2",
@@ -11253,7 +11428,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed10",
           "fecha": "2027-02-14",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575419"
         },
         {
           "id": "fed_j19p3",
@@ -11261,7 +11437,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed14",
           "fecha": "2027-02-14",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575420"
         },
         {
           "id": "fed_j19p4",
@@ -11269,7 +11446,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed16",
           "fecha": "2027-02-14",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575423"
         },
         {
           "id": "fed_j19p5",
@@ -11277,7 +11455,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed15",
           "fecha": "2027-02-14",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575424"
         },
         {
           "id": "fed_j19p6",
@@ -11285,7 +11464,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed12",
           "fecha": "2027-02-14",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575425"
         },
         {
           "id": "fed_j19p7",
@@ -11293,7 +11473,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed03",
           "fecha": "2027-02-13T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575421"
         },
         {
           "id": "fed_j19p8",
@@ -11301,7 +11482,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed11",
           "fecha": "2027-02-13T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575422"
         },
         {
           "id": "fed_j20p1",
@@ -11309,7 +11491,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed05",
           "fecha": "2027-02-21",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575426"
         },
         {
           "id": "fed_j20p2",
@@ -11317,7 +11500,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed06",
           "fecha": "2027-02-21",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575427"
         },
         {
           "id": "fed_j20p3",
@@ -11325,7 +11509,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed08",
           "fecha": "2027-02-21",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575428"
         },
         {
           "id": "fed_j20p4",
@@ -11333,7 +11518,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed13",
           "fecha": "2027-02-21",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575429"
         },
         {
           "id": "fed_j20p5",
@@ -11341,7 +11527,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed09",
           "fecha": "2027-02-21",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575430"
         },
         {
           "id": "fed_j20p6",
@@ -11349,7 +11536,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed01",
           "fecha": "2027-02-21",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575432"
         },
         {
           "id": "fed_j20p7",
@@ -11357,7 +11545,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed04",
           "fecha": "2027-02-21",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575433"
         },
         {
           "id": "fed_j20p8",
@@ -11365,7 +11554,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed02",
           "fecha": "2027-02-20T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575431"
         },
         {
           "id": "fed_j21p1",
@@ -11373,7 +11563,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed10",
           "fecha": "2027-02-28",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575434"
         },
         {
           "id": "fed_j21p2",
@@ -11381,7 +11572,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed14",
           "fecha": "2027-02-28",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575435"
         },
         {
           "id": "fed_j21p3",
@@ -11389,7 +11581,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed03",
           "fecha": "2027-02-28",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575436"
         },
         {
           "id": "fed_j21p4",
@@ -11397,7 +11590,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed11",
           "fecha": "2027-02-28",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575437"
         },
         {
           "id": "fed_j21p5",
@@ -11405,7 +11599,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed12",
           "fecha": "2027-02-28",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575440"
         },
         {
           "id": "fed_j21p6",
@@ -11413,7 +11608,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed07",
           "fecha": "2027-02-28",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575441"
         },
         {
           "id": "fed_j21p7",
@@ -11421,7 +11617,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed16",
           "fecha": "2027-02-27T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575438"
         },
         {
           "id": "fed_j21p8",
@@ -11429,7 +11626,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed15",
           "fecha": "2027-02-27T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575439"
         },
         {
           "id": "fed_j22p1",
@@ -11437,7 +11635,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed10",
           "fecha": "2027-03-07",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575442"
         },
         {
           "id": "fed_j22p2",
@@ -11445,7 +11644,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed05",
           "fecha": "2027-03-07",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575443"
         },
         {
           "id": "fed_j22p3",
@@ -11453,7 +11653,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed06",
           "fecha": "2027-03-07",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575444"
         },
         {
           "id": "fed_j22p4",
@@ -11461,7 +11662,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed08",
           "fecha": "2027-03-07",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575445"
         },
         {
           "id": "fed_j22p5",
@@ -11469,7 +11671,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed09",
           "fecha": "2027-03-07",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575447"
         },
         {
           "id": "fed_j22p6",
@@ -11477,7 +11680,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed02",
           "fecha": "2027-03-07",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575448"
         },
         {
           "id": "fed_j22p7",
@@ -11485,7 +11689,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed04",
           "fecha": "2027-03-07",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575449"
         },
         {
           "id": "fed_j22p8",
@@ -11493,7 +11698,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed13",
           "fecha": "2027-03-06T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575446"
         },
         {
           "id": "fed_j23p1",
@@ -11501,7 +11707,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed14",
           "fecha": "2027-03-21",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575450"
         },
         {
           "id": "fed_j23p2",
@@ -11509,7 +11716,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed03",
           "fecha": "2027-03-21",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575451"
         },
         {
           "id": "fed_j23p3",
@@ -11517,7 +11725,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed11",
           "fecha": "2027-03-21",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575452"
         },
         {
           "id": "fed_j23p4",
@@ -11525,7 +11734,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed16",
           "fecha": "2027-03-21",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575453"
         },
         {
           "id": "fed_j23p5",
@@ -11533,7 +11743,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed15",
           "fecha": "2027-03-21",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575454"
         },
         {
           "id": "fed_j23p6",
@@ -11541,7 +11752,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed01",
           "fecha": "2027-03-21",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575457"
         },
         {
           "id": "fed_j23p7",
@@ -11549,7 +11761,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed12",
           "fecha": "2027-03-20T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575455"
         },
         {
           "id": "fed_j23p8",
@@ -11557,7 +11770,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed07",
           "fecha": "2027-03-20T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575456"
         },
         {
           "id": "fed_j24p1",
@@ -11565,7 +11779,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed14",
           "fecha": "2027-04-04",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575458"
         },
         {
           "id": "fed_j24p2",
@@ -11573,7 +11788,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed10",
           "fecha": "2027-04-04",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575459"
         },
         {
           "id": "fed_j24p3",
@@ -11581,7 +11797,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed05",
           "fecha": "2027-04-04",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575460"
         },
         {
           "id": "fed_j24p4",
@@ -11589,7 +11806,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed08",
           "fecha": "2027-04-04",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575462"
         },
         {
           "id": "fed_j24p5",
@@ -11597,7 +11815,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed13",
           "fecha": "2027-04-04",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575463"
         },
         {
           "id": "fed_j24p6",
@@ -11605,7 +11824,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed09",
           "fecha": "2027-04-04",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575464"
         },
         {
           "id": "fed_j24p7",
@@ -11613,7 +11833,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed04",
           "fecha": "2027-04-04",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575465"
         },
         {
           "id": "fed_j24p8",
@@ -11621,7 +11842,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed06",
           "fecha": "2027-04-03T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575461"
         },
         {
           "id": "fed_j25p1",
@@ -11629,7 +11851,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed03",
           "fecha": "2027-04-11",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575466"
         },
         {
           "id": "fed_j25p2",
@@ -11637,7 +11860,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed11",
           "fecha": "2027-04-11",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575467"
         },
         {
           "id": "fed_j25p3",
@@ -11645,7 +11869,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed16",
           "fecha": "2027-04-11",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575468"
         },
         {
           "id": "fed_j25p4",
@@ -11653,7 +11878,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed15",
           "fecha": "2027-04-11",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575469"
         },
         {
           "id": "fed_j25p5",
@@ -11661,7 +11887,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed12",
           "fecha": "2027-04-11",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575470"
         },
         {
           "id": "fed_j25p6",
@@ -11669,7 +11896,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed07",
           "fecha": "2027-04-11",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575471"
         },
         {
           "id": "fed_j25p7",
@@ -11677,7 +11905,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed01",
           "fecha": "2027-04-10T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575472"
         },
         {
           "id": "fed_j25p8",
@@ -11685,7 +11914,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed02",
           "fecha": "2027-04-10T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575473"
         },
         {
           "id": "fed_j26p1",
@@ -11693,7 +11923,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed03",
           "fecha": "2027-04-18",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575474"
         },
         {
           "id": "fed_j26p2",
@@ -11701,7 +11932,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed14",
           "fecha": "2027-04-18",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575475"
         },
         {
           "id": "fed_j26p3",
@@ -11709,7 +11941,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed05",
           "fecha": "2027-04-18",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575477"
         },
         {
           "id": "fed_j26p4",
@@ -11717,7 +11950,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed06",
           "fecha": "2027-04-18",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575478"
         },
         {
           "id": "fed_j26p5",
@@ -11725,7 +11959,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed08",
           "fecha": "2027-04-18",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575479"
         },
         {
           "id": "fed_j26p6",
@@ -11733,7 +11968,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed13",
           "fecha": "2027-04-18",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575480"
         },
         {
           "id": "fed_j26p7",
@@ -11741,7 +11977,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed10",
           "fecha": "2027-04-17T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575476"
         },
         {
           "id": "fed_j26p8",
@@ -11749,7 +11986,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed04",
           "fecha": "2027-04-17T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575481"
         },
         {
           "id": "fed_j27p1",
@@ -11757,7 +11995,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed11",
           "fecha": "2027-04-25",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575482"
         },
         {
           "id": "fed_j27p2",
@@ -11765,7 +12004,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed16",
           "fecha": "2027-04-25",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575483"
         },
         {
           "id": "fed_j27p3",
@@ -11773,7 +12013,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed15",
           "fecha": "2027-04-25",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575484"
         },
         {
           "id": "fed_j27p4",
@@ -11781,7 +12022,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed12",
           "fecha": "2027-04-25",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575485"
         },
         {
           "id": "fed_j27p5",
@@ -11789,7 +12031,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed07",
           "fecha": "2027-04-25",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575486"
         },
         {
           "id": "fed_j27p6",
@@ -11797,7 +12040,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed01",
           "fecha": "2027-04-25",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575487"
         },
         {
           "id": "fed_j27p7",
@@ -11805,7 +12049,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed02",
           "fecha": "2027-04-25",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575488"
         },
         {
           "id": "fed_j27p8",
@@ -11813,7 +12058,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed09",
           "fecha": "2027-04-24T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575489"
         },
         {
           "id": "fed_j28p1",
@@ -11821,7 +12067,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed11",
           "fecha": "2027-05-09",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575490"
         },
         {
           "id": "fed_j28p2",
@@ -11829,7 +12076,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed14",
           "fecha": "2027-05-09",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575492"
         },
         {
           "id": "fed_j28p3",
@@ -11837,7 +12085,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed10",
           "fecha": "2027-05-09",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575493"
         },
         {
           "id": "fed_j28p4",
@@ -11845,7 +12094,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed05",
           "fecha": "2027-05-09",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575494"
         },
         {
           "id": "fed_j28p5",
@@ -11853,7 +12103,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed06",
           "fecha": "2027-05-09",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575495"
         },
         {
           "id": "fed_j28p6",
@@ -11861,7 +12112,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed04",
           "fecha": "2027-05-08T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575497"
         },
         {
           "id": "fed_j28p7",
@@ -11869,7 +12121,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed03",
           "fecha": "2027-05-08T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575491"
         },
         {
           "id": "fed_j28p8",
@@ -11877,7 +12130,8 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed08",
           "fecha": "2027-05-08T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575496"
         },
         {
           "id": "fed_j29p1",
@@ -11885,7 +12139,8 @@ const DATOS_INICIALES = {
           "local": "fed16",
           "visitante": "fed04",
           "fecha": "2027-05-16",
-          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa"
+          "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "acta": "5575498"
         },
         {
           "id": "fed_j29p2",
@@ -11893,7 +12148,8 @@ const DATOS_INICIALES = {
           "local": "fed11",
           "visitante": "fed15",
           "fecha": "2027-05-16",
-          "campo": "S.S. Reyes - P.M. Valvanera"
+          "campo": "S.S. Reyes - P.M. Valvanera",
+          "acta": "5575499"
         },
         {
           "id": "fed_j29p3",
@@ -11901,7 +12157,8 @@ const DATOS_INICIALES = {
           "local": "fed03",
           "visitante": "fed12",
           "fecha": "2027-05-16",
-          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume"
+          "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "acta": "5575500"
         },
         {
           "id": "fed_j29p4",
@@ -11909,7 +12166,8 @@ const DATOS_INICIALES = {
           "local": "fed14",
           "visitante": "fed07",
           "fecha": "2027-05-16",
-          "campo": "Col. Ntra. Sra. del Pilar"
+          "campo": "Col. Ntra. Sra. del Pilar",
+          "acta": "5575501"
         },
         {
           "id": "fed_j29p5",
@@ -11917,7 +12175,8 @@ const DATOS_INICIALES = {
           "local": "fed10",
           "visitante": "fed01",
           "fecha": "2027-05-16",
-          "campo": "San Fernando - P.M. Justo Gómez Salto"
+          "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "acta": "5575502"
         },
         {
           "id": "fed_j29p6",
@@ -11925,7 +12184,8 @@ const DATOS_INICIALES = {
           "local": "fed05",
           "visitante": "fed02",
           "fecha": "2027-05-16",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575503"
         },
         {
           "id": "fed_j29p7",
@@ -11933,7 +12193,8 @@ const DATOS_INICIALES = {
           "local": "fed06",
           "visitante": "fed09",
           "fecha": "2027-05-16",
-          "campo": "P.M. Ciudad de Los Poetas"
+          "campo": "P.M. Ciudad de Los Poetas",
+          "acta": "5575504"
         },
         {
           "id": "fed_j29p8",
@@ -11941,7 +12202,8 @@ const DATOS_INICIALES = {
           "local": "fed08",
           "visitante": "fed13",
           "fecha": "2027-05-16",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575505"
         },
         {
           "id": "fed_j30p1",
@@ -11949,7 +12211,8 @@ const DATOS_INICIALES = {
           "local": "fed12",
           "visitante": "fed11",
           "fecha": "2027-05-23",
-          "campo": "Alcalá - P.M. El Juncal"
+          "campo": "Alcalá - P.M. El Juncal",
+          "acta": "5575507"
         },
         {
           "id": "fed_j30p2",
@@ -11957,7 +12220,8 @@ const DATOS_INICIALES = {
           "local": "fed07",
           "visitante": "fed03",
           "fecha": "2027-05-23",
-          "campo": "Polid. Colegio El Valle Sanchinarro"
+          "campo": "Polid. Colegio El Valle Sanchinarro",
+          "acta": "5575508"
         },
         {
           "id": "fed_j30p3",
@@ -11965,7 +12229,8 @@ const DATOS_INICIALES = {
           "local": "fed01",
           "visitante": "fed14",
           "fecha": "2027-05-23",
-          "campo": "Col. Agustiniano"
+          "campo": "Col. Agustiniano",
+          "acta": "5575509"
         },
         {
           "id": "fed_j30p4",
@@ -11973,7 +12238,8 @@ const DATOS_INICIALES = {
           "local": "fed02",
           "visitante": "fed10",
           "fecha": "2027-05-23",
-          "campo": "P.M. Margot Moles"
+          "campo": "P.M. Margot Moles",
+          "acta": "5575510"
         },
         {
           "id": "fed_j30p5",
@@ -11981,7 +12247,8 @@ const DATOS_INICIALES = {
           "local": "fed04",
           "visitante": "fed08",
           "fecha": "2027-05-23",
-          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría"
+          "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "acta": "5575513"
         },
         {
           "id": "fed_j30p6",
@@ -11989,7 +12256,8 @@ const DATOS_INICIALES = {
           "local": "fed13",
           "visitante": "fed06",
           "fecha": "2027-05-22T17:40",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575512"
         },
         {
           "id": "fed_j30p7",
@@ -11997,7 +12265,8 @@ const DATOS_INICIALES = {
           "local": "fed15",
           "visitante": "fed16",
           "fecha": "2027-05-22T19:30",
-          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal"
+          "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "acta": "5575506"
         },
         {
           "id": "fed_j30p8",
@@ -12005,12 +12274,14 @@ const DATOS_INICIALES = {
           "local": "fed09",
           "visitante": "fed05",
           "fecha": "2027-05-22T19:45",
-          "campo": "P.M. La Maso"
+          "campo": "P.M. La Maso",
+          "acta": "5575511"
         }
       ],
       "descansos": {},
       "ajustesPuntos": [],
-      "destacado": "fed09"
+      "destacado": "fed09",
+      "actualizado": "2026-12-16T17:26:28.000Z"
     }
   ]
 };
@@ -12024,7 +12295,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T17:05Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T17:24Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12418,6 +12689,7 @@ function normalizarDatos(d) {
         noPresentado: estado === "incomparecencia" && (p.noPresentado === p.local || p.noPresentado === p.visitante) ? p.noPresentado : null,
         fechaReprogramada: p.fechaReprogramada || null,
         ...(grupo ? { grupo } : {}),
+        ...(p.acta && /^\d+$/.test(String(p.acta)) ? { acta: String(p.acta) } : {}),   // Federación: número del acta en la RFFM
       };
     });
   const normAjustes = (lista, ids) => (Array.isArray(lista) ? lista : [])
@@ -13013,7 +13285,8 @@ function filaPartido(p, opc = {}) {
     : `<span>${ic("cal", "ic--xs")} ${esc(fmtDia(p.fecha) + horaAbajo)}</span>`;
   const etiqueta = `${nombreEq(p.local)} contra ${nombreEq(p.visitante)}, jornada ${p.jornada}`;
   const propio = id => (id === dest ? "es-propio" : "") + ((opc.equipo && id === opc.equipo) || (opc.equipos && opc.equipos.includes(id)) ? " es-filtro" : "");
-  const accion = opc.editable ? "editar" : esGay(p) ? "partido" : "";
+  // Gayolas: su partido; Federación: su acta (goles, tarjetas, alineaciones)
+  const accion = opc.editable ? "editar" : esGay(p) ? "partido" : finde ? "acta" : "";
   const contenido = `<span class="match__main">
         <span class="match__team match__team--local ${propio(p.local)}">${esc(nombreEq(p.local))}</span>
         ${centro}
@@ -13022,7 +13295,7 @@ function filaPartido(p, opc = {}) {
       ${opc.textoInc && s.tipo === "inc" ? `<span class="match__inc" style="display:block">${esc(textoIncomparecencia(p))}</span>` : ""}
       <span class="match__meta">${fecha}${finde && !p.campo ? "" : `<span>${ic("pin", "ic--xs")} ${esc(p.campo || "Sin campo")}</span>`}${chips.join("")}</span>`;
   const cuerpo = accion
-    ? `<button class="match__body tap" data-action="${accion}" data-id="${p.id}" aria-label="${esc(etiqueta)}${resEq ? ", " + RES_TXT[resEq] + " de " + esc(nombreEq(opc.equipo)) : ""}${opc.editable ? ": editar el resultado" : ": abrir el partido"}">${contenido}</button>`
+    ? `<button class="match__body tap" data-action="${accion}" data-id="${p.id}" aria-label="${esc(etiqueta)}${resEq ? ", " + RES_TXT[resEq] + " de " + esc(nombreEq(opc.equipo)) : ""}${opc.editable ? ": editar el resultado" : accion === "acta" ? ": ver el acta" : ": abrir el partido"}">${contenido}</button>`
     : `<div class="match__body">${contenido}</div>`;
   return `<div class="match ${opc.compacto ? "match--compacto" : ""} ${opc.editable ? "match--editable" : ""} ${gay ? "es-gay" : ""} ${s.anulado ? "anulado" : ""} ${resEq ? "match--" + resEq : ""}">
     ${cuerpo}${opc.editable ? `<span class="match__lapiz" aria-hidden="true">${ic("edit")}</span>` : ""}</div>`;
@@ -15060,6 +15333,7 @@ const MANUAL = [
     <ul><li>Calendario: cada jornada aparece en su domingo y se colorea con el resultado de Chamberí. Debajo va el día y la hora de su partido, con la inicial del día: S 19:00 es sábado a las 19:00 (L, M, X, J, V, S, D).</li>
       <li>Partidos: cada partido tiene su día, su hora y su pabellón. Si no es el domingo de la jornada, se indica el día. Si la federación aún no lo ha publicado, pone Día y hora por confirmar.</li>
       <li>El escudo de Chamberí, a la izquierda de los filtros: solo sus partidos, con su resumen de victorias, empates y derrotas.</li>
+      <li>Al tocar un partido jugado se abre su acta: los goles con minuto, jugador y cómo iba el marcador; las tarjetas; las alineaciones de los dos equipos (titulares, suplentes y quién no jugó, con capitán y portero); los entrenadores y los árbitros. Abajo hay un enlace al acta en la web de la federación.</li>
       <li>Los datos se actualizan solos desde la web de la federación (ver Cómo se actualizan los datos).</li></ul>
     <p><b>Grupos municipales</b></p>
     <p>Sábado Mañana 1, Sábado Mañana 2, Sábado Tarde y Domingo Mañana 2 son los otros grupos de la Liga Municipal Chamartín. En su clasificación se resaltan los dos primeros. Su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima.</p>`],
@@ -15088,7 +15362,7 @@ const MANUAL = [
     <table><thead><tr><th>Días</th><th>Cuándo consulta la federación</th></tr></thead><tbody>
       <tr><td>Días con algún partido de la Federación con hora</td><td>Cada 10 minutos, de 9:00 a 23:59</td></tr>
       <tr><td>Resto de días</td><td>Cada hora, de 7:00 a 23:00</td></tr></tbody></table>
-    <p>Cada vez compara, partido a partido, el día y la hora, el pabellón y el resultado. Si algo ha cambiado, lo guarda y la web se vuelve a publicar en unos minutos. Si no, no hace nada. Los móviles cogen la Federación nueva al abrir la app, aunque tengan cambios propios en lo demás. Lo que se cambie a mano en la Federación se sustituye por lo que diga la federación.</p>
+    <p>Cada vez compara, partido a partido, el día y la hora, el pabellón y el resultado, y baja el acta de los partidos ya jugados que aún no tenía. Si algo ha cambiado, lo guarda y la web se vuelve a publicar en unos minutos. Si no, no hace nada. Los móviles cogen la Federación nueva al abrir la app, aunque tengan cambios propios en lo demás. Lo que se cambie a mano en la Federación se sustituye por lo que diga la federación.</p>
     <p><b>Publicar en GitHub.</b> La primera vez pide un token de GitHub, que se guarda solo en ese móvil. Si en GitHub hay datos más nuevos que los del móvil, la app avisa antes de sustituirlos.</p>`],
   ["Problemas habituales", `
     <table><thead><tr><th>Problema</th><th>Solución</th></tr></thead><tbody>
@@ -15108,6 +15382,92 @@ function abrirManual() {
     contenido: () => `<div class="manual"><p class="nota">Toca un apartado para abrirlo o cerrarlo.</p>
       ${MANUAL.map(([titulo, html], i) => `<details class="manual__sec" ${i === 0 ? "open" : ""}><summary>${esc(titulo)}${ic("down", "manual__chev")}</summary><div class="manual__txt">${html}</div></details>`).join("")}</div>`,
   });
+}
+
+/* =====================================================================
+   10d. ACTAS DE LA FEDERACIÓN: el detalle de cada partido jugado (goles con minuto y jugador,
+   tarjetas, alineaciones, entrenadores y árbitros). GitHub lo baja de la RFFM a federacion_actas.json;
+   la app lo lee al abrir un partido (y el móvil lo guarda para verlo sin conexión).
+   ===================================================================== */
+let actasFed = null;   // promesa con el contenido de federacion_actas.json (se pide una vez por sesión)
+function cargarActas() {
+  if (!actasFed) actasFed = fetch("federacion_actas.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .catch(e => { actasFed = null; throw e; });
+  return actasFed;
+}
+const urlActaRffm = n => `https://www.rffm.es/acta-partido/${encodeURIComponent(n)}?temporada=22&competicion=26738221&grupo=26771029`;
+
+/** Federación › un partido: su acta. */
+function abrirActa(id) {
+  const p = partidoPorId(id);
+  if (!p) return;
+  const st = { estado: "cargando", acta: null };
+  const o = abrirOverlay({
+    tipo: "full", titulo: `Jornada ${p.jornada} · ${esc(abrevEq(p.local))} – ${esc(abrevEq(p.visitante))}`,
+    contenido: () => contenidoActa(p, st),
+  });
+  cargarActas().then(todas => { st.acta = todas[p.id] || null; st.estado = st.acta && !st.acta.sin ? "ok" : "sin"; o.pintar(); })
+    .catch(() => { st.estado = "error"; o.pintar(); });
+}
+
+function contenidoActa(p, st) {
+  const s = situacion(p), g = p.grupo ? grupoPorId(p.grupo) : null, dest = g && g.destacado;
+  const h = fmtHora(s.fecha);
+  const cuando = !h && g && g.diaJornada != null && !esPasado(s) ? "Día y hora por confirmar" : fmtDia(s.fecha) + (h ? " · " + h : "");
+  const meta = `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(cuando)}</span> <span class="nowrap">${ic("pin", "ic--s")} ${esc(p.campo || "Pabellón por confirmar")}</span></p>`;
+  const centro = s.tipo === "jugado" ? `${p.golesLocal} - ${p.golesVisitante}` : s.tipo === "pendiente" ? "? - ?" : (h || "vs");
+  const eq = id => `<div class="md-eq ${id === dest ? "es-propio" : ""}">${esc(nombreEq(id))}<small>${id === p.local ? "Local" : "Visitante"}</small></div>`;
+  const res = dest && tieneResultado(s) && !s.anulado && (p.local === dest || p.visitante === dest) ? resultadoPara(p, dest) : null;
+  const marcador = `<div class="md ${res ? "md--" + res : ""}">${eq(p.local)}<div class="md-score">${esc(centro)}</div>${eq(p.visitante)}</div>`;
+  const botones = `<div class="botonera">${p.acta ? `<a class="btn btn--outline tap" href="${urlActaRffm(p.acta)}" target="_blank" rel="noopener">${ic("chev-r")} Ver el acta en la RFFM</a>` : ""}
+    <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}" data-g="${esc(p.grupo || "")}">${ic("list")} Ver jornada</button></div>`;
+  const aviso = (icono, texto) => `<div class="aviso aviso--info">${ic(icono)}<span>${texto}</span></div>`;
+  let cuerpo;
+  if (!esPasado(s)) cuerpo = aviso("info", "El acta estará aquí cuando se juegue el partido.");
+  else if (st.estado === "cargando") cuerpo = `<p class="nota">Cargando el acta…</p>`;
+  else if (st.estado === "error") cuerpo = aviso("warn", "No se ha podido cargar el acta. La primera vez hace falta conexión; después se puede ver también sin ella.");
+  else if (st.estado === "sin") cuerpo = aviso("info", st.acta && st.acta.sin ? "La RFFM no tiene el detalle de este partido." : "El acta de este partido aún no se ha descargado: se actualiza sola en unos minutos.");
+  else cuerpo = detalleActa(p, st.acta, dest);
+  return meta + marcador + cuerpo + botones;
+}
+
+function detalleActa(p, a, dest) {
+  const ab = e => abrevEq(e === "l" ? p.local : p.visitante);
+  const esDest = e => !!dest && (e === "l" ? p.local : p.visitante) === dest;
+  const quien = x => `<b>${esc(x.n)}</b>${Number.isInteger(x.d) ? ` <small>(${x.d})</small>` : ""}`;
+  const equipo = e => `<span class="acta-eq ${esDest(e) ? "es-propio" : ""}">${esc(ab(e))}</span>`;
+  // Goles, con el marcador de cada momento
+  let l = 0, v = 0;
+  const TIPO_GOL = { p: " · penalti", pp: " · en propia puerta" };
+  const goles = (a.goles || []).map(x => {
+    if (x.e === "l") l++; else v++;
+    return `<li class="acta-fila"><span class="acta-min">${x.m != null ? x.m + "'" : ""}</span><span class="acta-marc">${l}-${v}</span>
+      <span class="acta-txt">${ic("ball", "ic--xs")} ${quien(x)}<small>${TIPO_GOL[x.t] || ""}</small></span>${equipo(x.e)}</li>`;
+  }).join("");
+  const TARJ = { A: "Amarilla", "2A": "Segunda amarilla (expulsión)", R: "Roja directa" };
+  const tarjetas = (a.tarjetas || []).map(x => `<li class="acta-fila"><span class="acta-min">${x.m != null ? x.m + "'" : ""}</span>
+      <span class="tarj tarj--${x.t}" role="img" aria-label="${TARJ[x.t] || "Tarjeta"}"></span><span class="acta-txt">${quien(x)}<small>${x.t === "A" ? "" : " · " + (x.t === "R" ? "roja directa" : "segunda amarilla")}</small></span>${equipo(x.e)}</li>`).join("");
+  // Alineaciones: titulares y suplentes, con lo que hizo cada uno
+  const marcas = (e, j) => {
+    const gs = (a.goles || []).filter(x => x.n === j.n && (x.t === "pp" ? x.e !== e : x.e === e));
+    const ts = (a.tarjetas || []).filter(x => x.n === j.n && x.e === e);
+    return [gs.filter(x => x.t !== "pp").length ? `<span class="acta-ic" title="Goles">${ic("ball", "ic--xs")}${gs.filter(x => x.t !== "pp").length > 1 ? gs.filter(x => x.t !== "pp").length : ""}</span>` : "",
+      ...ts.map(x => `<span class="tarj tarj--${x.t} tarj--mini" role="img" aria-label="${TARJ[x.t] || "Tarjeta"}"></span>`)].join("");
+  };
+  const jugador = (e, j) => `<li class="acta-jug ${j.jug ? "" : "acta-jug--no"}">${dorsalHtml({ dorsal: j.d })}<span class="acta-jug__n">${esc(j.n)}${j.cap ? ` <span class="acta-tag" title="Capitán">C</span>` : ""}${j.por ? ` <span class="acta-tag" title="Portero">P</span>` : ""}</span>${marcas(e, j)}${j.jug ? "" : `<small>no jugó</small>`}</li>`;
+  const plantilla = e => {
+    const js = (a.jug && a.jug[e]) || [];
+    const tit = js.filter(j => j.tit), sup = js.filter(j => !j.tit);
+    return `<section class="acta-col"><h4 class="${esDest(e) ? "es-propio" : ""}">${esc(nombreEq(e === "l" ? p.local : p.visitante))}</h4>
+      ${js.length ? `<ul class="acta-lista">${tit.map(j => jugador(e, j)).join("")}</ul>${sup.length ? `<p class="acta-sub">Suplentes</p><ul class="acta-lista">${sup.map(j => jugador(e, j)).join("")}</ul>` : ""}` : `<p class="nota">Sin alineación</p>`}
+      ${a.ent && a.ent[e] ? `<p class="acta-ent">Entrenador: <b>${esc(a.ent[e])}</b></p>` : ""}</section>`;
+  };
+  return `<section class="card sec acta-sec"><h3 class="sec__title">${ic("ball")} Goles</h3>${goles ? `<ol class="acta-lista">${goles}</ol>` : `<p class="nota">Sin goles</p>`}</section>
+    <section class="card sec acta-sec"><h3 class="sec__title">${ic("tarjeta")} Tarjetas</h3>${tarjetas ? `<ol class="acta-lista">${tarjetas}</ol>` : `<p class="nota">Sin tarjetas</p>`}</section>
+    <section class="card sec acta-sec"><h3 class="sec__title">${ic("users")} Alineaciones</h3><div class="acta-cols">${plantilla("l")}${plantilla("v")}</div>
+      <p class="nota">C: capitán · P: portero · en gris, convocados que no jugaron.</p></section>
+    ${a.arb && a.arb.length ? `<p class="acta-arb">${ic("whistle", "ic--s")} <span><b>Árbitros:</b> ${esc(a.arb.join(", "))}</span></p>` : ""}`;
 }
 
 /* =====================================================================
@@ -15557,6 +15917,7 @@ const ACCIONES = {
   jornada: el => abrirJornada(Number(el.dataset.j), { grupo: el.dataset.g || (ui.tab === "grupos" && !overlayDe(el) ? grupoVisible().id : null) }),
   partido: el => { const p = partidoPorId(el.dataset.id); if (p) (esGay(p) ? abrirPartidoGay(p.id) : abrirEditar(p.id)); },
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
+  acta: el => abrirActa(el.dataset.id),
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
