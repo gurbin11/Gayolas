@@ -1115,6 +1115,7 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .tiempo--det { margin: -2px 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text); }
 .tiempo--det .ic--tiempo { color: var(--color-brand); }
 .tiempo--det .tiempo__nota { color: var(--grey-ink); }
+.tiempo__franja { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--grey-ink); }
 .tiempo__fuente { display: block; margin-top: 4px; font-size: 13px; color: var(--grey-ink); }
 .tiempo__fuente a { color: var(--color-brand); font-weight: 600; }
 
@@ -9535,7 +9536,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T11:30Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T11:37Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12172,6 +12173,17 @@ function estadoCielo(c) {
   if (c >= 95) return ["Tormenta", "tormenta"];
   return ["", "nube"];
 }
+/** Lo malo que es un estado del cielo (para quedarse con el peor de varias horas). */
+function gravedadCielo(c) {
+  if (c === null || c === undefined) return -1;
+  if (c >= 95) return 9;
+  if (c >= 71 && c <= 77 || c === 85 || c === 86) return 8;
+  if (c === 65 || c === 67 || c === 82) return 7;
+  if (c >= 61 && c <= 66 || c === 80 || c === 81) return 6;
+  if (c >= 51 && c <= 57) return 5;
+  if (c === 45 || c === 48) return 4;
+  return c;   // 0 despejado … 3 nublado
+}
 /** Campo cubierto (pabellón): el tiempo importa menos. Se reconoce por su nombre en la web («PAB») o en la app. */
 function campoCubierto(nombre) {
   const c = (datos.campos || []).find(x => x.nombre === nombre);
@@ -12239,17 +12251,26 @@ function contenidoTiempo(p, modo) {
     }
     return "";
   }
-  // Lluvia: la probabilidad más alta entre la hora del partido y la siguiente (lo que dura el partido)
-  const sig = previsionTiempo.horas[horaMas(clave, 1)];
-  const prob = Math.max(x[1] || 0, (sig && sig[1]) || 0);
-  const [texto, icono] = estadoCielo(x[3]);
+  // Ventana: desde 3 horas antes del partido hasta que acaba (p. ej. a las 10:00 → de 7:00 a 11:00), para saber si llega mojada la pista.
+  // La lluvia de Open-Meteo de cada hora es la de la hora anterior (la de las 8:00 es la de 7:00 a 8:00).
+  const ini = horaMas(clave, -3), fin = horaMas(clave, s.fecha.slice(14, 16) > "00" ? 2 : 1);
+  const ventana = [];
+  for (let k = horaMas(ini, 1); k <= fin; k = horaMas(k, 1)) if (previsionTiempo.horas[k]) ventana.push(previsionTiempo.horas[k]);
+  const v = ventana.length ? ventana : [x];   // si no se puede (fuera de la previsión), la hora del partido
+  const prob = Math.max(0, ...v.map(h => h[1] || 0));
+  const mm = Math.round(v.reduce((t, h) => t + (h[2] || 0), 0) * 10) / 10;
+  const peor = v.reduce((a, h) => (gravedadCielo(h[3]) > gravedadCielo(a) ? h[3] : a), x[3]);
+  const viento = Math.round(Math.max(0, ...v.map(h => h[4] || 0)));
+  const [texto, icono] = estadoCielo(peor);
+  const hhmm = k => String(Number(k.slice(11, 13))) + ":00";
+  const franja = ventana.length ? `de ${hhmm(ini)} a ${hhmm(fin)}` : `a las ${hhmm(clave)}`;
   const temp = x[0] === null ? "" : `<b>${Math.round(x[0])}°</b>`;
   const viejo = Date.now() - previsionTiempo.t > 6 * TIEMPO_CADUCA ? ` <small>(previsión de ${esc(fmtInstante(new Date(previsionTiempo.t).toISOString()))})</small>` : "";
-  const aria = `Tiempo previsto: ${texto}, ${x[0] === null ? "" : Math.round(x[0]) + " grados, "}${prob}% de probabilidad de lluvia, viento ${Math.round(x[4] || 0)} km/h${cubierto ? ", pista cubierta" : ""}`;
-  if (mini) return `<span class="tiempo__mini" role="img" aria-label="${esc(aria)}" title="${esc(texto)}"><span>${ic(icono, "ic--tiempo")}${temp}</span>
+  const aria = `Tiempo previsto ${franja}: ${texto}, ${x[0] === null ? "" : Math.round(x[0]) + " grados a la hora del partido, "}${prob}% de probabilidad de lluvia${mm ? ", " + String(mm).replace(".", ",") + " litros" : ""}, viento hasta ${viento} km/h${cubierto ? ", pista cubierta" : ""}`;
+  if (mini) return `<span class="tiempo__mini" role="img" aria-label="${esc(aria)}" title="${esc(texto + " " + franja)}"><span>${ic(icono, "ic--tiempo")}${temp}</span>
       <span>${ic(cubierto ? "techo" : "gota", "ic--xs")} ${cubierto ? "Cubierta" : prob + "%"}</span></span>`;
-  return `<span class="tiempo__linea" role="img" aria-label="${esc(aria)}">${ic(icono, "ic--tiempo")}${temp}<span class="tiempo__txt">${esc(texto)}</span>
-      <span class="tiempo__dato">${ic("gota", "ic--xs")} ${prob}%</span><span class="tiempo__dato">${ic("viento", "ic--xs")} ${Math.round(x[4] || 0)} km/h</span>${cubierto ? `<span class="tiempo__dato">${ic("techo", "ic--xs")} Cubierta</span>` : ""}</span>${viejo}${fuente}`;
+  return `<span class="tiempo__franja">Tiempo previsto ${esc(franja)}</span><span class="tiempo__linea" role="img" aria-label="${esc(aria)}">${ic(icono, "ic--tiempo")}${temp}<span class="tiempo__txt">${esc(texto)}</span>
+      <span class="tiempo__dato">${ic("gota", "ic--xs")} ${prob}%${mm ? ` · ${String(mm).replace(".", ",")} l/m²` : ""}</span><span class="tiempo__dato">${ic("viento", "ic--xs")} ${viento} km/h</span>${cubierto ? `<span class="tiempo__dato">${ic("techo", "ic--xs")} Cubierta</span>` : ""}</span>${viejo}${fuente}`;
 }
 /** Bloque del tiempo para insertar en una vista: se rellena (o se actualiza) cuando llega la previsión. */
 function bloqueTiempo(p, clase = "", modo = "") {
