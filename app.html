@@ -12002,7 +12002,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T14:58Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T15:09Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12648,6 +12648,7 @@ const GRUPO_PROPIO = { id: "dm1", nombre: "Domingo Mañana 1", dia: 0 };
 const grupoPorId = id => datos.grupos.find(g => g.id === id) || null;
 const GRUPO_POR_DEFECTO = "fed";   // Otras ligas se abre en la Federación, y la Federación en su Calendario
 const SUB_INICIAL = { fed: "calendario" };
+const SIN_PUESTOS_TOP = new Set(["fed"]);   // ligas en las que no se resaltan los dos primeros (la Federación)
 const grupoVisible = () => grupoPorId(ui.grupo) || grupoPorId(GRUPO_POR_DEFECTO) || datos.grupos[0] || null;
 /** Partidos de todos los grupos (el de Gayolas primero). */
 const todosLosPartidos = () => [datos.partidos, ...datos.grupos.map(g => g.partidos)].flat();
@@ -12787,6 +12788,18 @@ function proximoDestacado(gid = GRUPO_POR_DEFECTO) {
   if (!e) return null;
   const p = proximoGay(g.partidos.filter(x => x.local === e || x.visitante === e).sort((a, b) => a.jornada - b.jornada));
   return p && (!esPasado(situacion(p)) || diaPartido(p) === calc.hoy) ? p : null;
+}
+/** Partido del destacado (FS Chamberí) del mismo fin de semana que un partido de Gayolas: el que se juega
+ *  ese sábado o domingo (con día y hora ya confirmados) o, si no, el de la jornada de ese domingo (aunque sea otro día). */
+function destacadoDelFinde(pg, gid = GRUPO_POR_DEFECTO) {
+  const g = grupoPorId(gid), e = g && g.destacado, d = pg ? diaPartido(pg) : "";
+  if (!e || !d) return null;
+  const f = parseFecha(d), base = Date.UTC(f.y, f.mo - 1, f.d);
+  const dom = new Date(base + ((7 - new Date(base).getUTCDay()) % 7) * 86400000).toISOString().slice(0, 10);
+  const sab = new Date(Date.parse(dom) - 86400000).toISOString().slice(0, 10);
+  const suyos = g.partidos.filter(p => p.local === e || p.visitante === e), cg = calcsGrupos[g.id];
+  return suyos.find(p => [sab, dom].includes(diaPartido(p)) && (fmtHora(fechaEfectiva(p)) || p.fechaReprogramada))
+    || suyos.find(p => !p.fechaReprogramada && cg && (cg.jornadas.get(p.jornada) || {}).fecha === dom) || null;
 }
 /** ¿Coinciden el próximo partido de Gayolas (pg) y el del destacado (pc)?
  *  verde: otro día · amarillo: el mismo día · rojo: el mismo día y el del destacado empieza hasta 2 h después
@@ -13236,13 +13249,14 @@ function vistaClasificacion(L = ligaPropia()) {
     if (p.jornada <= ref && !resultadoValido(p) && !cl.anulados.has(p.id)) [p.local, p.visitante].forEach(id => pend.set(id, (pend.get(id) || 0) + 1));
   });
   let activosVistos = 0;
+  const top = SIN_PUESTOS_TOP.has(L.id) ? 0 : 2;   // los dos primeros resaltados (en la Federación, ninguno)
   const filas = cl.filas.map(f => {
     if (!f.eliminado) activosVistos++;
-    const corte = !f.eliminado && activosVistos === 2;
+    const corte = !f.eliminado && top && activosVistos === top;
     const np = pend.get(f.id) || 0;
     const tPend = np ? plural(np, "partido pendiente", "partidos pendientes") + " de jugar" : "";
-    return `<tr class="${f.id === (L.propio || L.destacado) ? "row-gay" : ""} ${f.eliminado ? "row-elim" : ""} ${corte ? "fila-corte" : ""} ${!f.eliminado && f.pos <= 2 ? "row-top" : ""}" data-action="equipo-partidos" data-e="${f.id}">
-      <td class="c-pos">${f.eliminado ? "" : `<span class="pos ${f.pos <= 2 ? "pos--top" : ""}">${f.pos}</span>`}</td>
+    return `<tr class="${f.id === (L.propio || L.destacado) ? "row-gay" : ""} ${f.eliminado ? "row-elim" : ""} ${corte ? "fila-corte" : ""} ${!f.eliminado && f.pos <= top ? "row-top" : ""}" data-action="equipo-partidos" data-e="${f.id}">
+      <td class="c-pos">${f.eliminado ? "" : `<span class="pos ${f.pos <= top ? "pos--top" : ""}">${f.pos}</span>`}</td>
       <th scope="row" class="c-eq"><button class="eq-btn" data-action="equipo-partidos" data-e="${f.id}" aria-label="Ver los partidos de ${esc(f.nombre)}">${esc(f.nombre)}</button>${np ? ` <span class="chip chip--pend pend-ancho" title="${tPend}">${ic("clock", "ic--xs")} ${np} pend.</span>` : ""}</th>
       <td class="c-pj">${f.pj}</td><td class="c-pg">${f.pg}</td><td class="c-pe">${f.pe}</td><td class="c-pp">${f.pp}</td><td class="c-gf">${f.gf}</td><td class="c-gc">${f.gc}</td>
       <td class="c-dg">${f.dg > 0 ? "+" + f.dg : f.dg}</td>
@@ -15074,20 +15088,25 @@ function abrirConvocatoria(id, opc = {}) {
     },
   });
 }
-/** Próximo partido del destacado (FS Chamberí), en pequeño: día y hora, rival y pabellón; el borde, si coincide con el de Gayolas. */
+/** Partido del destacado (FS Chamberí) del mismo fin de semana que uno de Gayolas, en pequeño: día y hora, rival y pabellón;
+ *  el borde, verde, amarillo, rojo o gris, según coincida con el de Gayolas. */
 function bloqueDestacado(pg) {
-  const pc = proximoDestacado();
-  if (!pc) return "";
+  const gD = grupoPorId(GRUPO_POR_DEFECTO);
+  if (!gD || !gD.destacado) return "";
+  const pc = destacadoDelFinde(pg);
+  if (!pc) return `<section class="dest-prox dest-prox--verde dest-prox--nada" aria-label="${esc(nombreEq(gD.destacado))} no juega ese fin de semana">
+    <span class="esc-dest esc-dest--verde">${ic("escudo-" + gD.id, "esc-dest__ic")}</span>
+    <div class="dest-prox__txt"><b>${esc(nombreEq(gD.destacado))}<small>${esc(gD.nombre)}</small></b><span class="dest-prox__estado">No juega ese fin de semana</span></div></section>`;
   const g = grupoPorId(pc.grupo), e = g.destacado, co = coincidencia(pg, pc);
   const f = fechaEfectiva(pc), h = fmtHora(f), local = pc.local === e;
   const cuando = co.c === "pend" ? "Día y hora por confirmar" : fmtDia(f) + (h ? " · " + h : "");
-  return `<section class="dest-prox dest-prox--${co.c}" aria-label="Próximo partido de ${esc(nombreEq(e))}: ${esc(co.txt)}">
+  return `<section class="dest-prox dest-prox--${co.c}" aria-label="Partido de ${esc(nombreEq(e))} ese fin de semana: ${esc(co.txt)}">
     <span class="esc-dest esc-dest--${co.c}" title="${esc(co.txt)}">${ic("escudo-" + g.id, "esc-dest__ic")}</span>
     <div class="dest-prox__txt"><b>${esc(nombreEq(e))}<small>${esc(g.nombre)} · J${pc.jornada}</small></b>
       <span>${ic("cal", "ic--xs")} ${esc(cuando)}</span>
       <span>${ic("ball", "ic--xs")} ${local ? "Local" : "Visitante"} contra <b>${esc(nombreEq(local ? pc.visitante : pc.local))}</b></span>
       <span>${ic("pin", "ic--xs")} ${esc(pc.campo || "Pabellón por confirmar")}</span>
-      <span class="dest-prox__estado">${esc(co.txt)}</span></div>
+      <span class="dest-prox__estado">${esc(co.c === "pend" ? "Aún no se sabe si coincide con Gayolas" : co.txt)}</span></div>
   </section>`;
 }
 function convVer(p, opc = {}) {
@@ -15103,7 +15122,7 @@ function convVer(p, opc = {}) {
           return `<li>${jugConDorsal(j)}${extra ? `<small>${esc(extra)}</small>` : ""}</li>`; }).join("")}</ul>` : `<p class="nota">Ninguna</p>`}</section>
     </div>
     ${sin.length ? `<div class="nota sin-resp"><b>Sin respuesta (${sin.length}):</b><span class="jug-lista">${sin.map(j => jugConDorsal(j)).join("")}</span></div>` : ""}
-    ${opc.destacado ? bloqueDestacado(p) : ""}
+    ${esPasado(situacion(p)) ? "" : bloqueDestacado(p)}
     <div class="botonera"><button class="btn btn--primary tap" data-action="conv-pedir-edicion" aria-label="${modoEdicion ? "Editar la convocatoria" : "Editar la convocatoria (pide la contraseña de edición)"}">${ic(modoEdicion ? "edit" : "lock")} Editar</button>
       <button class="btn btn--tonal tap" data-action="copiar-conv" data-id="${p.id}">${ic("copy")} Copiar</button>
       <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}">${ic("list")} Ver jornada</button></div>`;
@@ -15332,7 +15351,7 @@ const ACCIONES = {
     const p = partidoPorId(el.dataset.id);
     if (!p) return;
     if (esPasado(situacion(p))) abrirDetalleGay(p.id);
-    else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}`, destacado: true });
+    else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}` });
   },
   editar: el => abrirEditar(el.dataset.id),
   "equipo-partidos": el => abrirPartidosDeEquipo(el.dataset.e),
