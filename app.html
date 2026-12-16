@@ -243,8 +243,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .home.home--alerta { gap: 6px; }
 .home--alerta .home-alerta { min-height: 48px; padding: 4px 12px; }
 .home--alerta .home-prox { padding: 9px 14px; }
-.home--alerta .home-prox__btns { margin-top: 8px; }
-.home--alerta .home-prox__btns .btn { min-height: 40px; padding: 4px 10px; }
 .home--alerta .home-cab { min-height: 30px; }
 .home--alerta .home-cab .btn--text { min-height: 36px; padding: 4px 8px; }
 .home--alerta .mini-tabla td { padding: 2px 4px; }
@@ -672,8 +670,12 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .home-prox__res { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 8px; background: rgba(255, 255, 255, .16); }
 .home-prox__meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; font-size: 15px; color: #e3e9f4; }
 .home-prox__meta span { display: inline-flex; align-items: center; gap: 6px; }
-.home-prox__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.home-prox__btns .btn { min-height: 44px; padding: 6px 10px; font-size: 15px; }
+/* Toda la tarjeta abre el partido: un botón transparente la cubre entera */
+.home-prox__abrir { position: absolute; inset: 0; z-index: 2; width: 100%; border-radius: inherit; background: transparent; }
+.home-prox__abrir:active { background: rgba(255, 255, 255, .08); }
+.home-prox__abrir:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.home-prox__der { display: inline-flex; align-items: center; gap: 6px; }
+.ic.home-prox__chev { width: 20px; height: 20px; color: #c9d4e8; margin-right: -4px; }
 .btn--blanco { background: #fff; color: var(--color-brand); }
 .btn--borde { border: 1.5px solid rgba(255, 255, 255, .65); color: #fff; }
 .chip--bajas { background: var(--loss); color: #fff; }
@@ -9536,7 +9538,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T11:37Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T11:44Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -10627,14 +10629,12 @@ function vistaInicio() {
         <g fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="380" height="180" rx="4"/><path d="M200 10v180"/><circle cx="200" cy="100" r="34"/>
         <path d="M10 40a60 60 0 0 1 0 120M390 40a60 60 0 0 0 0 120"/></g></svg>
       <div class="home-prox__top"><span class="hero__overline">${ic("ball", "ic--s")} ${esHoy ? "Hoy" : futuro ? "Próximo" : "Último"} · J${pg.jornada} · ${local ? "Local" : "Visitante"}</span>
-        ${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}</div>
+        <span class="home-prox__der">${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}${ic("chev-r", "home-prox__chev")}</span></div>
       <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival: </span>${esc(nombreEq(rivalDe(pg)))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pg))}</span>` : ""}</div>
         ${futuro ? bloqueTiempo(pg, "tiempo--hero", "mini") : ""}</div>
       <div class="home-prox__meta"><span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${fmtHora(s.fecha) ? `<span>${ic("clock", "ic--s")} ${esc(fmtHora(s.fecha))}</span>` : ""}<span>${ic("pin", "ic--s")} ${esc(pg.campo || "Sin campo")}</span></div>
-      <div class="home-prox__btns">
-        ${futuro ? `<button class="btn btn--blanco tap" data-action="convocatoria" data-id="${pg.id}">${ic("users")} Convocatoria</button>`
-          : `<button class="btn btn--blanco tap" data-action="partido-gay" data-id="${pg.id}">${ic("ball")} Ver partido</button>`}
-        <button class="btn btn--borde tap" data-action="jornada" data-j="${pg.jornada}">${ic("list")} Ver jornada</button></div>
+      <button class="home-prox__abrir tap" data-action="abrir-prox" data-id="${pg.id}"
+        aria-label="Abrir el partido de la jornada ${pg.jornada} contra ${esc(nombreEq(rivalDe(pg)))}${futuro ? ": convocatoria y jornada" : ""}"></button>
     </section>`;
   }
   // Clasificación resumida: 2 primeros + Gayolas (o los 3 primeros si Gayolas está entre los 2 primeros)
@@ -12454,12 +12454,12 @@ function seccionGolesEd(p, d) {
 }
 
 /* ----- Convocatoria: dos columnas (convocados y bajas); se edita tras pulsar Editar ----- */
-function abrirConvocatoria(id) {
+function abrirConvocatoria(id, opc = {}) {
   const p = partidoPorId(id);
   if (!p) return;
   const st = { modo: "ver" };
   const o = abrirOverlay({
-    tipo: "full", titulo: `Convocatoria · J${p.jornada}`, refrescable: true,
+    tipo: "full", titulo: opc.titulo || `Convocatoria · J${p.jornada}`, refrescable: true,
     contenido: () => (st.modo === "editar" && modoEdicion ? convEditar(p) : convVer(p)),
     acciones: {
       "conv-editar": () => { st.modo = "editar"; o.pintar(); o.cuerpo.scrollTop = 0; },
@@ -12698,6 +12698,13 @@ const ACCIONES = {
   partido: el => { const p = partidoPorId(el.dataset.id); if (p) (esGay(p) ? abrirPartidoGay(p.id) : abrirEditar(p.id)); },
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
   convocatoria: el => abrirConvocatoria(el.dataset.id),
+  // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
+  "abrir-prox": el => {
+    const p = partidoPorId(el.dataset.id);
+    if (!p) return;
+    if (esPasado(situacion(p))) abrirDetalleGay(p.id);
+    else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}` });
+  },
   editar: el => abrirEditar(el.dataset.id),
   "equipo-partidos": el => abrirPartidosDeEquipo(el.dataset.e),
   "gol-nuevo": el => {
