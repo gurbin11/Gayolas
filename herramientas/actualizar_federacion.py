@@ -2,7 +2,7 @@
 (Tercera División FS, Grupo 4): día, hora y pabellón de cada partido, y resultados.
 
 Lo ejecuta GitHub (.github/workflows/federacion.yml) cada 30 minutos, pero solo baja la RFFM:
- - todos los días entre las 7:00 y las 7:59 (hora de Madrid), y
+ - todos los días a las 7, 12, 17 y 21 (en cada una de esas horas, hora de Madrid), y
  - los días con partidos de la Federación, desde 1 h 30 antes del inicio del primero
    hasta 3 h 30 después del inicio del último de ese día.
 Lanzado a mano (o con --siempre), la baja siempre. Solo toca el grupo «fed»
@@ -97,12 +97,13 @@ def aplicar(g, web):
 
 MADRID = ZoneInfo("Europe/Madrid")
 ANTES, DESPUES = datetime.timedelta(minutes=90), datetime.timedelta(minutes=210)
+HORAS_DIARIAS = (7, 12, 17, 21)
 
 
 def motivo_para_bajar(g, ahora):
     """Por qué toca bajar la RFFM ahora (hora de Madrid, sin zona), o None si no toca."""
-    if ahora.hour == 7:
-        return "actualización diaria de las 7"
+    if ahora.hour in HORAS_DIARIAS:
+        return f"actualización diaria de las {ahora.hour}"
     # Partidos con hora de hoy y de ayer (por si el último de ayer acabó pasada la medianoche)
     for dia in (ahora.date(), ahora.date() - datetime.timedelta(days=1)):
         horas = sorted(datetime.datetime.fromisoformat(p["fecha"]) for p in g["partidos"]
@@ -128,7 +129,7 @@ def main(ruta, siempre=False):
     ahora = datetime.datetime.now(MADRID).replace(tzinfo=None, second=0, microsecond=0)
     motivo = "lanzado a mano" if siempre else motivo_para_bajar(g, ahora)
     if not motivo:
-        print(f"{ahora:%d/%m %H:%M}: no toca (ni son las 7 ni hay partidos de la Federación a esta hora)")
+        print(f"{ahora:%d/%m %H:%M}: no toca (no es hora de la actualización diaria ni hay partidos de la Federación a esta hora)")
         return
     print(f"{ahora:%d/%m %H:%M}: se actualiza ({motivo})")
     cal, web = partidos_web(bajar(URL))

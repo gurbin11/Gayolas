@@ -1,6 +1,6 @@
 # Mantiene al día la liga «Federación» (Tercera División FS, Grupo 4) con el calendario de la RFFM:
 # resultados, días, horas y pabellones. GitHub lo lanza cada 30 minutos, pero solo baja la RFFM
-#  - todos los días a las 7 (de 7:00 a 7:59, hora de Madrid), y
+#  - todos los días a las 7, 12, 17 y 21 (hora de Madrid), y
 #  - los días con partidos de la Federación, desde 1 h 30 antes del primero hasta 3 h 30 después del último.
 # Si hay algo nuevo, lo guarda en app.html y vuelve a publicar la web.
 # También se puede lanzar a mano: pestaña Actions › «Actualizar Federación» › Run workflow.
