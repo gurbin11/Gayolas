@@ -12002,7 +12002,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T15:19Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T16:22Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13778,6 +13778,7 @@ function abrirAjustes() {
   abrirOverlay({
     tipo: "sheet", titulo: "Ajustes",
     contenido: () => `<div class="lista-acc">
+      ${eventoInstalar && !enModoApp() ? `<button class="tap" data-action="instalar-app">${ic("download")}<span><strong>Instalar la app</strong><small>En este móvil, con el escudo como icono, a pantalla completa y también sin conexión</small></span></button>` : ""}
       ${modoEdicion
         ? `<button class="tap edicion-on" data-action="salir-edicion">${ic("check")}<span><strong>Modo edición activado</strong><small>Pulsa para salir y dejar la app solo para consultar</small></span></button>`
         : `<button class="tap" data-action="modo-edicion">${ic("edit")}<span><strong>Modo edición</strong><small>${claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"}</small></span></button>`}
@@ -14903,6 +14904,35 @@ function bloqueTiempo(p, clase = "", modo = "") {
 }
 
 /* =====================================================================
+   10b. APP INSTALABLE (Android): en la web publicada (GitHub Pages) se enlazan el manifiesto
+   (manifest.webmanifest, con el nombre y los iconos) y el trabajador que deja abrirla sin conexión (sw.js).
+   Así Chrome ofrece «Instalar aplicación». En otros visores (archivo suelto, vista previa) no se hace nada.
+   ===================================================================== */
+const ES_WEB_PUBLICADA = location.protocol !== "file:" && /(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname);
+var eventoInstalar = null;   // ofrecimiento de Chrome para instalar la app (si este móvil puede)
+if (ES_WEB_PUBLICADA) {
+  try {
+    [["manifest", "manifest.webmanifest"], ["icon", "iconos/gayolas-192.png"], ["apple-touch-icon", "iconos/gayolas-180.png"]].forEach(([rel, href]) => {
+      if (document.querySelector(`link[rel="${rel}"]`)) return;
+      const l = document.createElement("link"); l.rel = rel; l.href = href; document.head.appendChild(l);
+    });
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* sin modo sin conexión */ }));
+  } catch (e) { /* sin app instalable: la web sigue funcionando igual */ }
+}
+window.addEventListener("beforeinstallprompt", e => { eventoInstalar = e; refrescarOverlays(); });
+window.addEventListener("appinstalled", () => { eventoInstalar = null; avisar("App instalada en el móvil"); refrescarOverlays(); });
+/** ¿Se está usando ya como app instalada (sin la barra del navegador)? */
+const enModoApp = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
+/** Ajustes › Instalar la app: el aviso de instalación de Chrome. */
+async function instalarApp() {
+  const e = eventoInstalar;
+  if (!e) return;
+  eventoInstalar = null;
+  try { e.prompt(); await e.userChoice; } catch (x) { /* el usuario lo cerró */ }
+  refrescarOverlays();
+}
+
+/* =====================================================================
    9b. PARTIDO DE GAYOLAS: DETALLE, CONVOCATORIA Y FICHA DE JUGADOR
    ===================================================================== */
 /** Partido de Gayolas: si ya pasó abre su detalle; si es futuro, su convocatoria. */
@@ -15349,6 +15379,7 @@ const ACCIONES = {
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
+  "instalar-app": () => instalarApp(),
   "abrir-prox": el => {
     const p = partidoPorId(el.dataset.id);
     if (!p) return;

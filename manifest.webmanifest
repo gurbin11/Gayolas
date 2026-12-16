@@ -1,0 +1,19 @@
+{
+  "name": "Gayolas · Liga Municipal Chamartín",
+  "short_name": "Gayolas",
+  "description": "Clasificación, partidos, convocatorias y estadísticas de Gayolas, y las otras ligas",
+  "lang": "es",
+  "id": "./app.html",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "iconos/gayolas-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/gayolas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/gayolas-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "iconos/gayolas-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
