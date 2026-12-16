@@ -1029,7 +1029,13 @@ html.snap-liga { scroll-snap-type: y proximity; }
 /* =====================================================================
    Otros grupos
    ===================================================================== */
-.grupos-sel { display: flex; gap: 6px; margin-top: -6px; }
+.grupos-sel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
+.grupos-sel__b.grupos-sel__b--ancho { flex: 1 1 100%; min-height: 44px; flex-direction: row; gap: 8px; }
+.grupos-sel__b--ancho small { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xtable--ancha { table-layout: fixed; }
+.xwrap.xwrap--desliza { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Al deslizar, la columna de los locales se queda fija a la izquierda */
+.xtable--ancha tbody th, .xtable--ancha thead tr:first-child > :first-child { position: sticky; left: 0; z-index: 2; background: var(--color-bg); box-shadow: 1px 0 0 var(--color-border); }
 .grupos-sel__b {
   flex: 1 1 0; min-width: 0; min-height: 50px; padding: 4px 4px; border-radius: 12px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.12; text-align: center;
@@ -1171,74 +1177,75 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 </style>
 </head>
 <body>
+<!-- Iconos SVG (sin recursos externos) -->
 <svg id="app-iconos" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"></path></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"></path><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"></path></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"></path><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"></path></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"></path></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"></path><path d="M13.5 6.5l4 4"></path></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"></path></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></symbol>
-  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"></circle><path d="M8.5 9H21v4.5h-6.6"></path><circle cx="8.5" cy="14.5" r="1.4"></circle><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"></path></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"></path><circle cx="12" cy="12" r="3.2"></circle></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"></path></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"></path></symbol>
-  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"></path><path d="M4.5 4.5V9H9"></path></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"></path></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"></path></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"></path></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"></path></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></symbol>
-  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"></rect><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"></rect><path d="M10 7.25h4M10 16.75h4"></path></symbol>
-<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"></rect></symbol>
-<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"></path></symbol>
-<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"></path><rect x="10" y="9.8" width="4" height="4.4" rx="1"></rect></symbol>
-<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"></path></symbol>
-<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"></path><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"></path></symbol>
-<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"></path><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"></path><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"></path><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"></circle><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"></circle><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"></ellipse><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"></path><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"></path><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"></path><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"></path><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"></path></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"></circle><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"></path></symbol>
-<symbol id="i-camiseta" viewBox="0 0 32 32"><path d="M11.2 3.2L4.6 6.2 1.4 12.4l4.5 2.3L6.8 13v16h18.4V13l.9 1.7 4.5-2.3-3.2-6.2-6.6-3c-.8 1.9-2.7 3.2-4.8 3.2s-4-1.3-4.8-3.2z"></path></symbol>
-<symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"></path></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"></circle></symbol>
-<symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"></path></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"></circle><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path></symbol>
-<symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path></symbol>
-<symbol id="i-tc-lluvia" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="stroke:#3b9cff;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M11.5 23l-1.4 3.6M16.5 23l-1.4 3.6M21.5 23l-1.4 3.6"></path></g></symbol>
-<symbol id="i-tc-nieve" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="fill:#7cc4ff;stroke:none"><circle cx="11" cy="24.5" r="1.6"></circle><circle cx="16.5" cy="23.5" r="1.6"></circle><circle cx="22" cy="24.5" r="1.6"></circle><circle cx="13.5" cy="28.5" r="1.6"></circle><circle cx="19" cy="28.5" r="1.6"></circle></g></symbol>
-<symbol id="i-tc-tormenta" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><path d="M17.5 19.5l-4 6.2h4l-2.2 5" style="fill:none;stroke:#f5b800;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></symbol>
-<symbol id="i-tc-niebla" viewBox="0 0 32 32"><path d="M10 17h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 5.2 5.9 5.9 0 0 0 10 17z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="stroke:#a9b7cc;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M5 21h22M7.5 25h17M10 29h12"></path></g></symbol>
-<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></symbol>
-<symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"></circle><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"></path><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"></path></symbol>
-<symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"></path></symbol>
-<symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"></path></symbol>
-<symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M8 19h.01M12 18h.01M16 19h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"></path></symbol>
-<symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M12.5 15.5l-2 3.5h3l-2 3.5"></path></symbol>
-<symbol id="i-niebla" viewBox="0 0 24 24"><path d="M7.5 12h10a4 4 0 0 0 .3-7.98A5.6 5.6 0 0 0 7.2 4.2"></path><path d="M4 15.5h16M6 19h12M8 22h8"></path></symbol>
-<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"></path></symbol>
-<symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"></path></symbol>
-<symbol id="i-techo" viewBox="0 0 24 24"><path d="M3 11l9-6 9 6M5 10v10h14V10"></path></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></symbol>
-<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"></circle><circle cx="6.4" cy="16.4" r="3.4"></circle><circle cx="17.6" cy="16.4" r="3.4"></circle></symbol>
-<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"></path><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"></path><path d="M8 3.5v2.5M12 3.5v2.5"></path></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.1"></path></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h5v-6h4v6h5V9.5"></path></symbol>
-  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"></path><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"></path><path d="M8.5 12.5v5M11.5 12.5v5"></path></symbol>
-  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"></circle><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"></path><path d="M15.5 4.8L19.5 8.5 15.6 12"></path></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"></path></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-6.6"/><circle cx="8.5" cy="14.5" r="1.4"/><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"/><path d="M10 7.25h4M10 16.75h4"/></symbol>
+<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
+<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"/><rect x="10" y="9.8" width="4" height="4.4" rx="1"/></symbol>
+<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
+<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
+<symbol id="i-camiseta" viewBox="0 0 32 32"><path d="M11.2 3.2L4.6 6.2 1.4 12.4l4.5 2.3L6.8 13v16h18.4V13l.9 1.7 4.5-2.3-3.2-6.2-6.6-3c-.8 1.9-2.7 3.2-4.8 3.2s-4-1.3-4.8-3.2z"/></symbol>
+<symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"/></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"/><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-lluvia" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#3b9cff;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M11.5 23l-1.4 3.6M16.5 23l-1.4 3.6M21.5 23l-1.4 3.6"/></g></symbol>
+<symbol id="i-tc-nieve" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="fill:#7cc4ff;stroke:none"><circle cx="11" cy="24.5" r="1.6"/><circle cx="16.5" cy="23.5" r="1.6"/><circle cx="22" cy="24.5" r="1.6"/><circle cx="13.5" cy="28.5" r="1.6"/><circle cx="19" cy="28.5" r="1.6"/></g></symbol>
+<symbol id="i-tc-tormenta" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><path d="M17.5 19.5l-4 6.2h4l-2.2 5" style="fill:none;stroke:#f5b800;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+<symbol id="i-tc-niebla" viewBox="0 0 32 32"><path d="M10 17h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 5.2 5.9 5.9 0 0 0 10 17z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#a9b7cc;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M5 21h22M7.5 25h17M10 29h12"/></g></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+<symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"/></symbol>
+<symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"/></symbol>
+<symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></symbol>
+<symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8 19h.01M12 18h.01M16 19h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/></symbol>
+<symbol id="i-niebla" viewBox="0 0 24 24"><path d="M7.5 12h10a4 4 0 0 0 .3-7.98A5.6 5.6 0 0 0 7.2 4.2"/><path d="M4 15.5h16M6 19h12M8 22h8"/></symbol>
+<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/></symbol>
+<symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"/></symbol>
+<symbol id="i-techo" viewBox="0 0 24 24"><path d="M3 11l9-6 9 6M5 10v10h14V10"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"/><circle cx="6.4" cy="16.4" r="3.4"/><circle cx="17.6" cy="16.4" r="3.4"/></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
+  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"/><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"/><path d="M15.5 4.8L19.5 8.5 15.6 12"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
 </svg>
 
 <header class="appbar" id="app-barra">
   <div class="appbar__inner" id="appbar-inner">
-    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
     <button class="appbar__edicion tap" data-action="ajustes" aria-label="Modo edición activado. Abrir ajustes"><svg class="ic ic--xs" aria-hidden="true"><use href="#i-edit"></use></svg> Edición</button>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
@@ -1268,10 +1275,8 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 </nav>
 
 <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
-
-<input type="file" id="input-importar" accept=".json,application/json" hidden="">
-
-<input type="file" id="input-web" hidden="">
+<input type="file" id="input-importar" accept=".json,application/json" hidden>
+<input type="file" id="input-web" hidden>
 
 <script id="app-script">
 "use strict";
@@ -9613,6 +9618,2351 @@ const DATOS_INICIALES = {
         "18": "dm203"
       },
       "ajustesPuntos": []
+    },
+    {
+      "id": "fed",
+      "nombre": "Federación",
+      "subtitulo": "Tercera División FS · Grupo 3",
+      "dia": 6,
+      "equipos": [
+        {
+          "id": "fed01",
+          "nombre": "Andrés Segovia Móstoles",
+          "abrev": "ASM",
+          "aliasWeb": [
+            "C.D.E. ANDRES SEGOVIA-MOSTOLES 'A'"
+          ]
+        },
+        {
+          "id": "fed02",
+          "nombre": "Arganda Futsal",
+          "abrev": "ARG",
+          "aliasWeb": [
+            "CLUB ARGANDA FUTSAL - ALBERO-MUDANZAS SEGOVIANA 'A'"
+          ]
+        },
+        {
+          "id": "fed03",
+          "nombre": "Autoescuela Simancas",
+          "abrev": "SIM",
+          "aliasWeb": [
+            "AGRUPACION AUTO-ESCUELA SIMANCAS - DYNAVIN 'A'"
+          ]
+        },
+        {
+          "id": "fed04",
+          "nombre": "Casco Antiguo Carabanchel",
+          "abrev": "CAC",
+          "aliasWeb": [
+            "C.D.E. CASCO ANTIGUO CARABANCHEL 'A'"
+          ]
+        },
+        {
+          "id": "fed05",
+          "nombre": "Don P'alpie Aranjuez",
+          "abrev": "ARA",
+          "aliasWeb": [
+            "DON P'ALPIE ARANJUEZ F.S.- CAFETERIA LA TACITA"
+          ]
+        },
+        {
+          "id": "fed06",
+          "nombre": "Eurosiris",
+          "abrev": "EUR",
+          "aliasWeb": [
+            "CDE C.F.S. EUROSIRIS - BINGO LAS VEGAS 'A'"
+          ]
+        },
+        {
+          "id": "fed07",
+          "nombre": "FS Diagonal",
+          "abrev": "DIA",
+          "aliasWeb": [
+            "F.S. DIAGONAL 'A'"
+          ]
+        },
+        {
+          "id": "fed08",
+          "nombre": "Futsala Villaverde",
+          "abrev": "VIL",
+          "aliasWeb": [
+            "FUTSALA VILLAVERDE 'A'"
+          ]
+        },
+        {
+          "id": "fed09",
+          "nombre": "La Villa Móstoles",
+          "abrev": "LVM",
+          "aliasWeb": [
+            "C.D. LA VILLA MOSTOLES 'A'"
+          ]
+        },
+        {
+          "id": "fed10",
+          "nombre": "Obispo Perelló",
+          "abrev": "OBI",
+          "aliasWeb": [
+            "A.D. OBISPO PERELLO 'A'"
+          ]
+        },
+        {
+          "id": "fed11",
+          "nombre": "Pinar de San José Alcorcón",
+          "abrev": "PSJ",
+          "aliasWeb": [
+            "C.D.E. PINAR DE SAN JOSE - ALCORCON 'A'"
+          ]
+        },
+        {
+          "id": "fed12",
+          "nombre": "Rivas Futsal",
+          "abrev": "RIV",
+          "aliasWeb": [
+            "CD RIVAS FUTSAL - YOUFIRST SMART FINACE"
+          ]
+        },
+        {
+          "id": "fed13",
+          "nombre": "Sporting Las Águilas",
+          "abrev": "AGU",
+          "aliasWeb": [
+            "CDB SPORTING LAS AGUILAS DE MADRID - PARISAT 'A'"
+          ]
+        },
+        {
+          "id": "fed14",
+          "nombre": "Sporting Morata",
+          "abrev": "MOR",
+          "aliasWeb": [
+            "CDE SPORTING MORATA F.S. 'A'"
+          ]
+        },
+        {
+          "id": "fed15",
+          "nombre": "Trabenco Zarzaquemada",
+          "abrev": "TRA",
+          "aliasWeb": [
+            "ATLETICO TRABENCO ZARZAQUEMADA 'A'"
+          ]
+        },
+        {
+          "id": "fed16",
+          "nombre": "Villa de Vallecas",
+          "abrev": "VAL",
+          "aliasWeb": [
+            "C.D.E. CIUDAD VILLA DE VALLECAS F.S."
+          ]
+        }
+      ],
+      "partidos": [
+        {
+          "id": "fed_j01p1",
+          "jornada": 1,
+          "local": "fed02",
+          "visitante": "fed15",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 0,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j01p2",
+          "jornada": 1,
+          "local": "fed04",
+          "visitante": "fed05",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j01p3",
+          "jornada": 1,
+          "local": "fed03",
+          "visitante": "fed16",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 1
+        },
+        {
+          "id": "fed_j01p4",
+          "jornada": 1,
+          "local": "fed07",
+          "visitante": "fed01",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 1
+        },
+        {
+          "id": "fed_j01p5",
+          "jornada": 1,
+          "local": "fed09",
+          "visitante": "fed08",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j01p6",
+          "jornada": 1,
+          "local": "fed11",
+          "visitante": "fed14",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j01p7",
+          "jornada": 1,
+          "local": "fed06",
+          "visitante": "fed12",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j01p8",
+          "jornada": 1,
+          "local": "fed13",
+          "visitante": "fed10",
+          "fecha": "2026-09-19",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j02p1",
+          "jornada": 2,
+          "local": "fed01",
+          "visitante": "fed03",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j02p2",
+          "jornada": 2,
+          "local": "fed12",
+          "visitante": "fed02",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j02p3",
+          "jornada": 2,
+          "local": "fed08",
+          "visitante": "fed04",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j02p4",
+          "jornada": 2,
+          "local": "fed10",
+          "visitante": "fed09",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 10,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j02p5",
+          "jornada": 2,
+          "local": "fed15",
+          "visitante": "fed07",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j02p6",
+          "jornada": 2,
+          "local": "fed14",
+          "visitante": "fed06",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j02p7",
+          "jornada": 2,
+          "local": "fed16",
+          "visitante": "fed13",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j02p8",
+          "jornada": 2,
+          "local": "fed05",
+          "visitante": "fed11",
+          "fecha": "2026-09-26",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j03p1",
+          "jornada": 3,
+          "local": "fed03",
+          "visitante": "fed15",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j03p2",
+          "jornada": 3,
+          "local": "fed04",
+          "visitante": "fed10",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j03p3",
+          "jornada": 3,
+          "local": "fed16",
+          "visitante": "fed01",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j03p4",
+          "jornada": 3,
+          "local": "fed07",
+          "visitante": "fed12",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 11,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j03p5",
+          "jornada": 3,
+          "local": "fed11",
+          "visitante": "fed08",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j03p6",
+          "jornada": 3,
+          "local": "fed02",
+          "visitante": "fed14",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j03p7",
+          "jornada": 3,
+          "local": "fed06",
+          "visitante": "fed05",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j03p8",
+          "jornada": 3,
+          "local": "fed13",
+          "visitante": "fed09",
+          "fecha": "2026-10-03",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 8,
+          "golesVisitante": 1
+        },
+        {
+          "id": "fed_j04p1",
+          "jornada": 4,
+          "local": "fed01",
+          "visitante": "fed13",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j04p2",
+          "jornada": 4,
+          "local": "fed14",
+          "visitante": "fed07",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j04p3",
+          "jornada": 4,
+          "local": "fed09",
+          "visitante": "fed04",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j04p4",
+          "jornada": 4,
+          "local": "fed05",
+          "visitante": "fed02",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j04p5",
+          "jornada": 4,
+          "local": "fed15",
+          "visitante": "fed16",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 15,
+          "golesVisitante": 0
+        },
+        {
+          "id": "fed_j04p6",
+          "jornada": 4,
+          "local": "fed10",
+          "visitante": "fed11",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j04p7",
+          "jornada": 4,
+          "local": "fed08",
+          "visitante": "fed06",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j04p8",
+          "jornada": 4,
+          "local": "fed12",
+          "visitante": "fed03",
+          "fecha": "2026-10-10",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j05p1",
+          "jornada": 5,
+          "local": "fed11",
+          "visitante": "fed09",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j05p2",
+          "jornada": 5,
+          "local": "fed02",
+          "visitante": "fed08",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j05p3",
+          "jornada": 5,
+          "local": "fed07",
+          "visitante": "fed05",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 10,
+          "golesVisitante": 7
+        },
+        {
+          "id": "fed_j05p4",
+          "jornada": 5,
+          "local": "fed13",
+          "visitante": "fed04",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j05p5",
+          "jornada": 5,
+          "local": "fed03",
+          "visitante": "fed14",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j05p6",
+          "jornada": 5,
+          "local": "fed01",
+          "visitante": "fed15",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j05p7",
+          "jornada": 5,
+          "local": "fed16",
+          "visitante": "fed12",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 6
+        },
+        {
+          "id": "fed_j05p8",
+          "jornada": 5,
+          "local": "fed06",
+          "visitante": "fed10",
+          "fecha": "2026-10-17",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j06p1",
+          "jornada": 6,
+          "local": "fed04",
+          "visitante": "fed11",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 1
+        },
+        {
+          "id": "fed_j06p2",
+          "jornada": 6,
+          "local": "fed12",
+          "visitante": "fed01",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 6
+        },
+        {
+          "id": "fed_j06p3",
+          "jornada": 6,
+          "local": "fed08",
+          "visitante": "fed07",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 7
+        },
+        {
+          "id": "fed_j06p4",
+          "jornada": 6,
+          "local": "fed09",
+          "visitante": "fed06",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j06p5",
+          "jornada": 6,
+          "local": "fed10",
+          "visitante": "fed02",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 9
+        },
+        {
+          "id": "fed_j06p6",
+          "jornada": 6,
+          "local": "fed14",
+          "visitante": "fed16",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 9,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j06p7",
+          "jornada": 6,
+          "local": "fed05",
+          "visitante": "fed03",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j06p8",
+          "jornada": 6,
+          "local": "fed15",
+          "visitante": "fed13",
+          "fecha": "2026-10-24",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j07p1",
+          "jornada": 7,
+          "local": "fed13",
+          "visitante": "fed11",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 0,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j07p2",
+          "jornada": 7,
+          "local": "fed02",
+          "visitante": "fed09",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j07p3",
+          "jornada": 7,
+          "local": "fed07",
+          "visitante": "fed10",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 8,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j07p4",
+          "jornada": 7,
+          "local": "fed03",
+          "visitante": "fed08",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j07p5",
+          "jornada": 7,
+          "local": "fed15",
+          "visitante": "fed12",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j07p6",
+          "jornada": 7,
+          "local": "fed01",
+          "visitante": "fed14",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j07p7",
+          "jornada": 7,
+          "local": "fed06",
+          "visitante": "fed04",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j07p8",
+          "jornada": 7,
+          "local": "fed16",
+          "visitante": "fed05",
+          "fecha": "2026-10-31",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 6
+        },
+        {
+          "id": "fed_j08p1",
+          "jornada": 8,
+          "local": "fed14",
+          "visitante": "fed15",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j08p2",
+          "jornada": 8,
+          "local": "fed04",
+          "visitante": "fed02",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j08p3",
+          "jornada": 8,
+          "local": "fed12",
+          "visitante": "fed13",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j08p4",
+          "jornada": 8,
+          "local": "fed08",
+          "visitante": "fed16",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j08p5",
+          "jornada": 8,
+          "local": "fed11",
+          "visitante": "fed06",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 0
+        },
+        {
+          "id": "fed_j08p6",
+          "jornada": 8,
+          "local": "fed10",
+          "visitante": "fed03",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j08p7",
+          "jornada": 8,
+          "local": "fed09",
+          "visitante": "fed07",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 8
+        },
+        {
+          "id": "fed_j08p8",
+          "jornada": 8,
+          "local": "fed05",
+          "visitante": "fed01",
+          "fecha": "2026-11-07",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j09p1",
+          "jornada": 9,
+          "local": "fed02",
+          "visitante": "fed11",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j09p2",
+          "jornada": 9,
+          "local": "fed13",
+          "visitante": "fed06",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j09p3",
+          "jornada": 9,
+          "local": "fed07",
+          "visitante": "fed04",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j09p4",
+          "jornada": 9,
+          "local": "fed12",
+          "visitante": "fed14",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j09p5",
+          "jornada": 9,
+          "local": "fed03",
+          "visitante": "fed09",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j09p6",
+          "jornada": 9,
+          "local": "fed15",
+          "visitante": "fed05",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j09p7",
+          "jornada": 9,
+          "local": "fed01",
+          "visitante": "fed08",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j09p8",
+          "jornada": 9,
+          "local": "fed16",
+          "visitante": "fed10",
+          "fecha": "2026-11-14",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j10p1",
+          "jornada": 10,
+          "local": "fed04",
+          "visitante": "fed03",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j10p2",
+          "jornada": 10,
+          "local": "fed08",
+          "visitante": "fed15",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 11
+        },
+        {
+          "id": "fed_j10p3",
+          "jornada": 10,
+          "local": "fed05",
+          "visitante": "fed12",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j10p4",
+          "jornada": 10,
+          "local": "fed14",
+          "visitante": "fed13",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 4,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j10p5",
+          "jornada": 10,
+          "local": "fed09",
+          "visitante": "fed16",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j10p6",
+          "jornada": 10,
+          "local": "fed06",
+          "visitante": "fed02",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j10p7",
+          "jornada": 10,
+          "local": "fed10",
+          "visitante": "fed01",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j10p8",
+          "jornada": 10,
+          "local": "fed11",
+          "visitante": "fed07",
+          "fecha": "2026-11-21",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 2,
+          "golesVisitante": 8
+        },
+        {
+          "id": "fed_j11p1",
+          "jornada": 11,
+          "local": "fed12",
+          "visitante": "fed08",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 7,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j11p2",
+          "jornada": 11,
+          "local": "fed14",
+          "visitante": "fed05",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 8,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j11p3",
+          "jornada": 11,
+          "local": "fed07",
+          "visitante": "fed06",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j11p4",
+          "jornada": 11,
+          "local": "fed13",
+          "visitante": "fed02",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 8
+        },
+        {
+          "id": "fed_j11p5",
+          "jornada": 11,
+          "local": "fed03",
+          "visitante": "fed11",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j11p6",
+          "jornada": 11,
+          "local": "fed01",
+          "visitante": "fed09",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 0
+        },
+        {
+          "id": "fed_j11p7",
+          "jornada": 11,
+          "local": "fed15",
+          "visitante": "fed10",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 4
+        },
+        {
+          "id": "fed_j11p8",
+          "jornada": 11,
+          "local": "fed16",
+          "visitante": "fed04",
+          "fecha": "2026-11-28",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 8,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j12p1",
+          "jornada": 12,
+          "local": "fed04",
+          "visitante": "fed01",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j12p2",
+          "jornada": 12,
+          "local": "fed08",
+          "visitante": "fed14",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 6,
+          "golesVisitante": 7
+        },
+        {
+          "id": "fed_j12p3",
+          "jornada": 12,
+          "local": "fed11",
+          "visitante": "fed16",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j12p4",
+          "jornada": 12,
+          "local": "fed02",
+          "visitante": "fed07",
+          "fecha": "2026-12-12",
+          "campo": ""
+        },
+        {
+          "id": "fed_j12p5",
+          "jornada": 12,
+          "local": "fed05",
+          "visitante": "fed13",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 9,
+          "golesVisitante": 5
+        },
+        {
+          "id": "fed_j12p6",
+          "jornada": 12,
+          "local": "fed06",
+          "visitante": "fed03",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 3,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j12p7",
+          "jornada": 12,
+          "local": "fed09",
+          "visitante": "fed15",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 1,
+          "golesVisitante": 2
+        },
+        {
+          "id": "fed_j12p8",
+          "jornada": 12,
+          "local": "fed10",
+          "visitante": "fed12",
+          "fecha": "2026-12-12",
+          "campo": "",
+          "estado": "jugado",
+          "golesLocal": 5,
+          "golesVisitante": 3
+        },
+        {
+          "id": "fed_j13p1",
+          "jornada": 13,
+          "local": "fed12",
+          "visitante": "fed09",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p2",
+          "jornada": 13,
+          "local": "fed01",
+          "visitante": "fed11",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p3",
+          "jornada": 13,
+          "local": "fed13",
+          "visitante": "fed07",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p4",
+          "jornada": 13,
+          "local": "fed03",
+          "visitante": "fed02",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p5",
+          "jornada": 13,
+          "local": "fed15",
+          "visitante": "fed04",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p6",
+          "jornada": 13,
+          "local": "fed14",
+          "visitante": "fed10",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p7",
+          "jornada": 13,
+          "local": "fed16",
+          "visitante": "fed06",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j13p8",
+          "jornada": 13,
+          "local": "fed05",
+          "visitante": "fed08",
+          "fecha": "2026-12-19",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p1",
+          "jornada": 14,
+          "local": "fed13",
+          "visitante": "fed08",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p2",
+          "jornada": 14,
+          "local": "fed10",
+          "visitante": "fed05",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p3",
+          "jornada": 14,
+          "local": "fed09",
+          "visitante": "fed14",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p4",
+          "jornada": 14,
+          "local": "fed11",
+          "visitante": "fed15",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p5",
+          "jornada": 14,
+          "local": "fed06",
+          "visitante": "fed01",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p6",
+          "jornada": 14,
+          "local": "fed02",
+          "visitante": "fed16",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p7",
+          "jornada": 14,
+          "local": "fed07",
+          "visitante": "fed03",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j14p8",
+          "jornada": 14,
+          "local": "fed04",
+          "visitante": "fed12",
+          "fecha": "2027-01-09",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p1",
+          "jornada": 15,
+          "local": "fed05",
+          "visitante": "fed09",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p2",
+          "jornada": 15,
+          "local": "fed14",
+          "visitante": "fed04",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p3",
+          "jornada": 15,
+          "local": "fed12",
+          "visitante": "fed11",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p4",
+          "jornada": 15,
+          "local": "fed15",
+          "visitante": "fed06",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p5",
+          "jornada": 15,
+          "local": "fed01",
+          "visitante": "fed02",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p6",
+          "jornada": 15,
+          "local": "fed16",
+          "visitante": "fed07",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p7",
+          "jornada": 15,
+          "local": "fed03",
+          "visitante": "fed13",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j15p8",
+          "jornada": 15,
+          "local": "fed08",
+          "visitante": "fed10",
+          "fecha": "2027-01-16",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p1",
+          "jornada": 16,
+          "local": "fed16",
+          "visitante": "fed03",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p2",
+          "jornada": 16,
+          "local": "fed01",
+          "visitante": "fed07",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p3",
+          "jornada": 16,
+          "local": "fed15",
+          "visitante": "fed02",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p4",
+          "jornada": 16,
+          "local": "fed12",
+          "visitante": "fed06",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p5",
+          "jornada": 16,
+          "local": "fed14",
+          "visitante": "fed11",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p6",
+          "jornada": 16,
+          "local": "fed05",
+          "visitante": "fed04",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p7",
+          "jornada": 16,
+          "local": "fed10",
+          "visitante": "fed13",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j16p8",
+          "jornada": 16,
+          "local": "fed08",
+          "visitante": "fed09",
+          "fecha": "2027-01-23",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p1",
+          "jornada": 17,
+          "local": "fed13",
+          "visitante": "fed16",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p2",
+          "jornada": 17,
+          "local": "fed03",
+          "visitante": "fed01",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p3",
+          "jornada": 17,
+          "local": "fed07",
+          "visitante": "fed15",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p4",
+          "jornada": 17,
+          "local": "fed02",
+          "visitante": "fed12",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p5",
+          "jornada": 17,
+          "local": "fed06",
+          "visitante": "fed14",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p6",
+          "jornada": 17,
+          "local": "fed11",
+          "visitante": "fed05",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p7",
+          "jornada": 17,
+          "local": "fed09",
+          "visitante": "fed10",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j17p8",
+          "jornada": 17,
+          "local": "fed04",
+          "visitante": "fed08",
+          "fecha": "2027-01-30",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p1",
+          "jornada": 18,
+          "local": "fed01",
+          "visitante": "fed16",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p2",
+          "jornada": 18,
+          "local": "fed15",
+          "visitante": "fed03",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p3",
+          "jornada": 18,
+          "local": "fed12",
+          "visitante": "fed07",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p4",
+          "jornada": 18,
+          "local": "fed14",
+          "visitante": "fed02",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p5",
+          "jornada": 18,
+          "local": "fed05",
+          "visitante": "fed06",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p6",
+          "jornada": 18,
+          "local": "fed10",
+          "visitante": "fed04",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p7",
+          "jornada": 18,
+          "local": "fed09",
+          "visitante": "fed13",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j18p8",
+          "jornada": 18,
+          "local": "fed08",
+          "visitante": "fed11",
+          "fecha": "2027-02-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p1",
+          "jornada": 19,
+          "local": "fed13",
+          "visitante": "fed01",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p2",
+          "jornada": 19,
+          "local": "fed16",
+          "visitante": "fed15",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p3",
+          "jornada": 19,
+          "local": "fed03",
+          "visitante": "fed12",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p4",
+          "jornada": 19,
+          "local": "fed07",
+          "visitante": "fed14",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p5",
+          "jornada": 19,
+          "local": "fed02",
+          "visitante": "fed05",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p6",
+          "jornada": 19,
+          "local": "fed06",
+          "visitante": "fed08",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p7",
+          "jornada": 19,
+          "local": "fed11",
+          "visitante": "fed10",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j19p8",
+          "jornada": 19,
+          "local": "fed04",
+          "visitante": "fed09",
+          "fecha": "2027-02-13",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p1",
+          "jornada": 20,
+          "local": "fed15",
+          "visitante": "fed01",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p2",
+          "jornada": 20,
+          "local": "fed12",
+          "visitante": "fed16",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p3",
+          "jornada": 20,
+          "local": "fed14",
+          "visitante": "fed03",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p4",
+          "jornada": 20,
+          "local": "fed05",
+          "visitante": "fed07",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p5",
+          "jornada": 20,
+          "local": "fed10",
+          "visitante": "fed06",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p6",
+          "jornada": 20,
+          "local": "fed09",
+          "visitante": "fed11",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p7",
+          "jornada": 20,
+          "local": "fed08",
+          "visitante": "fed02",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j20p8",
+          "jornada": 20,
+          "local": "fed04",
+          "visitante": "fed13",
+          "fecha": "2027-02-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p1",
+          "jornada": 21,
+          "local": "fed13",
+          "visitante": "fed15",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p2",
+          "jornada": 21,
+          "local": "fed01",
+          "visitante": "fed12",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p3",
+          "jornada": 21,
+          "local": "fed16",
+          "visitante": "fed14",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p4",
+          "jornada": 21,
+          "local": "fed03",
+          "visitante": "fed05",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p5",
+          "jornada": 21,
+          "local": "fed07",
+          "visitante": "fed08",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p6",
+          "jornada": 21,
+          "local": "fed02",
+          "visitante": "fed10",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p7",
+          "jornada": 21,
+          "local": "fed06",
+          "visitante": "fed09",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j21p8",
+          "jornada": 21,
+          "local": "fed11",
+          "visitante": "fed04",
+          "fecha": "2027-02-27",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p1",
+          "jornada": 22,
+          "local": "fed12",
+          "visitante": "fed15",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p2",
+          "jornada": 22,
+          "local": "fed14",
+          "visitante": "fed01",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p3",
+          "jornada": 22,
+          "local": "fed05",
+          "visitante": "fed16",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p4",
+          "jornada": 22,
+          "local": "fed10",
+          "visitante": "fed07",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p5",
+          "jornada": 22,
+          "local": "fed09",
+          "visitante": "fed02",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p6",
+          "jornada": 22,
+          "local": "fed11",
+          "visitante": "fed13",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p7",
+          "jornada": 22,
+          "local": "fed08",
+          "visitante": "fed03",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j22p8",
+          "jornada": 22,
+          "local": "fed04",
+          "visitante": "fed06",
+          "fecha": "2027-03-06",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p1",
+          "jornada": 23,
+          "local": "fed13",
+          "visitante": "fed12",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p2",
+          "jornada": 23,
+          "local": "fed15",
+          "visitante": "fed14",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p3",
+          "jornada": 23,
+          "local": "fed01",
+          "visitante": "fed05",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p4",
+          "jornada": 23,
+          "local": "fed16",
+          "visitante": "fed08",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p5",
+          "jornada": 23,
+          "local": "fed03",
+          "visitante": "fed10",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p6",
+          "jornada": 23,
+          "local": "fed07",
+          "visitante": "fed09",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p7",
+          "jornada": 23,
+          "local": "fed02",
+          "visitante": "fed04",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j23p8",
+          "jornada": 23,
+          "local": "fed06",
+          "visitante": "fed11",
+          "fecha": "2027-03-20",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p1",
+          "jornada": 24,
+          "local": "fed14",
+          "visitante": "fed12",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p2",
+          "jornada": 24,
+          "local": "fed05",
+          "visitante": "fed15",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p3",
+          "jornada": 24,
+          "local": "fed08",
+          "visitante": "fed01",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p4",
+          "jornada": 24,
+          "local": "fed10",
+          "visitante": "fed16",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p5",
+          "jornada": 24,
+          "local": "fed09",
+          "visitante": "fed03",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p6",
+          "jornada": 24,
+          "local": "fed11",
+          "visitante": "fed02",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p7",
+          "jornada": 24,
+          "local": "fed06",
+          "visitante": "fed13",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j24p8",
+          "jornada": 24,
+          "local": "fed04",
+          "visitante": "fed07",
+          "fecha": "2027-04-03",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p1",
+          "jornada": 25,
+          "local": "fed13",
+          "visitante": "fed14",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p2",
+          "jornada": 25,
+          "local": "fed12",
+          "visitante": "fed05",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p3",
+          "jornada": 25,
+          "local": "fed15",
+          "visitante": "fed08",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p4",
+          "jornada": 25,
+          "local": "fed01",
+          "visitante": "fed10",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p5",
+          "jornada": 25,
+          "local": "fed16",
+          "visitante": "fed09",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p6",
+          "jornada": 25,
+          "local": "fed03",
+          "visitante": "fed04",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p7",
+          "jornada": 25,
+          "local": "fed07",
+          "visitante": "fed11",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j25p8",
+          "jornada": 25,
+          "local": "fed02",
+          "visitante": "fed06",
+          "fecha": "2027-04-10",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p1",
+          "jornada": 26,
+          "local": "fed05",
+          "visitante": "fed14",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p2",
+          "jornada": 26,
+          "local": "fed08",
+          "visitante": "fed12",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p3",
+          "jornada": 26,
+          "local": "fed10",
+          "visitante": "fed15",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p4",
+          "jornada": 26,
+          "local": "fed09",
+          "visitante": "fed01",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p5",
+          "jornada": 26,
+          "local": "fed11",
+          "visitante": "fed03",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p6",
+          "jornada": 26,
+          "local": "fed06",
+          "visitante": "fed07",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p7",
+          "jornada": 26,
+          "local": "fed02",
+          "visitante": "fed13",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j26p8",
+          "jornada": 26,
+          "local": "fed04",
+          "visitante": "fed16",
+          "fecha": "2027-04-17",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p1",
+          "jornada": 27,
+          "local": "fed13",
+          "visitante": "fed05",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p2",
+          "jornada": 27,
+          "local": "fed14",
+          "visitante": "fed08",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p3",
+          "jornada": 27,
+          "local": "fed12",
+          "visitante": "fed10",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p4",
+          "jornada": 27,
+          "local": "fed15",
+          "visitante": "fed09",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p5",
+          "jornada": 27,
+          "local": "fed01",
+          "visitante": "fed04",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p6",
+          "jornada": 27,
+          "local": "fed16",
+          "visitante": "fed11",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p7",
+          "jornada": 27,
+          "local": "fed03",
+          "visitante": "fed06",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j27p8",
+          "jornada": 27,
+          "local": "fed07",
+          "visitante": "fed02",
+          "fecha": "2027-04-24",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p1",
+          "jornada": 28,
+          "local": "fed08",
+          "visitante": "fed05",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p2",
+          "jornada": 28,
+          "local": "fed10",
+          "visitante": "fed14",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p3",
+          "jornada": 28,
+          "local": "fed09",
+          "visitante": "fed12",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p4",
+          "jornada": 28,
+          "local": "fed11",
+          "visitante": "fed01",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p5",
+          "jornada": 28,
+          "local": "fed06",
+          "visitante": "fed16",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p6",
+          "jornada": 28,
+          "local": "fed02",
+          "visitante": "fed03",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p7",
+          "jornada": 28,
+          "local": "fed07",
+          "visitante": "fed13",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j28p8",
+          "jornada": 28,
+          "local": "fed04",
+          "visitante": "fed15",
+          "fecha": "2027-05-08",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p1",
+          "jornada": 29,
+          "local": "fed08",
+          "visitante": "fed13",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p2",
+          "jornada": 29,
+          "local": "fed05",
+          "visitante": "fed10",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p3",
+          "jornada": 29,
+          "local": "fed14",
+          "visitante": "fed09",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p4",
+          "jornada": 29,
+          "local": "fed12",
+          "visitante": "fed04",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p5",
+          "jornada": 29,
+          "local": "fed15",
+          "visitante": "fed11",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p6",
+          "jornada": 29,
+          "local": "fed01",
+          "visitante": "fed06",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p7",
+          "jornada": 29,
+          "local": "fed16",
+          "visitante": "fed02",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j29p8",
+          "jornada": 29,
+          "local": "fed03",
+          "visitante": "fed07",
+          "fecha": "2027-05-15",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p1",
+          "jornada": 30,
+          "local": "fed10",
+          "visitante": "fed08",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p2",
+          "jornada": 30,
+          "local": "fed09",
+          "visitante": "fed05",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p3",
+          "jornada": 30,
+          "local": "fed11",
+          "visitante": "fed12",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p4",
+          "jornada": 30,
+          "local": "fed06",
+          "visitante": "fed15",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p5",
+          "jornada": 30,
+          "local": "fed02",
+          "visitante": "fed01",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p6",
+          "jornada": 30,
+          "local": "fed07",
+          "visitante": "fed16",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p7",
+          "jornada": 30,
+          "local": "fed13",
+          "visitante": "fed03",
+          "fecha": "2027-05-22",
+          "campo": ""
+        },
+        {
+          "id": "fed_j30p8",
+          "jornada": 30,
+          "local": "fed04",
+          "visitante": "fed14",
+          "fecha": "2027-05-22",
+          "campo": ""
+        }
+      ],
+      "descansos": {},
+      "ajustesPuntos": []
     }
   ]
 };
@@ -9626,7 +11976,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T12:22Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T12:45Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -10028,8 +12378,10 @@ function normalizarDatos(d) {
   const partidos = normPartidos(d.partidos, ids, null);
   if (!partidos.length) throw new Error("No hay partidos válidos.");
   // Otros grupos de la liga. Si los datos no los traen (guardados o exportados antes de existir), se toman los del archivo.
-  const fuenteGrupos = Array.isArray(d.grupos) ? d.grupos
-    : (typeof DATOS_INICIALES === "object" && Array.isArray(DATOS_INICIALES.grupos) ? clonar(DATOS_INICIALES.grupos) : []);
+  const delArchivoGrupos = typeof DATOS_INICIALES === "object" && Array.isArray(DATOS_INICIALES.grupos) ? DATOS_INICIALES.grupos : [];
+  const fuenteGrupos = Array.isArray(d.grupos) ? [...d.grupos] : clonar(delArchivoGrupos);
+  // Grupos nuevos del archivo (p. ej. uno que se añadió después) que aún no están en los datos guardados
+  if (d !== DATOS_INICIALES) delArchivoGrupos.forEach(g => { if (g && g.id && !fuenteGrupos.some(x => x && x.id === g.id)) fuenteGrupos.push(clonar(g)); });
   const idsUsados = new Set(ids);
   const grupos = fuenteGrupos.filter(g => g && g.id && Array.isArray(g.equipos) && Array.isArray(g.partidos)).map(g => {
     const gid = String(g.id);
@@ -10039,7 +12391,7 @@ function normalizarDatos(d) {
     const descansos = {};
     if (g.descansos && typeof g.descansos === "object") Object.keys(g.descansos).forEach(k => { if (idsG.has(g.descansos[k]) && /^\d+$/.test(k)) descansos[k] = g.descansos[k]; });
     const dia = Number(g.dia);
-    return { id: gid, nombre: String(g.nombre || gid), dia: Number.isInteger(dia) && dia >= 0 && dia <= 6 ? dia : 6,
+    return { id: gid, nombre: String(g.nombre || gid), ...(g.subtitulo ? { subtitulo: String(g.subtitulo) } : {}), dia: Number.isInteger(dia) && dia >= 0 && dia <= 6 ? dia : 6,
       equipos: eqs, partidos: normPartidos(g.partidos, idsG, gid), descansos, ajustesPuntos: normAjustes(g.ajustesPuntos, idsG) };
   }).filter(g => g.equipos.length && g.partidos.length);
   const jugadores = (Array.isArray(d.jugadores) ? d.jugadores : []).filter(j => j && j.id && j.nombre)
@@ -10852,9 +13204,10 @@ function vistaGrupos() {
   const L = ligaGrupo(g);
   // Selector de grupo: «Sábado» arriba (pequeño) y el resto del nombre debajo
   const partes = n => { const i = n.indexOf(" "); return i > 0 ? [n.slice(0, i), n.slice(i + 1)] : ["", n]; };
+  // Los grupos con subtítulo (p. ej. Federación) van en una fila propia, a todo el ancho
   const sel = `<div class="grupos-sel" role="tablist" aria-label="Grupo">${datos.grupos.map(x => {
-    const [a, b] = partes(x.nombre);
-    return `<button class="grupos-sel__b tap" role="tab" aria-selected="${x.id === g.id}" data-action="grupo" data-v="${x.id}" aria-label="${esc(x.nombre)}"><small>${esc(a)}</small><b>${esc(b)}</b></button>`;
+    const [a, b] = x.subtitulo ? [x.subtitulo, x.nombre] : partes(x.nombre);
+    return `<button class="grupos-sel__b ${x.subtitulo ? "grupos-sel__b--ancho" : ""} tap" role="tab" aria-selected="${x.id === g.id}" data-action="grupo" data-v="${x.id}" aria-label="${esc(x.nombre)}${x.subtitulo ? ": " + esc(x.subtitulo) : ""}">${x.subtitulo ? `<b>${esc(b)}</b><small>${esc(a)}</small>` : `<small>${esc(a)}</small><b>${esc(b)}</b>`}</button>`;
   }).join("")}</div>`;
   const tabs = pestañas("sub-grupo", ui.subGrupo, [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", "Vista cruzada", "grid"]], true);
   const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada };
@@ -11091,7 +13444,9 @@ function vistaCruzada(L = ligaPropia()) {
     }).join("");
     return `<tr><th scope="row" class="${l.id === EQUIPO_PROPIO ? "xgay" : ""}" title="${esc(l.nombre)}">${esc(l.abrev)}</th>${celdas}</tr>`;
   }).join("");
-  return `<div class="xwrap"><table class="xtable ${eqs.length > 10 ? "xtable--n" + Math.min(eqs.length, 12) : ""}">
+  // Más de 12 equipos: la tabla no cabe a lo ancho y se desliza dentro de su recuadro
+  const ancha = eqs.length > 12;
+  return `<div class="xwrap ${ancha ? "xwrap--desliza" : ""}"><table class="xtable ${eqs.length > 10 ? "xtable--n" + Math.min(eqs.length, 12) : ""} ${ancha ? "xtable--ancha" : ""}"${ancha ? ` style="min-width:${44 + eqs.length * 36}px"` : ""}>
       <caption class="sr-only">Tabla cruzada: filas equipo local, columnas equipo visitante</caption>
       <colgroup><col class="xcol-eq"><col span="${eqs.length}"></colgroup>
       <thead><tr><th class="xcorner" rowspan="2" scope="col"><span>LOCAL</span><span>↓</span></th><th class="xvis" colspan="${eqs.length}" scope="colgroup">VISITANTE →</th></tr>
@@ -11845,6 +14200,33 @@ function encuentrosDeHtml(html) {
   return lista;
 }
 
+/** Calendario de la Federación (rffm.es): «JORNADA N», «N (dd-mm-aaaa)» y, por partido, local, resultado («3 - 1» o «-»), «VER ACTA» y visitante.
+ *  No trae hora ni campo: la fecha es la de la jornada. */
+function encuentrosRffm(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script, style, noscript").forEach(n => n.remove());
+  const lineas = [];
+  const recorrer = n => n.nodeType === 3 ? (n.textContent.trim() && lineas.push(n.textContent.replace(/\s+/g, " ").trim())) : n.childNodes.forEach(recorrer);
+  if (doc.body) recorrer(doc.body);
+  const lista = [];
+  let j = null, fecha = null;
+  for (let i = 0; i < lineas.length; i++) {
+    const mj = /^JORNADA (\d+)$/i.exec(lineas[i]);
+    if (mj) {
+      const mf = /^\d+ \((\d{2})-(\d{2})-(\d{4})\)$/.exec(lineas[i + 1] || "");
+      j = Number(mj[1]); fecha = mf ? `${mf[3]}-${mf[2]}-${mf[1]}` : null; if (mf) i++;
+      continue;
+    }
+    const mr = /^(?:(\d+) - (\d+)|-)$/.exec(lineas[i + 1] || "");
+    if (j && fecha && mr && /^ver acta$/i.test(lineas[i + 2] || "") && lineas[i + 3]) {
+      lista.push({ jornada: j, local: lineas[i], visitante: lineas[i + 3], gl: mr[1] !== undefined ? Number(mr[1]) : null, gv: mr[2] !== undefined ? Number(mr[2]) : null,
+        descansa: false, fecha, campo: "", nota: "" });
+      i += 3;
+    }
+  }
+  return lista;
+}
+
 /** Equipo o campo de la app que corresponde a un nombre de la web (por sus nombres en la web, nombre o abreviatura). */
 function equipoDeNombreWeb(nombre, equipos = datos.equipos) {
   const k = claveNombre(nombre);
@@ -11935,7 +14317,7 @@ function abrirActualizarWeb() {
     tipo: "sheet", titulo: "Actualizar desde la web",
     contenido: () => `<p>Pone al día <b>resultados, fechas, horas, aplazados y campos</b> con la página «Consultar encuentros» de la web de Deportes del Ayuntamiento.</p>
       <ol class="pasos">
-        <li>Abre en el navegador la página de los encuentros del grupo (el de Gayolas o cualquiera de los otros), con todas las jornadas.</li>
+        <li>Abre en el navegador la página de los encuentros del grupo (el de Gayolas o cualquiera de los otros), con todas las jornadas. Para Federación, el calendario de rffm.es.</li>
         <li>Guárdala: en Chrome del móvil, menú ⋮ › <b>Descargar</b> (⬇); en el ordenador, «Guardar como» › <b>Página web, un solo archivo</b>.</li>
         <li>Elige aquí ese archivo (.mht, .mhtml o .html).</li></ol>
       <div class="lista-acc"><button class="tap" data-action="web-archivo">${ic("upload")}<span><strong>Elegir página guardada</strong><small>El grupo se reconoce por sus equipos. Antes de cambiar nada verás qué se va a actualizar</small></span></button></div>
@@ -11945,9 +14327,13 @@ function abrirActualizarWeb() {
 
 async function leerArchivoWeb(file) {
   let web;
-  try { web = encuentrosDeHtml(htmlDePaginaGuardada(await file.arrayBuffer())); }
+  try {
+    const html = htmlDePaginaGuardada(await file.arrayBuffer());
+    web = encuentrosDeHtml(html);
+    if (!web.length) web = encuentrosRffm(html);   // página del calendario de la Federación
+  }
   catch (e) { avisar("No se ha podido leer el archivo"); return; }
-  if (!web.length) { avisar("No hay encuentros en ese archivo: guarda la página «Consultar encuentros»"); return; }
+  if (!web.length) { avisar("No hay encuentros en ese archivo: guarda la página «Consultar encuentros» o el calendario de la Federación"); return; }
   abrirRevisionWeb(web);
 }
 
