@@ -1278,6 +1278,9 @@ html.liga-fed .appbar__edicion { background: #fff; }
 .dorsal__ic { position: absolute; inset: 0; width: 100%; height: 100%; fill: #161616; stroke: none; }
 .dorsal b { position: relative; margin-top: 5px; font-size: 13px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .dorsal--sin .dorsal__ic { fill: none; stroke: #c3cad5; stroke-width: 1.4; }
+/* Camiseta amarilla: jugadores de FS Chamberí (Federación › Equipo y actas) */
+.dorsal--amarilla .dorsal__ic { fill: #f5c518; stroke: #8a6a00; stroke-width: 1; }
+.dorsal--amarilla b { color: #1f1a00; }
 .dorsal--g { width: 46px; height: 46px; }
 .dorsal--g b { margin-top: 8px; font-size: 19px; }
 .ptable--jug td button.pj-nombre { gap: 5px; }
@@ -12347,7 +12350,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T19:26Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T19:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -15643,7 +15646,8 @@ function detalleActa(p, a, dest) {
     return [gs.filter(x => x.t !== "pp").length ? `<span class="acta-ic" title="Goles">${ic("ball", "ic--xs")}${gs.filter(x => x.t !== "pp").length > 1 ? gs.filter(x => x.t !== "pp").length : ""}</span>` : "",
       ...ts.map(x => `<span class="tarj tarj--${x.t} tarj--mini" role="img" aria-label="${TARJ[x.t] || "Tarjeta"}"></span>`)].join("");
   };
-  const jugador = (e, j) => `<li class="acta-jug ${j.jug ? "" : "acta-jug--no"}">${dorsalHtml({ dorsal: j.d })}<span class="acta-jug__n">${esc(j.n)}${j.cap ? ` <span class="acta-tag" title="Capitán">C</span>` : ""}${j.por ? ` <span class="acta-tag" title="Portero">P</span>` : ""}</span>${marcas(e, j)}${j.jug ? "" : `<small>no jugó</small>`}</li>`;
+  // Los de FS Chamberí (equipo destacado), con su camiseta amarilla
+  const jugador = (e, j) => `<li class="acta-jug ${j.jug ? "" : "acta-jug--no"}">${dorsalHtml({ dorsal: j.d }, esDest(e) ? "dorsal--amarilla" : "")}<span class="acta-jug__n">${esc(j.n)}${j.cap ? ` <span class="acta-tag" title="Capitán">C</span>` : ""}${j.por ? ` <span class="acta-tag" title="Portero">P</span>` : ""}</span>${marcas(e, j)}${j.jug ? "" : `<small>no jugó</small>`}</li>`;
   const plantilla = e => {
     const js = (a.jug && a.jug[e]) || [];
     const tit = js.filter(j => j.tit), sup = js.filter(j => !j.tit);
@@ -15719,7 +15723,7 @@ function vistaEquipoFed(L) {
   const sentido = c => (c !== k ? "none" : (c === "nombre") !== inv ? "ascending" : "descending");
   const cab = (c, t, contenido, extra = "") => `<th scope="col" class="${c === k ? "col-orden" : ""} ${extra}" aria-sort="${sentido(c)}" title="${esc(t)}">
       <button data-action="orden-fed" data-col="${c}" aria-label="Ordenar por ${esc(t.toLowerCase())}${c === k ? " (pulsa otra vez para invertir)" : ""}">${contenido}${c === k ? `<i class="flecha-orden ${inv ? "flecha-orden--arriba" : ""}" aria-hidden="true"></i>` : ""}</button></th>`;
-  const filas = lista.map(x => `<tr class="${x.pj ? "" : "inactivo"}"><td class="${k === "nombre" ? "col-orden" : ""}"><span class="pj-nombre">${dorsalHtml({ dorsal: x.d })}<span class="pj-nombre__txt">${esc(x.n)}</span></span></td>
+  const filas = lista.map(x => `<tr class="${x.pj ? "" : "inactivo"}"><td class="${k === "nombre" ? "col-orden" : ""}"><span class="pj-nombre">${dorsalHtml({ dorsal: x.d }, "dorsal--amarilla")}<span class="pj-nombre__txt">${esc(x.n)}</span></span></td>
       ${COLS_FED.map(([c]) => `<td class="${c === k ? "col-orden" : ""}">${x[c]}</td>`).join("")}</tr>`).join("");
   const leyenda = COLS_FED.map(([c, t, corto, i]) => `<span>${corto ? `<b>${corto}</b>` : icono(i)} ${t}</span>`).join("");
   return `<div class="fed-eq-cab">${ic("escudo-" + L.id, "fed-eq-escudo")}<div><b>${esc(nombreEq(L.destacado))}</b>
