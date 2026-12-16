@@ -676,6 +676,23 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .home-prox__abrir:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 .home-prox__der { display: inline-flex; align-items: center; gap: 6px; }
 .ic.home-prox__chev { width: 20px; height: 20px; color: #c9d4e8; margin-right: -4px; }
+/* Escudo pequeño del destacado (FS Chamberí) con un borde: verde, otro día; amarillo, el mismo día; rojo, horas que se pisan */
+.esc-dest { --ring: #9aa4b2; display: inline-flex; flex: none; padding: 1px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ring); }
+.ic.esc-dest__ic { width: 26px; height: 26px; border-radius: 50%; }
+.esc-dest--verde { --ring: var(--win); } .esc-dest--amarillo { --ring: var(--draw); } .esc-dest--rojo { --ring: var(--loss); }
+.home-prox .esc-dest { margin: 0 4px; }
+.home-prox .esc-dest--verde { --ring: #3ccf7e; } .home-prox .esc-dest--rojo { --ring: #ff5b52; } .home-prox .esc-dest--pend { --ring: #c9d4e8; }
+/* Convocatoria del próximo partido: el de FS Chamberí, en pequeño */
+.dest-prox { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0 4px; padding: 10px 12px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--color-border); border-left: 5px solid var(--ring, #9aa4b2); }
+.dest-prox--verde { --ring: var(--win); } .dest-prox--amarillo { --ring: var(--draw); } .dest-prox--rojo { --ring: var(--loss); }
+.dest-prox .esc-dest { margin: 3px 2px 0; }
+.dest-prox__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; line-height: 1.3; color: var(--color-muted); }
+.dest-prox__txt > b { font-size: 15px; color: var(--color-text); }
+.dest-prox__txt > b small { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--color-muted); }
+.dest-prox__txt > span { display: inline-flex; align-items: center; gap: 6px; }
+.dest-prox__txt > span b { font-weight: 600; color: var(--color-text); margin-left: -2px; }
+.dest-prox__estado { margin-top: 2px; font-weight: 600; color: var(--color-text); }
 .btn--blanco { background: #fff; color: var(--color-brand); }
 .btn--borde { border: 1.5px solid rgba(255, 255, 255, .65); color: #fff; }
 .chip--bajas { background: var(--loss); color: #fff; }
@@ -919,6 +936,11 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .ptable--jug tbody tr { cursor: pointer; }
 .ptable--jug td button.pj-nombre { min-height: 40px; }
 .ptable--jug td button.pj-nombre .pj-nombre__txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Móviles estrechos: un nombre largo («Dani Panadero») pasa a dos líneas para que la tabla quepa sin desplazarse */
+@media (max-width: 400px) {
+  .ptable--jug td:first-child { white-space: normal; }
+  .ptable--jug td button.pj-nombre .pj-nombre__txt { white-space: normal; overflow: visible; line-height: 1.15; }
+}
 @media (max-width: 479px) { .tabs .tab .ic { display: none; } .tab span { white-space: normal; text-align: center; line-height: 1.15; } }
 /* Pestañas solo con icono (Calendario y Vista cruzada) */
 .tabs .tab.tab--icono { flex: 0 0 64px; }
@@ -11980,7 +12002,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T14:35Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T14:58Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12615,7 +12637,7 @@ const ui = {
   ordenJugInv: false,                  // true = orden al revés (de menos a más, o Z-A)
   grupoJug: "partidos",                // partidos | indiv (actuación individual): columnas de la tabla de jugadores
   grupo: "",                           // Otras ligas: id del grupo que se ve ("" = la Federación)
-  subGrupo: "clasificacion",           // clasificacion | calendario | partidos | cruzada
+  subGrupo: "calendario",              // clasificacion | calendario | partidos | cruzada (la Federación se abre en Calendario)
   filtroGrupo: { j: "", e: [], estado: "todos", gay: false },  // filtros de Otras ligas › Partidos (gay: solo el equipo destacado)
   clasifGrupo: "",                     // Otros grupos › Clasificación: "" = actual; número = tras esa jornada
 };
@@ -12624,7 +12646,8 @@ const ui = {
 /** Grupo de Gayolas (los demás están en datos.grupos). */
 const GRUPO_PROPIO = { id: "dm1", nombre: "Domingo Mañana 1", dia: 0 };
 const grupoPorId = id => datos.grupos.find(g => g.id === id) || null;
-const GRUPO_POR_DEFECTO = "fed";   // Otras ligas se abre en la Federación
+const GRUPO_POR_DEFECTO = "fed";   // Otras ligas se abre en la Federación, y la Federación en su Calendario
+const SUB_INICIAL = { fed: "calendario" };
 const grupoVisible = () => grupoPorId(ui.grupo) || grupoPorId(GRUPO_POR_DEFECTO) || datos.grupos[0] || null;
 /** Partidos de todos los grupos (el de Gayolas primero). */
 const todosLosPartidos = () => [datos.partidos, ...datos.grupos.map(g => g.partidos)].flat();
@@ -12756,6 +12779,29 @@ function proximoGay(lista = partidosGay()) {
   const futuros = lista.filter(p => situacion(p).tipo === "futuro")
     .sort((a, b) => instante(fechaEfectiva(a)) - instante(fechaEfectiva(b)));
   return futuros[0] || lista.filter(p => situacion(p).tipo === "pendiente").pop() || lista[lista.length - 1] || null;
+}
+
+/** Próximo partido del equipo destacado de otra liga (FS Chamberí, en la Federación), si queda alguno. */
+function proximoDestacado(gid = GRUPO_POR_DEFECTO) {
+  const g = grupoPorId(gid), e = g && g.destacado;
+  if (!e) return null;
+  const p = proximoGay(g.partidos.filter(x => x.local === e || x.visitante === e).sort((a, b) => a.jornada - b.jornada));
+  return p && (!esPasado(situacion(p)) || diaPartido(p) === calc.hoy) ? p : null;
+}
+/** ¿Coinciden el próximo partido de Gayolas (pg) y el del destacado (pc)?
+ *  verde: otro día · amarillo: el mismo día · rojo: el mismo día y el del destacado empieza hasta 2 h después
+ *  del de Gayolas, o el de Gayolas hasta 3 h después del suyo · pend: aún no se sabe el día del del destacado. */
+function coincidencia(pg, pc) {
+  if (!pg || !pc) return null;
+  const fG = fechaEfectiva(pg), fC = fechaEfectiva(pc), hG = fmtHora(fG), hC = fmtHora(fC);
+  const g = grupoPorId(pc.grupo);
+  if (!hC && g && g.diaJornada != null && !pc.fechaReprogramada) return { c: "pend", txt: "Día y hora por confirmar" };
+  if (diaPartido(pg) !== diaPartido(pc)) return { c: "verde", txt: "Otro día que Gayolas" };
+  if (hG && hC) {
+    const dif = (instante(fC) - instante(fG)) / 60000;   // minutos del inicio del de Gayolas al del destacado
+    if ((dif >= 0 && dif <= 120) || (dif < 0 && -dif <= 180)) return { c: "rojo", txt: "Mismo día y horas que se pisan" };
+  }
+  return { c: "amarillo", txt: "Mismo día que Gayolas" };
 }
 
 /* =====================================================================
@@ -13108,17 +13154,23 @@ function vistaInicio() {
     const esHoy = diaPartido(pg) === calc.hoy;
     const bajas = futuro || esHoy ? nBajas(pg) : 0;
     const local = pg.local === EQUIPO_PROPIO;
+    // FS Chamberí (destacado de la Federación): su escudo, con el borde verde, amarillo o rojo según coincida con este partido
+    const pc = futuro || esHoy ? proximoDestacado() : null, co = pc ? coincidencia(pg, pc) : null;
+    const gD = pc ? grupoPorId(pc.grupo) : null;
+    const hC = pc ? fmtHora(fechaEfectiva(pc)) : "";
+    const txtDest = co ? `${nombreEq(gD.destacado)}: ${co.c === "pend" ? "día y hora por confirmar" : fmtDia(fechaEfectiva(pc)) + (hC ? " a las " + hC : "")} (${co.txt.charAt(0).toLocaleLowerCase("es") + co.txt.slice(1)})` : "";
+    const escDest = co ? `<span class="esc-dest esc-dest--${co.c}" title="${esc(txtDest)}">${ic("escudo-" + gD.id, "esc-dest__ic")}</span>` : "";
     prox = `<section class="home-prox" aria-label="${esHoy ? "Partido de hoy" : futuro ? "Próximo partido" : "Último partido"}">
       <svg class="hero__pista" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="380" height="180" rx="4"/><path d="M200 10v180"/><circle cx="200" cy="100" r="34"/>
         <path d="M10 40a60 60 0 0 1 0 120M390 40a60 60 0 0 0 0 120"/></g></svg>
       <div class="home-prox__top"><span class="hero__overline">${ic("ball", "ic--s")} ${esHoy ? "Hoy" : futuro ? "Próximo" : "Último"} · J${pg.jornada} · ${local ? "Local" : "Visitante"}</span>
-        <span class="home-prox__der">${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}${ic("chev-r", "home-prox__chev")}</span></div>
+        <span class="home-prox__der">${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}${escDest}${ic("chev-r", "home-prox__chev")}</span></div>
       <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival: </span>${esc(nombreEq(rivalDe(pg)))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pg))}</span>` : ""}</div>
         ${futuro ? bloqueTiempo(pg, "tiempo--hero", "mini") : ""}</div>
       <div class="home-prox__meta"><span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${fmtHora(s.fecha) ? `<span>${ic("clock", "ic--s")} ${esc(fmtHora(s.fecha))}</span>` : ""}<span>${ic("pin", "ic--s")} ${esc(pg.campo || "Sin campo")}</span></div>
       <button class="home-prox__abrir tap" data-action="abrir-prox" data-id="${pg.id}"
-        aria-label="Abrir el partido de la jornada ${pg.jornada} contra ${esc(nombreEq(rivalDe(pg)))}${futuro ? ": convocatoria y jornada" : ""}"></button>
+        aria-label="Abrir el partido de la jornada ${pg.jornada} contra ${esc(nombreEq(rivalDe(pg)))}${futuro ? ": convocatoria y jornada" : ""}${txtDest ? ". " + esc(txtDest) : ""}"></button>
     </section>`;
   }
   // Clasificación resumida: 2 primeros + Gayolas (o los 3 primeros si Gayolas está entre los 2 primeros)
@@ -15013,7 +15065,7 @@ function abrirConvocatoria(id, opc = {}) {
   const st = { modo: "ver" };
   const o = abrirOverlay({
     tipo: "full", titulo: opc.titulo || `Convocatoria · J${p.jornada}`, refrescable: true,
-    contenido: () => (st.modo === "editar" && modoEdicion ? convEditar(p) : convVer(p)),
+    contenido: () => (st.modo === "editar" && modoEdicion ? convEditar(p) : convVer(p, opc)),
     acciones: {
       "conv-editar": () => { st.modo = "editar"; o.pintar(); o.cuerpo.scrollTop = 0; },
       // Editar desde la propia convocatoria: si no está el modo edición, pide la contraseña y sigue aquí mismo
@@ -15022,7 +15074,23 @@ function abrirConvocatoria(id, opc = {}) {
     },
   });
 }
-function convVer(p) {
+/** Próximo partido del destacado (FS Chamberí), en pequeño: día y hora, rival y pabellón; el borde, si coincide con el de Gayolas. */
+function bloqueDestacado(pg) {
+  const pc = proximoDestacado();
+  if (!pc) return "";
+  const g = grupoPorId(pc.grupo), e = g.destacado, co = coincidencia(pg, pc);
+  const f = fechaEfectiva(pc), h = fmtHora(f), local = pc.local === e;
+  const cuando = co.c === "pend" ? "Día y hora por confirmar" : fmtDia(f) + (h ? " · " + h : "");
+  return `<section class="dest-prox dest-prox--${co.c}" aria-label="Próximo partido de ${esc(nombreEq(e))}: ${esc(co.txt)}">
+    <span class="esc-dest esc-dest--${co.c}" title="${esc(co.txt)}">${ic("escudo-" + g.id, "esc-dest__ic")}</span>
+    <div class="dest-prox__txt"><b>${esc(nombreEq(e))}<small>${esc(g.nombre)} · J${pc.jornada}</small></b>
+      <span>${ic("cal", "ic--xs")} ${esc(cuando)}</span>
+      <span>${ic("ball", "ic--xs")} ${local ? "Local" : "Visitante"} contra <b>${esc(nombreEq(local ? pc.visitante : pc.local))}</b></span>
+      <span>${ic("pin", "ic--xs")} ${esc(pc.campo || "Pabellón por confirmar")}</span>
+      <span class="dest-prox__estado">${esc(co.txt)}</span></div>
+  </section>`;
+}
+function convVer(p, opc = {}) {
   const d = verDetalle(p.id), activos = datos.jugadores.filter(j => j.activo);
   const de = e => activos.filter(j => estadoConv(d, j.id) === e);
   const conv = de("convocado"), bajas = de("baja"), sin = de("sin");
@@ -15035,6 +15103,7 @@ function convVer(p) {
           return `<li>${jugConDorsal(j)}${extra ? `<small>${esc(extra)}</small>` : ""}</li>`; }).join("")}</ul>` : `<p class="nota">Ninguna</p>`}</section>
     </div>
     ${sin.length ? `<div class="nota sin-resp"><b>Sin respuesta (${sin.length}):</b><span class="jug-lista">${sin.map(j => jugConDorsal(j)).join("")}</span></div>` : ""}
+    ${opc.destacado ? bloqueDestacado(p) : ""}
     <div class="botonera"><button class="btn btn--primary tap" data-action="conv-pedir-edicion" aria-label="${modoEdicion ? "Editar la convocatoria" : "Editar la convocatoria (pide la contraseña de edición)"}">${ic(modoEdicion ? "edit" : "lock")} Editar</button>
       <button class="btn btn--tonal tap" data-action="copiar-conv" data-id="${p.id}">${ic("copy")} Copiar</button>
       <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}">${ic("list")} Ver jornada</button></div>`;
@@ -15197,7 +15266,11 @@ const ACCIONES = {
     const t = el.dataset.tab;
     // Partidos se abre siempre en el Calendario (también si ya estabas en Partidos)
     if (t === "partidos") { ui.subPartidos = "calendario"; ui.ligaEdicion = false; ui.tab = t; render(); window.scrollTo(0, 0); return; }
-    if (t === "grupos" && t !== ui.tab) { ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos" }; if (ui.subGrupo === "partidos") ui.ligaIrAJornada = true; }
+    if (t === "grupos" && t !== ui.tab) {
+      ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos", gay: false };
+      if (SUB_INICIAL[grupoVisible().id]) ui.subGrupo = SUB_INICIAL[grupoVisible().id];
+      if (ui.subGrupo === "partidos") ui.ligaIrAJornada = true;
+    }
     if (t === ui.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     ui.tab = t; render(); window.scrollTo(0, 0);
   },
@@ -15210,7 +15283,8 @@ const ACCIONES = {
   // Otros grupos: cambiar de grupo (se mantiene la sección) y de sección
   grupo: el => {
     if (el.dataset.v === grupoVisible().id) return;
-    ui.grupo = el.dataset.v; ui.clasifGrupo = ""; ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos" };
+    ui.grupo = el.dataset.v; ui.clasifGrupo = ""; ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos", gay: false };
+    if (SUB_INICIAL[ui.grupo]) ui.subGrupo = SUB_INICIAL[ui.grupo];
     if (ui.subGrupo === "partidos") ui.ligaIrAJornada = true;
     const y = window.scrollY; render(); if (!ui.ligaIrAJornada) window.scrollTo(0, Math.min(y, 0));
   },
@@ -15258,7 +15332,7 @@ const ACCIONES = {
     const p = partidoPorId(el.dataset.id);
     if (!p) return;
     if (esPasado(situacion(p))) abrirDetalleGay(p.id);
-    else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}` });
+    else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}`, destacado: true });
   },
   editar: el => abrirEditar(el.dataset.id),
   "equipo-partidos": el => abrirPartidosDeEquipo(el.dataset.e),
