@@ -917,7 +917,7 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .ptable--jug thead th.col-orden button { color: var(--color-brand); }
 .ptable--jug tbody tr { cursor: pointer; }
 .ptable--jug td button.pj-nombre { min-height: 40px; }
-.ptable--jug td button.pj-nombre span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptable--jug td button.pj-nombre .pj-nombre__txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 479px) { .tabs .tab .ic { display: none; } .tab span { white-space: normal; text-align: center; line-height: 1.15; } }
 /* Pestañas solo con icono (Calendario y Vista cruzada) */
 .tabs .tab.tab--icono { flex: 0 0 64px; }
@@ -1137,6 +1137,37 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .tiempo--det .ic--tiempo.ic--color { width: 30px; height: 30px; }
 .home--alerta .home-prox { padding: 12px 16px 14px; }
 .home--alerta .home-prox__meta { margin-top: 6px; }
+
+/* Dorsal: número dentro de una camiseta negra */
+.dorsal { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; vertical-align: middle; }
+.dorsal__ic { position: absolute; inset: 0; width: 100%; height: 100%; fill: #161616; stroke: none; }
+.dorsal b { position: relative; margin-top: 5px; font-size: 13px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.dorsal--sin .dorsal__ic { fill: none; stroke: #c3cad5; stroke-width: 1.4; }
+.dorsal--g { width: 46px; height: 46px; }
+.dorsal--g b { margin-top: 8px; font-size: 19px; }
+.ptable--jug td button.pj-nombre { gap: 5px; }
+.ptable--jug .dorsal { width: 25px; height: 25px; }
+.ptable--jug .dorsal b { font-size: 11.5px; margin-top: 4px; }
+.jug-d { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.jug-d .dorsal { width: 28px; height: 28px; }
+.jug-d .dorsal b { font-size: 12px; margin-top: 4px; }
+.jug-d .dorsal b, .conv-nombre .dorsal b { letter-spacing: -.07em; }
+.jug-lista { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.sin-resp b { display: block; }
+.conv-col li .jug-d { font-size: 15px; }
+.conv-nombre .dorsal { width: 28px; height: 28px; }
+.det-jug .jug-lista { color: var(--color-text); font-weight: 700; }
+.check .jug-d { font-weight: inherit; }
+.jug-ed { display: grid; grid-template-columns: 1fr 88px; gap: 10px; align-items: end; }
+/* Actuación individual (7 columnas) con dorsal: celdas algo más juntas para que quepa a 360 px */
+@media (max-width: 400px) {
+  .ptable--indiv th, .ptable--indiv td { padding-left: 3px; padding-right: 3px; }
+  .ptable--indiv th:first-child, .ptable--indiv td:first-child { padding-left: 5px; padding-right: 3px; }
+  .ptable--indiv thead button { padding: 0 1px; }
+  .ptable--indiv td button.pj-nombre { gap: 4px; font-size: 15px; letter-spacing: -.01em; }
+  .ptable--indiv .dorsal { width: 22px; height: 22px; }
+  .ptable--indiv .dorsal b { font-size: 11px; margin-top: 3px; }
+}
 </style>
 </head>
 <body>
@@ -1176,6 +1207,7 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 <symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
 <symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
 <symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
+<symbol id="i-camiseta" viewBox="0 0 32 32"><path d="M11.2 3.2L4.6 6.2 1.4 12.4l4.5 2.3L6.8 13v16h18.4V13l.9 1.7 4.5-2.3-3.2-6.2-6.6-3c-.8 1.9-2.7 3.2-4.8 3.2s-4-1.3-4.8-3.2z"/></symbol>
 <symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"/></symbol>
 <symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"/></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"/><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
 <symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
@@ -9561,7 +9593,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T11:54Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T12:22Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -9978,7 +10010,10 @@ function normalizarDatos(d) {
       equipos: eqs, partidos: normPartidos(g.partidos, idsG, gid), descansos, ajustesPuntos: normAjustes(g.ajustesPuntos, idsG) };
   }).filter(g => g.equipos.length && g.partidos.length);
   const jugadores = (Array.isArray(d.jugadores) ? d.jugadores : []).filter(j => j && j.id && j.nombre)
-    .map(j => ({ id: String(j.id), nombre: String(j.nombre), activo: j.activo !== false }));
+    .map(j => {
+      const n = parseInt(j.dorsal, 10);   // dorsal: número de la camiseta (0-99) o null
+      return { id: String(j.id), nombre: String(j.nombre), activo: j.activo !== false, dorsal: Number.isInteger(n) && n >= 0 && n <= 99 ? n : null };
+    });
   const detalleGayolas = {};
   if (d.detalleGayolas && typeof d.detalleGayolas === "object") {
     Object.keys(d.detalleGayolas).forEach(k => {
@@ -10531,6 +10566,14 @@ function porMes(lista, fechaDe) {
 function estadoConv(d, id) { return (d.convocatoria[id] && d.convocatoria[id].estado) || "sin"; }
 function nBajas(p) { const d = verDetalle(p.id); return datos.jugadores.filter(j => j.activo && estadoConv(d, j.id) === "baja").length; }
 const nombreJug = id => (jugadorPorId(id) || {}).nombre || "?";
+/** Dorsal del jugador dentro de una camiseta negra (vacía y en gris si aún no tiene dorsal). */
+function dorsalHtml(j, clase = "") {
+  if (!j) return "";
+  const tiene = Number.isInteger(j.dorsal);
+  return `<span class="dorsal ${tiene ? "" : "dorsal--sin"} ${clase}" ${tiene ? `role="img" aria-label="dorsal ${j.dorsal}"` : `aria-hidden="true"`}><svg class="dorsal__ic" aria-hidden="true" focusable="false"><use href="#i-camiseta"></use></svg>${tiene ? `<b>${j.dorsal}</b>` : ""}</span>`;
+}
+/** Jugador con su dorsal delante (para listas). */
+const jugConDorsal = (j, clase = "") => `<span class="jug-d ${clase}">${dorsalHtml(j)}<span>${esc(j.nombre)}</span></span>`;
 
 function golesRegistrados(p, d) {
   const local = p.local === EQUIPO_PROPIO;
@@ -11108,7 +11151,7 @@ function vistaJugadores() {
     `<button class="${v === bloque ? "on" : ""}" data-action="grupo-jug" data-v="${v}" aria-pressed="${v === bloque}">${ic(icono, "ic--s")} ${t}</button>`).join("")}</div>`;
   const filas = lista.map(j => {
     const x = st.get(j.id);
-    return `<tr class="${j.activo ? "" : "inactivo"}" data-action="jugador-detalle" data-id="${j.id}"><td class="${k === "nombre" ? "col-orden" : ""}"><button class="pj-nombre tap" data-action="jugador-detalle" data-id="${j.id}" aria-label="Ver la ficha de ${esc(j.nombre)}"><span>${esc(j.nombre)}</span>${j.activo ? "" : `<span class="chip">Inactivo</span>`}</button></td>
+    return `<tr class="${j.activo ? "" : "inactivo"}" data-action="jugador-detalle" data-id="${j.id}"><td class="${k === "nombre" ? "col-orden" : ""}"><button class="pj-nombre tap" data-action="jugador-detalle" data-id="${j.id}" aria-label="Ver la ficha de ${esc(j.nombre)}${Number.isInteger(j.dorsal) ? ", dorsal " + j.dorsal : ""}">${dorsalHtml(j)}<span class="pj-nombre__txt">${esc(j.nombre)}</span>${j.activo ? "" : `<span class="chip">Inactivo</span>`}</button></td>
       ${cols.map(([c]) => `<td class="${c === k ? "col-orden" : ""}">${valorEst(c, x[c])}</td>`).join("")}</tr>`;
   }).join("");
   // Cabeceras: cada una es un botón para ordenar; la columna activa lleva una flecha (abajo: de más a menos o A-Z)
@@ -11118,7 +11161,7 @@ function vistaJugadores() {
   // Leyenda: qué es cada columna (las de los destacados llevan icono en la cabecera)
   const leyenda = cols.map(([c, t, corto, icono]) => `<span>${corto ? `<b>${esc(corto)}</b>` : ic(icono, "ic--xs")} ${esc(nombreCortoEst(t))}</span>`).join("");
   return `${selGrupo}
-    ${datos.jugadores.length ? `<div class="table-wrap"><table class="ptable ptable--jug">
+    ${datos.jugadores.length ? `<div class="table-wrap"><table class="ptable ptable--jug ptable--${bloque}">
       <caption class="sr-only">Estadísticas de los jugadores de Gayolas. Toca la cabecera de una columna para ordenar.</caption>
       <thead><tr>${cab("nombre", "Jugador", "Jugador", "th-nombre")}${cols.map(([c, t, corto, icono]) => cab(c, t, corto || ic(icono, "ic--s"))).join("")}</tr></thead>
       <tbody>${filas}</tbody></table></div>
@@ -11640,10 +11683,12 @@ function abrirJugador(id) {
   const st = (j && estadisticasJugadores().get(j.id)) || { pj: 0, goles: 0, asist: 0, conv: 0, canas: 0, exp: 0, propia: 0 };
   const nPremios = PREMIOS.reduce((n, [k]) => n + (st[k] || 0), 0);
   const tieneDatos = !!(st.pj || st.goles || st.asist || st.conv || st.canas || st.exp || st.propia || nPremios);
-  const b = { nombre: j ? j.nombre : "", activo: j ? j.activo : true, error: "" };
+  const b = { nombre: j ? j.nombre : "", dorsal: j && Number.isInteger(j.dorsal) ? String(j.dorsal) : "", activo: j ? j.activo : true, error: "" };
   const o = abrirOverlay({
     tipo: "sheet", titulo: j ? "Editar jugador" : "Nuevo jugador",
-    contenido: () => `<label class="campo">Nombre<input class="input" type="text" data-k="nombre" value="${esc(b.nombre)}" maxlength="40" autocomplete="off" autofocus></label>
+    contenido: () => `<div class="jug-ed"><label class="campo">Nombre<input class="input" type="text" data-k="nombre" value="${esc(b.nombre)}" maxlength="40" autocomplete="off" autofocus></label>
+      <label class="campo jug-ed__dorsal">Dorsal<input class="input" type="text" inputmode="numeric" pattern="[0-9]*" data-k="dorsal" value="${esc(b.dorsal)}" maxlength="2" autocomplete="off" placeholder="–"></label></div>
+      <p class="nota">El dorsal (de 0 a 99) sale en una camiseta junto al nombre en Jugadores, la convocatoria y los partidos. Puede quedar vacío.</p>
       ${j ? `<label class="switch"><span>Activo<small class="nota" style="display:block;font-weight:400">Los inactivos no aparecen en convocatorias ni participantes</small></span><input type="checkbox" data-k="activo" ${b.activo ? "checked" : ""}></label>
         <div class="sec" style="padding:0">${tieneDatos
           ? `<p class="nota">No se puede borrar: tiene datos (${st.pj} PJ, ${st.goles} goles, ${st.asist} asistencias${st.canas ? ", " + st.canas + " cañas" : ""}${st.exp ? ", " + plural(st.exp, "expulsión", "expulsiones") : ""}${nPremios ? ", " + plural(nPremios, "destacado", "destacados") : ""}${st.conv ? ", convocatorias" : ""}). Desactívalo para ocultarlo y conservar el histórico.</p>`
@@ -11655,8 +11700,14 @@ function abrirJugador(id) {
         const nombre = b.nombre.trim().replace(/\s+/g, " ");
         if (!nombre) { b.error = "Escribe un nombre."; return o.pintar(); }
         if (datos.jugadores.some(x => x !== j && x.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es"))) { b.error = "Ya hay un jugador con ese nombre."; return o.pintar(); }
-        if (j) { j.nombre = nombre; j.activo = b.activo; }
-        else datos.jugadores.push({ id: nuevoId("p"), nombre, activo: true });
+        // Dorsal: vacío o un número de 0 a 99, sin repetir entre los jugadores activos
+        const txt = String(b.dorsal).trim();
+        if (txt && !/^\d{1,2}$/.test(txt)) { b.error = "El dorsal tiene que ser un número de 0 a 99."; return o.pintar(); }
+        const dorsal = txt ? Number(txt) : null;
+        const otro = dorsal === null ? null : datos.jugadores.find(x => x !== j && x.activo && x.dorsal === dorsal);
+        if (otro && (j ? b.activo : true)) { b.error = `El dorsal ${dorsal} ya lo tiene ${otro.nombre}.`; return o.pintar(); }
+        if (j) { j.nombre = nombre; j.activo = b.activo; j.dorsal = dorsal; }
+        else datos.jugadores.push({ id: nuevoId("p"), nombre, activo: true, dorsal });
         guardar(); render(); refrescarOverlays();
         atras(() => avisar(j ? "Jugador actualizado" : `${nombre} añadido a la plantilla`));
       },
@@ -12355,7 +12406,7 @@ function detalleVer(p) {
     if (s.tipo === "jugado" && (reg.local !== p.golesLocal || reg.visitante !== p.golesVisitante))
       goles += `<div class="aviso">${ic("warn")}<span>Los goles apuntados (${reg.local}-${reg.visitante}) no cuadran con el resultado (${p.golesLocal}-${p.golesVisitante}).</span></div>`;
   } else if (s.tipo === "jugado" && p.golesLocal + p.golesVisitante > 0 && modoEdicion) goles = `<p class="nota">Aún no se han apuntado los goles. Pulsa «Editar» para añadirlos.</p>`;
-  const jugaron = (d.participantes || []).filter(jugadorPorId).map(nombreJug);
+  const jugaron = (d.participantes || []).map(jugadorPorId).filter(Boolean);
   const canas = (d.canas || []).filter(jugadorPorId).map(nombreJug);
   const expulsados = (d.expulsiones || []).filter(jugadorPorId).map(nombreJug);
   return `${metaPartido(p)}${marcadorGrande(p, d)}${goles}
@@ -12363,7 +12414,7 @@ function detalleVer(p) {
       <div>${ic("whistle")}<span><b>Árbitro:</b> ${esc(d.arbitro || "—")}</span></div>
       <div>${ic("beer")}<span><b>Cañas:</b> ${esc(canas.join(", ") || "—")}</span></div>
       <div class="${expulsados.length ? "det-exp" : ""}">${ic("tarjeta")}<span><b>Expulsiones:</b> ${esc(expulsados.join(", ") || "—")}</span></div>
-      <div class="det-jug">${ic("shirt")}<span><b>Jugaron${jugaron.length ? ` (${jugaron.length})` : ""}:</b> ${esc(jugaron.join(", ") || "—")}</span></div>
+      <div class="det-jug">${ic("shirt")}<span><b>Jugaron${jugaron.length ? ` (${jugaron.length})` : ""}:</b>${jugaron.length ? `<span class="jug-lista">${jugaron.map(j => jugConDorsal(j)).join("")}</span>` : " —"}</span></div>
     </div>
     ${esPasado(s) && s.tipo !== "inc" ? `<section class="det-premios" aria-label="Destacados del partido">${PREMIOS.map(([k, t, icono]) => {
       const j = d.premios && d.premios[k] ? jugadorPorId(d.premios[k]) : null;
@@ -12419,7 +12470,7 @@ function detalleEditar(p) {
   const lista = datos.jugadores.filter(j => j.activo || sel.has(j.id));
   const part = `<section class="card sec"><h3 class="sec__title">${ic("shirt")} Jugaron <small>(${sel.size})</small></h3>
     ${precargado ? `<p class="nota">Precargado con los convocados.</p>` : ""}
-    ${lista.length ? `<div class="checks">${lista.map(j => `<label class="check ${j.activo ? "" : "inactivo"}"><input type="checkbox" data-change="participante" data-p="${p.id}" data-j="${j.id}" ${sel.has(j.id) ? "checked" : ""}><span>${esc(j.nombre)}</span></label>`).join("")}</div>`
+    ${lista.length ? `<div class="checks">${lista.map(j => `<label class="check ${j.activo ? "" : "inactivo"}"><input type="checkbox" data-change="participante" data-p="${p.id}" data-j="${j.id}" ${sel.has(j.id) ? "checked" : ""}>${jugConDorsal(j)}</label>`).join("")}</div>`
       : vacio("No hay jugadores activos. Añádelos en Equipo › Jugadores.", "users")}</section>`;
   const listo = `<button class="btn btn--primary btn--block tap" data-action="det-listo">${ic("check")} Listo</button>`;
   return `${metaPartido(p)}<div class="aviso aviso--info">${ic("edit")}<span>Editando: los cambios se guardan solos. Pulsa «Listo» para volver al detalle.</span></div>
@@ -12499,19 +12550,19 @@ function convVer(p) {
   return `${metaPartido(p)}${marcadorGrande(p, null)}
     <div class="conv-cols">
       <section class="conv-col conv-col--si"><h3>${ic("check", "ic--s")} Convocados <span>${conv.length}</span></h3>
-        ${conv.length ? `<ul>${conv.map(j => `<li>${esc(j.nombre)}</li>`).join("")}</ul>` : `<p class="nota">Nadie todavía</p>`}</section>
+        ${conv.length ? `<ul>${conv.map(j => `<li>${jugConDorsal(j)}</li>`).join("")}</ul>` : `<p class="nota">Nadie todavía</p>`}</section>
       <section class="conv-col conv-col--no"><h3>${ic("cross", "ic--s")} Bajas <span>${bajas.length}</span></h3>
         ${bajas.length ? `<ul>${bajas.map(j => { const c = d.convocatoria[j.id] || {}; const extra = [c.motivo, c.nota].filter(Boolean).join(": ");
-          return `<li>${esc(j.nombre)}${extra ? `<small>${esc(extra)}</small>` : ""}</li>`; }).join("")}</ul>` : `<p class="nota">Ninguna</p>`}</section>
+          return `<li>${jugConDorsal(j)}${extra ? `<small>${esc(extra)}</small>` : ""}</li>`; }).join("")}</ul>` : `<p class="nota">Ninguna</p>`}</section>
     </div>
-    ${sin.length ? `<p class="nota"><b>Sin respuesta (${sin.length}):</b> ${esc(sin.map(j => j.nombre).join(", "))}</p>` : ""}
+    ${sin.length ? `<div class="nota sin-resp"><b>Sin respuesta (${sin.length}):</b><span class="jug-lista">${sin.map(j => jugConDorsal(j)).join("")}</span></div>` : ""}
     <div class="botonera"><button class="btn btn--primary tap" data-action="conv-pedir-edicion" aria-label="${modoEdicion ? "Editar la convocatoria" : "Editar la convocatoria (pide la contraseña de edición)"}">${ic(modoEdicion ? "edit" : "lock")} Editar</button>
       <button class="btn btn--tonal tap" data-action="copiar-conv" data-id="${p.id}">${ic("copy")} Copiar</button>
       <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}">${ic("list")} Ver jornada</button></div>`;
 }
 function filaConvEditar(p, d, j, conNombre = true) {
   const c = d.convocatoria[j.id] || {}, e = estadoConv(d, j.id), at = `data-p="${p.id}" data-j="${j.id}"`;
-  return `<div class="conv-fila">${conNombre ? `<div class="conv-nombre">${esc(j.nombre)}</div>` : ""}
+  return `<div class="conv-fila">${conNombre ? `<div class="conv-nombre">${dorsalHtml(j)}${esc(j.nombre)}</div>` : ""}
     <div class="seg seg--full" role="group" aria-label="Convocatoria de ${esc(j.nombre)}">
       <button class="${e === "convocado" ? "on-V" : ""} min48" data-action="conv" ${at} data-v="convocado" aria-pressed="${e === "convocado"}">Convocado</button>
       <button class="${e === "baja" ? "on-B" : ""} min48" data-action="conv" ${at} data-v="baja" aria-pressed="${e === "baja"}">Baja</button>
@@ -12587,7 +12638,7 @@ function contenidoJugador(id) {
     }
     return `<div class="jp-fila jp-fila--fut"><div class="jp-fut-cab">${info}</div>${filaConvEditar(p, d, j, false)}</div>`;
   }).join("");
-  return `<div class="jp-cab"><h2>${esc(j.nombre)}</h2>${j.activo ? "" : `<span class="chip">Inactivo</span>`}
+  return `<div class="jp-cab">${dorsalHtml(j, "dorsal--g")}<h2>${esc(j.nombre)}</h2>${j.activo ? "" : `<span class="chip">Inactivo</span>`}
       ${modoEdicion ? `<button class="btn btn--tonal tap" data-action="jugador-editar" data-id="${id}">${ic("edit")} Editar</button>` : ""}</div>
     ${stats}
     <h3 class="mes__titulo">Partidos de Gayolas</h3>
