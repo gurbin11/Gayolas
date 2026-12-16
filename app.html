@@ -1105,6 +1105,10 @@ html.liga-fed .appbar__edicion { background: #fff; }
 .home-prox--madera .home-prox__meta, .home-prox--madera .home-prox__rival small { color: #fff1de; }
 .home-prox--madera .ic.home-prox__chev { color: #f6dcbc; }
 .home-prox--madera .hero__overline { color: #fbe3c4; }
+/* Más baja que la de Gayolas: menos relleno y el rival un poco más pequeño */
+.home-prox.home-prox--madera { padding: 10px 14px 11px; }
+.home-prox--madera .home-prox__rival { margin-top: 3px; font-size: 1.3rem; }
+.home-prox--madera .home-prox__meta { margin-top: 2px; font-size: 14px; gap: 0 10px; }
 .home-prox--madera .esc-dest--verde { --ring: #4be08c; } .home-prox--madera .esc-dest--pend { --ring: #f6dcbc; }
 .esc-dest--gay .ic.esc-dest__ic { width: 24px; height: 26px; border-radius: 0; margin: 0 1px; }
 .lista-ctx .ic.ic--escudo, .lista-ctx .ic.ic--escudo-img { width: 30px; height: 32px; flex: none; }
@@ -12343,7 +12347,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T19:21Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T19:26Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -14094,7 +14098,7 @@ function vistaInicioFed() {
         <path d="M10 40a60 60 0 0 1 0 120M390 40a60 60 0 0 0 0 120"/></g></svg>
       <div class="home-prox__top"><span class="hero__overline">${ic("ball", "ic--s")} ${esHoy ? "Hoy" : futuro ? "Próximo" : "Último"} · J${pc.jornada} · ${local ? "Local" : "Visitante"}</span>
         <span class="home-prox__der">${co ? `<span class="esc-dest esc-dest--gay esc-dest--${co.c}" title="${esc(txtGay)}">${ic("escudo", "esc-dest__ic")}</span>` : ""}${ic("chev-r", "home-prox__chev")}</span></div>
-      <div class="home-prox__fila"><div class="home-prox__rival"><small>${esc(nombreEq(e))} contra</small><span class="sr-only">Rival: </span>${esc(nombreEq(rival))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pc))}</span>` : ""}</div></div>
+      <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival de ${esc(nombreEq(e))}: </span>${esc(nombreEq(rival))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pc))}</span>` : ""}</div></div>
       <div class="home-prox__meta">${porConfirmar ? `<span>${ic("clock", "ic--s")} Día y hora por confirmar</span>` : `<span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${h ? `<span>${ic("clock", "ic--s")} ${esc(h)}</span>` : ""}`}<span>${ic("pin", "ic--s")} ${esc(pc.campo || "Pabellón por confirmar")}</span></div>
       <button class="home-prox__abrir tap" data-action="acta" data-id="${pc.id}"
         aria-label="Abrir el partido de la jornada ${pc.jornada}: ${esc(nombreEq(pc.local))} contra ${esc(nombreEq(pc.visitante))}${txtGay ? ". " + esc(txtGay) : ""}"></button>
