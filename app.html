@@ -1077,6 +1077,22 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .manual__txt table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; line-height: 1.35; }
 .manual__txt th, .manual__txt td { padding: 7px 6px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
 .manual__txt th { background: var(--color-surface); font-weight: 800; color: var(--grey-ink); }
+/* Federación › Equipo: escudo en la pestaña y cabecera, tabla de jugadores */
+.tabs.tabs--apiladas .tab .ic.ic--escudo-img { width: 22px; height: 22px; border-radius: 50%; }
+/* Cinco pestañas (Federación, con Equipo): más juntas en móviles estrechos */
+@media (max-width: 400px) { .tabs.tabs--5 { padding: 0 4px; } .tabs.tabs--5 .tab { padding: 4px 1px 5px; } .tabs.tabs--5 .tab span { font-size: 13px; letter-spacing: -.02em; } }
+.fed-eq-cab { display: flex; align-items: center; gap: 12px; margin: 12px 0 10px; }
+.ic.fed-eq-escudo { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.fed-eq-cab b { display: block; font-size: 17px; }
+.fed-eq-cab small { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 14px; color: var(--grey-ink); }
+.ptable--fed th, .ptable--fed td { padding-left: 3px; padding-right: 3px; }
+.ptable--fed th:first-child, .ptable--fed td:first-child { padding-left: 6px; white-space: normal; }
+.ptable--fed .pj-nombre { display: flex; align-items: center; gap: 5px; min-height: 40px; font-weight: 700; }
+.ptable--fed .pj-nombre__txt { white-space: normal; line-height: 1.15; font-size: 14px; }
+.ptable--fed .dorsal { width: 22px; height: 22px; flex: none; }
+.ptable--fed .dorsal b { font-size: 11px; margin-top: 3px; }
+.ptable--fed thead button .tarj { width: 10px; height: 14px; }
+.ptable--fed tr.inactivo td { color: #667085; }
 /* Federación › acta de un partido */
 .acta-sec { margin-top: 12px; }
 .acta-lista { list-style: none; margin: 0; padding: 0; }
@@ -12295,7 +12311,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T17:24Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T17:36Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12932,6 +12948,8 @@ const ui = {
   ordenJug: "pj",                      // pj | pg | pctg | pp | pctp | canas | goles | asist | exp | crack | dandy | vayadia | duro | nombre
   ordenJugInv: false,                  // true = orden al revés (de menos a más, o Z-A)
   grupoJug: "partidos",                // partidos | indiv (actuación individual): columnas de la tabla de jugadores
+  ordenFed: "pj",                      // Federación › Equipo: columna por la que se ordena (pj | pg | pp | goles | tit | exp | ama | nombre)
+  ordenFedInv: false,
   grupo: "",                           // Otras ligas: id del grupo que se ve ("" = la Federación)
   subGrupo: "calendario",              // clasificacion | calendario | partidos | cruzada (la Federación se abre en Calendario)
   filtroGrupo: { j: "", e: [], estado: "todos", gay: false },  // filtros de Otras ligas › Partidos (gay: solo el equipo destacado)
@@ -13311,8 +13329,8 @@ function vacio(texto, icono = "info") { return `<div class="vacio">${ic(icono)}<
 function pestañas(grupo, actual, lista, apiladas = false) {
   // [valor, texto, icono, soloIcono]: las de solo icono llevan el texto como nombre accesible y como título.
   // apiladas: icono encima del texto en todas (sin pestañas de solo icono)
-  if (apiladas) return `<div class="tabs tabs--apiladas" role="tablist">${lista.map(([v, t, i]) =>
-    `<button class="tab tap" role="tab" aria-selected="${v === actual}" data-action="${grupo}" data-v="${v}">${ic(i, i === "escudo" ? "ic--escudo" : "")}<span>${t}</span></button>`).join("")}</div>`;
+  if (apiladas) return `<div class="tabs tabs--apiladas ${lista.length >= 5 ? "tabs--5" : ""}" role="tablist">${lista.map(([v, t, i]) =>
+    `<button class="tab tap" role="tab" aria-selected="${v === actual}" data-action="${grupo}" data-v="${v}">${ic(i, i === "escudo" ? "ic--escudo" : i.startsWith("escudo-") ? "ic--escudo-img" : "")}<span>${t}</span></button>`).join("")}</div>`;
   return `<div class="tabs" role="tablist">${lista.map(([v, t, i, soloIcono]) => soloIcono
     ? `<button class="tab tab--icono tap" role="tab" aria-selected="${v === actual}" data-action="${grupo}" data-v="${v}" aria-label="${t}" title="${t}">${ic(i)}</button>`
     : `<button class="tab tap" role="tab" aria-selected="${v === actual}" data-action="${grupo}" data-v="${v}">${ic(i, "ic--s")}<span>${t}</span></button>`).join("")}</div>`;
@@ -13601,9 +13619,12 @@ function vistaGrupos() {
   if (!g) return vacio("No hay otras ligas en los datos", "users");
   const L = ligaGrupo(g);
   // La liga se elige en la barra de arriba (su nombre, con ▾): aquí solo sus secciones, sin las demás ligas a la vista
-  const tabs = pestañas("sub-grupo", ui.subGrupo, [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", "Vista cruzada", "grid"]], true);
-  const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada };
-  return tabs + (vistas[ui.subGrupo] || vistaClasificacion)(L);
+  // Con equipo destacado (Federación), una quinta pestaña con su escudo: las estadísticas de sus jugadores
+  const lista = [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", g.destacado ? "Cruzada" : "Vista cruzada", "grid"]];
+  if (g.destacado) lista.push(["equipo", "Equipo", "escudo-" + g.id]);
+  const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada, ...(g.destacado ? { equipo: vistaEquipoFed } : {}) };
+  const sub = vistas[ui.subGrupo] ? ui.subGrupo : "clasificacion";
+  return pestañas("sub-grupo", sub, lista, true) + vistas[sub](L);
 }
 
 /* 3.1 Gayolas (Liga con el filtro del escudo): partidos jugados y por jugar, por meses */
@@ -15327,12 +15348,13 @@ const MANUAL = [
       <li>En modo edición, el botón + Jugador añade jugadores, y desde la ficha se cambia el nombre, el dorsal (0 a 99, sin repetir entre los activos) o si está activo.</li></ul>`],
   ["Otras ligas", `
     <p>Otras ligas se abre en Federación, en su Calendario. Para cambiar de liga, toca su nombre en la barra de arriba (el que lleva ▾) y elige otra de la lista.</p>
-    <p>Cada liga tiene cuatro pestañas: Clasificación, Calendario, Partidos y Vista cruzada.</p>
+    <p>Cada liga tiene cuatro pestañas: Clasificación, Calendario, Partidos y Vista cruzada. La Federación tiene además una quinta, Equipo, con el escudo de FS Chamberí.</p>
     <p><b>Federación (Tercera División FS, Grupo 4)</b></p>
     <p>Es la liga de la Real Federación de Fútbol de Madrid, con 16 equipos y 30 jornadas. FS Chamberí va resaltado como Gayolas en la suya: en su fila de la clasificación, en sus partidos y en la vista cruzada. Aquí no se resaltan los dos primeros.</p>
     <ul><li>Calendario: cada jornada aparece en su domingo y se colorea con el resultado de Chamberí. Debajo va el día y la hora de su partido, con la inicial del día: S 19:00 es sábado a las 19:00 (L, M, X, J, V, S, D).</li>
       <li>Partidos: cada partido tiene su día, su hora y su pabellón. Si no es el domingo de la jornada, se indica el día. Si la federación aún no lo ha publicado, pone Día y hora por confirmar.</li>
       <li>El escudo de Chamberí, a la izquierda de los filtros: solo sus partidos, con su resumen de victorias, empates y derrotas.</li>
+      <li>Equipo: las estadísticas de cada jugador de FS Chamberí, sacadas de las actas: partidos jugados, ganados y perdidos, goles, titularidades, expulsiones y amarillas. Se ordena tocando la cabecera de cada columna.</li>
       <li>Al tocar un partido jugado se abre su acta: los goles con minuto, jugador y cómo iba el marcador; las tarjetas; las alineaciones de los dos equipos (titulares, suplentes y quién no jugó, con capitán y portero); los entrenadores y los árbitros. Abajo hay un enlace al acta en la web de la federación.</li>
       <li>Los datos se actualizan solos desde la web de la federación (ver Cómo se actualizan los datos).</li></ul>
     <p><b>Grupos municipales</b></p>
@@ -15393,6 +15415,7 @@ let actasFed = null;   // promesa con el contenido de federacion_actas.json (se 
 function cargarActas() {
   if (!actasFed) actasFed = fetch("federacion_actas.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(j => { actasCache = j; return j; })
     .catch(e => { actasFed = null; throw e; });
   return actasFed;
 }
@@ -15468,6 +15491,82 @@ function detalleActa(p, a, dest) {
     <section class="card sec acta-sec"><h3 class="sec__title">${ic("users")} Alineaciones</h3><div class="acta-cols">${plantilla("l")}${plantilla("v")}</div>
       <p class="nota">C: capitán · P: portero · en gris, convocados que no jugaron.</p></section>
     ${a.arb && a.arb.length ? `<p class="acta-arb">${ic("whistle", "ic--s")} <span><b>Árbitros:</b> ${esc(a.arb.join(", "))}</span></p>` : ""}`;
+}
+
+/* ----- Federación › Equipo: estadísticas de los jugadores del equipo destacado (FS Chamberí), sacadas de las actas ----- */
+let actasCache = null;          // federacion_actas.json, cuando ya se ha leído
+let estadoActasEquipo = "";     // "" | cargando | error
+const COLS_FED = [
+  ["pj", "Partidos jugados", "PJ"], ["pg", "Partidos ganados", "PG"], ["pp", "Partidos perdidos", "PP"],
+  ["goles", "Goles", "", "ball"], ["tit", "Titularidades", "Tit"], ["exp", "Expulsiones", "", "tarj-R"], ["ama", "Amarillas", "", "tarj-A"],
+];
+/** Estadísticas por jugador del equipo destacado de una liga, a partir de sus actas. */
+function estadisticasFed(L, actas) {
+  const e = L.destacado, m = new Map(), r = { V: 0, E: 0, D: 0 };
+  let n = 0;
+  [...L.partidos].filter(p => p.local === e || p.visitante === e).sort((a, b) => a.jornada - b.jornada).forEach(p => {
+    const a = actas[p.id];
+    if (!a || a.sin || !a.jug) return;
+    n++;
+    const lado = p.local === e ? "l" : "v";
+    const mios = lado === "l" ? a.gl : a.gv, suyos = lado === "l" ? a.gv : a.gl;
+    const res = mios > suyos ? "V" : mios < suyos ? "D" : "E";
+    r[res]++;
+    (a.jug[lado] || []).forEach(j => {
+      if (!m.has(j.n)) m.set(j.n, { n: j.n, d: null, conv: 0, pj: 0, pg: 0, pe: 0, pp: 0, goles: 0, tit: 0, exp: 0, ama: 0 });
+      const x = m.get(j.n);
+      x.conv++;
+      if (Number.isInteger(j.d)) x.d = j.d;   // el dorsal del último partido
+      if (j.jug) { x.pj++; if (res === "V") x.pg++; else if (res === "D") x.pp++; else x.pe++; }
+      if (j.tit) x.tit++;
+    });
+    (a.goles || []).forEach(g => { if (g.t !== "pp" && g.e === lado && m.has(g.n)) m.get(g.n).goles++; });
+    (a.tarjetas || []).forEach(c => {
+      if (c.e !== lado || !m.has(c.n)) return;   // (las del entrenador no cuentan)
+      const x = m.get(c.n);
+      if (c.t === "A" || c.t === "2A") x.ama++;
+      if (c.t === "2A" || c.t === "R") x.exp++;
+    });
+  });
+  return { n, r, jugadores: [...m.values()] };
+}
+function vistaEquipoFed(L) {
+  if (!actasCache) {
+    if (estadoActasEquipo !== "cargando" && estadoActasEquipo !== "error") {
+      estadoActasEquipo = "cargando";
+      const volver = () => { if (ui.tab === "grupos" && ui.subGrupo === "equipo") render(); };
+      cargarActas().then(() => { estadoActasEquipo = ""; volver(); }).catch(() => { estadoActasEquipo = "error"; volver(); });
+    }
+    return estadoActasEquipo === "error"
+      ? `<div class="aviso aviso--info">${ic("warn")}<span>No se han podido cargar las actas. La primera vez hace falta conexión.</span></div>
+         <div class="botonera"><button class="btn btn--tonal tap" data-action="reintentar-actas">${ic("restore")} Reintentar</button></div>`
+      : `<p class="nota">Cargando las actas…</p>`;
+  }
+  const { n, r, jugadores } = estadisticasFed(L, actasCache);
+  const k = COLS_FED.some(c => c[0] === ui.ordenFed) || ui.ordenFed === "nombre" ? ui.ordenFed : "pj";
+  const inv = !!ui.ordenFedInv;
+  const lista = [...jugadores].sort((a, b) => {
+    const nom = a.n.localeCompare(b.n, "es", { sensitivity: "base" });
+    const x = k === "nombre" ? nom : (b[k] - a[k]) || (b.pj - a.pj) || (b.goles - a.goles);
+    return (inv ? -x : x) || nom;
+  });
+  const icono = i => i.startsWith("tarj-") ? `<span class="tarj tarj--${i.slice(5)}" aria-hidden="true"></span>` : ic(i, "ic--s");
+  const sentido = c => (c !== k ? "none" : (c === "nombre") !== inv ? "ascending" : "descending");
+  const cab = (c, t, contenido, extra = "") => `<th scope="col" class="${c === k ? "col-orden" : ""} ${extra}" aria-sort="${sentido(c)}" title="${esc(t)}">
+      <button data-action="orden-fed" data-col="${c}" aria-label="Ordenar por ${esc(t.toLowerCase())}${c === k ? " (pulsa otra vez para invertir)" : ""}">${contenido}${c === k ? `<i class="flecha-orden ${inv ? "flecha-orden--arriba" : ""}" aria-hidden="true"></i>` : ""}</button></th>`;
+  const filas = lista.map(x => `<tr class="${x.pj ? "" : "inactivo"}"><td class="${k === "nombre" ? "col-orden" : ""}"><span class="pj-nombre">${dorsalHtml({ dorsal: x.d })}<span class="pj-nombre__txt">${esc(x.n)}</span></span></td>
+      ${COLS_FED.map(([c]) => `<td class="${c === k ? "col-orden" : ""}">${x[c]}</td>`).join("")}</tr>`).join("");
+  const leyenda = COLS_FED.map(([c, t, corto, i]) => `<span>${corto ? `<b>${corto}</b>` : icono(i)} ${t}</span>`).join("");
+  return `<div class="fed-eq-cab">${ic("escudo-" + L.id, "fed-eq-escudo")}<div><b>${esc(nombreEq(L.destacado))}</b>
+      <small>${plural(n, "partido con acta", "partidos con acta")} · ${circulo("V")} ${r.V} ${circulo("E")} ${r.E} ${circulo("D")} ${r.D}</small></div></div>
+    ${lista.length ? `<div class="table-wrap"><table class="ptable ptable--jug ptable--fed">
+      <caption class="sr-only">Estadísticas de los jugadores de ${esc(nombreEq(L.destacado))}, sacadas de las actas de la RFFM. Toca la cabecera de una columna para ordenar.</caption>
+      <thead><tr>${cab("nombre", "Jugador", "Jugador", "th-nombre")}${COLS_FED.map(([c, t, corto, i]) => cab(c, t, corto || icono(i))).join("")}</tr></thead>
+      <tbody>${filas}</tbody></table></div>
+      <p class="leyenda-jug">${ic("sort", "ic--xs")} Toca la cabecera de una columna para ordenar; otra vez, al revés.</p>
+      <p class="leyenda-jug leyenda-jug--cols">${leyenda}</p>
+      <p class="nota">Ganados y perdidos: de los partidos que jugó. Las amarillas incluyen la segunda amarilla; las expulsiones son por segunda amarilla o roja directa. En gris, convocados que aún no han jugado.</p>`
+    : vacio("Aún no hay actas de sus partidos", "users")}`;
 }
 
 /* =====================================================================
@@ -15874,6 +15973,7 @@ const ACCIONES = {
     if (el.dataset.v === grupoVisible().id) return;
     ui.grupo = el.dataset.v; ui.clasifGrupo = ""; ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos", gay: false };
     if (SUB_INICIAL[ui.grupo]) ui.subGrupo = SUB_INICIAL[ui.grupo];
+    else if (ui.subGrupo === "equipo" && !grupoVisible().destacado) ui.subGrupo = "clasificacion";   // Equipo solo existe en la Federación
     // En Partidos se va a la próxima jornada de la liga elegida; en el resto de secciones, arriba del todo
     const irJornada = ui.subGrupo === "partidos";
     if (irJornada) ui.ligaIrAJornada = true;
@@ -15918,6 +16018,8 @@ const ACCIONES = {
   partido: el => { const p = partidoPorId(el.dataset.id); if (p) (esGay(p) ? abrirPartidoGay(p.id) : abrirEditar(p.id)); },
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
   acta: el => abrirActa(el.dataset.id),
+  "orden-fed": el => { const c = el.dataset.col; if (ui.ordenFed === c) ui.ordenFedInv = !ui.ordenFedInv; else { ui.ordenFed = c; ui.ordenFedInv = false; } render(); },
+  "reintentar-actas": () => { estadoActasEquipo = ""; render(); },
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
