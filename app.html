@@ -115,6 +115,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .navbar__inner .nav-btn { flex: 1 1 auto; }
 .nav-btn--2 { gap: 2px; }
 .nav-btn--2 .nav-lbl { white-space: normal; text-align: center; line-height: 1.08; overflow: visible; }
+/* Escudo redondo (FS Chamberí) como icono: en «Otras ligas» y en la sección Equipo de la Federación */
+.nav-btn .nav-ic .ic.ic--escudo-img { width: 26px; height: 26px; border-radius: 50%; }
+/* Dentro de Otras ligas no hay pestañas arriba: los filtros y la cabecera de jornada se fijan justo bajo la barra */
+.vista--grupos .liga-filtros--fijo { top: calc(var(--appbar-h) + var(--sat)); margin-top: -16px; }
+.vista--grupos .liga-jor { scroll-margin-top: calc(var(--appbar-h) + var(--sat) + 56px); }
+.vista--grupos .liga-jor__cab { top: calc(var(--appbar-h) + var(--sat) + 56px); }
 
 /* =====================================================================
    Contenedor principal
@@ -1364,7 +1370,7 @@ html.snap-liga { scroll-snap-type: y proximity; }
     <button class="nav-btn" data-action="tab" data-tab="clasificacion"><span class="nav-ic"><svg class="ic" aria-hidden="true"><use href="#i-trophy"></use></svg></span><span class="nav-lbl">Clasificación</span></button>
     <button class="nav-btn" data-action="tab" data-tab="partidos"><span class="nav-ic"><svg class="ic" aria-hidden="true"><use href="#i-ball"></use></svg></span><span class="nav-lbl">Partidos</span></button>
     <button class="nav-btn" data-action="tab" data-tab="equipo"><span class="nav-ic"><svg class="ic ic--escudo" aria-hidden="true"><use href="#i-escudo"></use></svg></span><span class="nav-lbl">Equipo</span></button>
-    <button class="nav-btn nav-btn--2" data-action="tab" data-tab="grupos"><span class="nav-ic"><svg class="ic" aria-hidden="true"><use href="#i-grupos"></use></svg></span><span class="nav-lbl">Otras<br>ligas</span></button>
+    <button class="nav-btn nav-btn--2" data-action="tab" data-tab="grupos"><span class="nav-ic"><svg class="ic ic--escudo-img" aria-hidden="true"><use href="#i-escudo-fed"></use></svg></span><span class="nav-lbl">Otras<br>ligas</span></button>
   </div>
 </nav>
 
@@ -12311,7 +12317,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T17:36Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T17:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13184,6 +13190,7 @@ function actualizarBotonAtras() {
   // Solo se muestra si lo último que se puede deshacer es un salto de vista (no una hoja o diálogo)
   const ver = pila.length > overlays.length && !!arriba && (!arriba.visible || arriba.visible());
   b.hidden = !ver;
+  b.setAttribute("aria-label", (ver && arriba.etiqueta) || "Volver");   // p. ej. «Salir de Otras ligas»
   $("#appbar-inner").classList.toggle("con-atras", ver);
 }
 
@@ -13422,12 +13429,34 @@ function lineaGoles(p, d) {
 /* =====================================================================
    8. VISTAS
    ===================================================================== */
-function render() {
-  $$(".nav-btn").forEach(b => {
+/** Secciones de una liga de Otras ligas: van abajo, en lugar del menú principal (Equipo, solo con equipo destacado). */
+function seccionesLiga(g) {
+  const l = [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", "Vista<br>cruzada", "grid"]];
+  if (g.destacado) l.push(["equipo", "Equipo", "escudo-" + g.id]);
+  return l;
+}
+const seccionLiga = g => (seccionesLiga(g).some(x => x[0] === ui.subGrupo) ? ui.subGrupo : "clasificacion");
+/** Barra de abajo: el menú principal o, dentro de Otras ligas, las secciones de la liga que se ve. */
+let NAV_PRINCIPAL = null;
+function pintarNavbar() {
+  const nav = $("#app-nav"), inner = $(".navbar__inner", nav);
+  if (NAV_PRINCIPAL === null) NAV_PRINCIPAL = inner.innerHTML;
+  const g = ui.tab === "grupos" && grupoVisible();
+  if (g) {
+    const sub = seccionLiga(g);
+    inner.innerHTML = seccionesLiga(g).map(([v, t, i]) => `<button class="nav-btn ${t.includes("<br>") ? "nav-btn--2" : ""} ${v === sub ? "activo" : ""}" data-action="sub-grupo" data-v="${v}" ${v === sub ? `aria-current="page"` : ""}><span class="nav-ic">${ic(i, i.startsWith("escudo-") ? "ic--escudo-img" : "")}</span><span class="nav-lbl">${t}</span></button>`).join("");
+    nav.classList.add("navbar--liga"); nav.setAttribute("aria-label", "Secciones de " + g.nombre);
+    return;
+  }
+  if (nav.classList.contains("navbar--liga")) { inner.innerHTML = NAV_PRINCIPAL; nav.classList.remove("navbar--liga"); nav.setAttribute("aria-label", "Navegación principal"); }
+  $$(".nav-btn", inner).forEach(b => {
     const on = b.dataset.tab === ui.tab;
     b.classList.toggle("activo", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
+}
+function render() {
+  pintarNavbar();
   const vistas = { inicio: vistaInicio, clasificacion: () => vistaClasificacion(), partidos: vistaPartidos, equipo: vistaEquipo, grupos: vistaGrupos };
   const v = $("#vista");
   v.classList.toggle("vista--home", ui.tab === "inicio");
@@ -13619,12 +13648,9 @@ function vistaGrupos() {
   if (!g) return vacio("No hay otras ligas en los datos", "users");
   const L = ligaGrupo(g);
   // La liga se elige en la barra de arriba (su nombre, con ▾): aquí solo sus secciones, sin las demás ligas a la vista
-  // Con equipo destacado (Federación), una quinta pestaña con su escudo: las estadísticas de sus jugadores
-  const lista = [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", g.destacado ? "Cruzada" : "Vista cruzada", "grid"]];
-  if (g.destacado) lista.push(["equipo", "Equipo", "escudo-" + g.id]);
-  const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada, ...(g.destacado ? { equipo: vistaEquipoFed } : {}) };
-  const sub = vistas[ui.subGrupo] ? ui.subGrupo : "clasificacion";
-  return pestañas("sub-grupo", sub, lista, true) + vistas[sub](L);
+  // Las secciones de la liga (Clasificación, Calendario… y, en la Federación, Equipo) están en la barra de abajo
+  const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada, equipo: vistaEquipoFed };
+  return vistas[seccionLiga(g)](L);
 }
 
 /* 3.1 Gayolas (Liga con el filtro del escudo): partidos jugados y por jugar, por meses */
@@ -15347,8 +15373,8 @@ const MANUAL = [
       <li>Al tocar un jugador se abre su ficha: sus estadísticas y, partido a partido, si jugó, sus goles, asistencias, cañas, expulsiones, destacados y bajas.</li>
       <li>En modo edición, el botón + Jugador añade jugadores, y desde la ficha se cambia el nombre, el dorsal (0 a 99, sin repetir entre los activos) o si está activo.</li></ul>`],
   ["Otras ligas", `
-    <p>Otras ligas se abre en Federación, en su Calendario. Para cambiar de liga, toca su nombre en la barra de arriba (el que lleva ▾) y elige otra de la lista.</p>
-    <p>Cada liga tiene cuatro pestañas: Clasificación, Calendario, Partidos y Vista cruzada. La Federación tiene además una quinta, Equipo, con el escudo de FS Chamberí.</p>
+    <p>Otras ligas (el botón con el escudo de FS Chamberí) se abre en Federación, en su Calendario. Para cambiar de liga, toca su nombre en la barra de arriba (el que lleva ▾) y elige otra de la lista.</p>
+    <p>Dentro de Otras ligas, la barra de abajo cambia y muestra las secciones de la liga: Clasificación, Calendario, Partidos y Vista cruzada. La Federación tiene además una quinta, Equipo, con el escudo de FS Chamberí. Para salir de Otras ligas y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>
     <p><b>Federación (Tercera División FS, Grupo 4)</b></p>
     <p>Es la liga de la Real Federación de Fútbol de Madrid, con 16 equipos y 30 jornadas. FS Chamberí va resaltado como Gayolas en la suya: en su fila de la clasificación, en sus partidos y en la vista cruzada. Aquí no se resaltan los dos primeros.</p>
     <ul><li>Calendario: cada jornada aparece en su domingo y se colorea con el resultado de Chamberí. Debajo va el día y la hora de su partido, con la inicial del día: S 19:00 es sábado a las 19:00 (L, M, X, J, V, S, D).</li>
@@ -15958,6 +15984,14 @@ const ACCIONES = {
       ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos", gay: false };
       if (SUB_INICIAL[grupoVisible().id]) ui.subGrupo = SUB_INICIAL[grupoVisible().id];
       if (ui.subGrupo === "partidos") ui.ligaIrAJornada = true;
+      // Otras ligas es un apartado aparte: abajo van las secciones de la liga, y ← (o el botón atrás del móvil) sale
+      // de Otras ligas y vuelve a donde se estaba
+      const previo = ui.tab;
+      const salir = () => { if (ui.tab === "grupos") { ui.tab = previo; render(); window.scrollTo(0, 0); } };
+      salir.visible = () => ui.tab === "grupos";
+      salir.etiqueta = "Salir de Otras ligas";
+      ui.tab = t; empujar(salir); render(); window.scrollTo(0, 0);
+      return;
     }
     if (t === ui.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     ui.tab = t; render(); window.scrollTo(0, 0);
