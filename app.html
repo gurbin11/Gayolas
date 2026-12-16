@@ -1055,6 +1055,13 @@ html.snap-liga { scroll-snap-type: y proximity; }
    Otros grupos
    ===================================================================== */
 .grupos-sel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
+/* Otras ligas: la liga que se ve, en la barra de arriba; al tocarla, una hoja para elegir otra */
+.appbar__liga { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 44px; padding: 0 10px 0 0;
+  font: inherit; color: inherit; letter-spacing: inherit; border-radius: 10px; }
+.appbar__liga span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appbar__liga .ic { flex: none; color: var(--color-brand); }
+.lista-ligas .liga-actual { background: var(--color-brand-tint); }
+.lista-ligas .liga-actual strong { color: var(--color-brand); }
 .grupos-sel__b.grupos-sel__b--ancho { flex: 1 1 100%; min-height: 44px; flex-direction: row; gap: 8px; }
 .grupos-sel__b--ancho small { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .xtable--ancha { table-layout: fixed; }
@@ -1070,9 +1077,6 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .grupos-sel__b b { font-size: 15px; font-weight: 800; color: var(--color-text); white-space: nowrap; }
 .grupos-sel__b[aria-selected="true"] { background: var(--color-brand); border-color: var(--color-brand); color: #dfe8f6; }
 .grupos-sel__b[aria-selected="true"] b { color: #fff; }
-.vista > .grupos-sel + .tabs { margin: 10px -16px 0; }
-/* Con el ajuste de Partidos a cada jornada, también se puede volver arriba del todo (al selector de grupo) */
-html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-margin-top: calc(var(--appbar-h) + var(--sat) + 16px); }
 .clas-sub { display: flex; flex-direction: column; line-height: 1.25; font-size: 14px; color: var(--grey-ink); }
 .clas-sub b { font-size: 16px; color: var(--color-text); }
 .cal__n.cal__n--otro { font-size: 15px; letter-spacing: -.03em; }
@@ -12002,7 +12006,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T16:22Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T16:47Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13120,9 +13124,11 @@ function render() {
   v.classList.toggle("vista--home", ui.tab === "inicio");
   v.classList.toggle("vista--grupos", ui.tab === "grupos");
   v.innerHTML = (vistas[ui.tab] || vistaInicio)();
-  // En Otros grupos la barra superior dice qué grupo se ve (también al bajar, cuando el selector ya no está a la vista)
+  // En Otras ligas la barra de arriba dice qué liga se ve y, al tocarla, deja elegir otra
   const g = ui.tab === "grupos" && grupoVisible();
-  $(".appbar__title").textContent = g ? g.nombre : "Liga Municipal Chamartín";
+  $(".appbar__title").innerHTML = g
+    ? `<button class="appbar__liga tap" data-action="elegir-liga" aria-haspopup="dialog" aria-label="Liga: ${esc(g.nombre)}. Cambiar de liga"><span>${esc(g.nombre)}</span>${ic("down", "ic--s")}</button>`
+    : "Liga Municipal Chamartín";
   document.documentElement.classList.toggle("snap-liga", !!$(".liga-jornadas"));
   document.documentElement.classList.toggle("modo-edicion", modoEdicion);
   if (ui.ligaIrAJornada) { ui.ligaIrAJornada = false; irAJornadaLiga(); }
@@ -13303,16 +13309,10 @@ function vistaGrupos() {
   const g = grupoVisible();
   if (!g) return vacio("No hay otras ligas en los datos", "users");
   const L = ligaGrupo(g);
-  // Selector de grupo: «Sábado» arriba (pequeño) y el resto del nombre debajo
-  const partes = n => { const i = n.indexOf(" "); return i > 0 ? [n.slice(0, i), n.slice(i + 1)] : ["", n]; };
-  // Los grupos con subtítulo (p. ej. Federación) van en una fila propia, a todo el ancho
-  const sel = `<div class="grupos-sel" role="tablist" aria-label="Grupo">${datos.grupos.map(x => {
-    const [a, b] = x.subtitulo ? [x.subtitulo, x.nombre] : partes(x.nombre);
-    return `<button class="grupos-sel__b ${x.subtitulo ? "grupos-sel__b--ancho" : ""} tap" role="tab" aria-selected="${x.id === g.id}" data-action="grupo" data-v="${x.id}" aria-label="${esc(x.nombre)}${x.subtitulo ? ": " + esc(x.subtitulo) : ""}">${x.subtitulo ? `<b>${esc(b)}</b><small>${esc(a)}</small>` : `<small>${esc(a)}</small><b>${esc(b)}</b>`}</button>`;
-  }).join("")}</div>`;
+  // La liga se elige en la barra de arriba (su nombre, con ▾): aquí solo sus secciones, sin las demás ligas a la vista
   const tabs = pestañas("sub-grupo", ui.subGrupo, [["clasificacion", "Clasificación", "trophy"], ["calendario", "Calendario", "cal"], ["partidos", "Partidos", "liga"], ["cruzada", "Vista cruzada", "grid"]], true);
   const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada };
-  return sel + tabs + (vistas[ui.subGrupo] || vistaClasificacion)(L);
+  return tabs + (vistas[ui.subGrupo] || vistaClasificacion)(L);
 }
 
 /* 3.1 Gayolas (Liga con el filtro del escudo): partidos jugados y por jugar, por meses */
@@ -13793,6 +13793,22 @@ function abrirAjustes() {
       ${modoEdicion ? `<button class="tap" data-action="importar">${ic("upload")}<span><strong>Importar datos</strong><small>Desde un archivo .json o pegando los datos copiados</small></span></button>
       <button class="tap peligro" data-action="restablecer">${ic("restore")}<span><strong>Restablecer datos originales</strong><small>Vuelve a los datos que trae este archivo y borra lo guardado en este móvil</small></span></button>` : ""}</div>
       <p class="nota">Todo se guarda automáticamente, pero solo en este dispositivo. Datos de este móvil: los del archivo del ${esc(fmtInstante(almacen.base))}${almacen.cambios ? ", con cambios propios" : ", sin cambios propios"}.</p>`,
+  });
+}
+
+/** Otras ligas: elegir la liga que se ve (desde su nombre en la barra de arriba). La Federación, la primera. */
+function abrirElegirLiga() {
+  const actual = grupoVisible();
+  const ligas = [...datos.grupos].sort((a, b) => (b.id === GRUPO_POR_DEFECTO) - (a.id === GRUPO_POR_DEFECTO));
+  abrirOverlay({
+    tipo: "sheet", titulo: "Otras ligas",
+    contenido: () => `<div class="lista-acc lista-ligas">${ligas.map(x => {
+      const on = actual && x.id === actual.id;
+      const sub = x.subtitulo || `Liga Municipal Chamartín · los ${DIAS_LARGOS[x.dia]}${x.dia === 0 || x.dia === 6 ? "s" : ""}`;
+      return `<button class="tap ${on ? "liga-actual" : ""}" data-action="elegir" data-v="${x.id}" ${on ? `aria-current="true"` : ""}>${ic(on ? "check" : "grupos")}<span><strong>${esc(x.nombre)}</strong><small>${esc(sub)}</small></span></button>`;
+    }).join("")}</div>`,
+    // Se cierra la hoja y se abre la liga elegida (arriba del todo)
+    acciones: { elegir: el => { const v = el.dataset.v; atras(() => ACCIONES.grupo({ dataset: { v } })); } },
   });
 }
 
@@ -15336,8 +15352,10 @@ const ACCIONES = {
     if (el.dataset.v === grupoVisible().id) return;
     ui.grupo = el.dataset.v; ui.clasifGrupo = ""; ui.ligaEdicion = false; ui.filtroGrupo = { j: "", e: [], estado: "todos", gay: false };
     if (SUB_INICIAL[ui.grupo]) ui.subGrupo = SUB_INICIAL[ui.grupo];
-    if (ui.subGrupo === "partidos") ui.ligaIrAJornada = true;
-    const y = window.scrollY; render(); if (!ui.ligaIrAJornada) window.scrollTo(0, Math.min(y, 0));
+    // En Partidos se va a la próxima jornada de la liga elegida; en el resto de secciones, arriba del todo
+    const irJornada = ui.subGrupo === "partidos";
+    if (irJornada) ui.ligaIrAJornada = true;
+    render(); if (!irJornada) window.scrollTo(0, 0);
   },
   "sub-grupo": el => {
     ui.subGrupo = el.dataset.v;
@@ -15380,6 +15398,7 @@ const ACCIONES = {
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
+  "elegir-liga": () => abrirElegirLiga(),
   "abrir-prox": el => {
     const p = partidoPorId(el.dataset.id);
     if (!p) return;
