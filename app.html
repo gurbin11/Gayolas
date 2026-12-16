@@ -1121,6 +1121,22 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 .tiempo__fuente { display: block; margin-top: 4px; font-size: 13px; color: var(--grey-ink); }
 .tiempo__fuente a { color: var(--color-brand); font-weight: 600; }
 
+
+/* Tarjeta del próximo partido, más grande (sin botones) y con el tiempo en color */
+.home-prox { padding: 16px 16px 18px; }
+.home-prox__rival { margin-top: 8px; font-size: 1.5rem; line-height: 1.12; }
+.home-prox__meta { margin-top: 10px; gap: 4px 14px; font-size: 16px; }
+.home-prox__meta .ic { width: 20px; height: 20px; }
+.home-prox__fila { gap: 10px; }
+.tiempo--hero { margin: -4px 0; }
+.tiempo__mini { gap: 2px; }
+.tiempo__mini b { font-size: 24px; }
+.tiempo__mini .ic--tiempo { width: 38px; height: 38px; }
+.tiempo__mini > span:last-child { font-size: 15px; }
+.ic.ic--color { stroke: none; fill: none; }
+.tiempo--det .ic--tiempo.ic--color { width: 30px; height: 30px; }
+.home--alerta .home-prox { padding: 12px 16px 14px; }
+.home--alerta .home-prox__meta { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -1160,6 +1176,13 @@ html.snap-liga .vista--grupos > .grupos-sel { scroll-snap-align: start; scroll-m
 <symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
 <symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
 <symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
+<symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"/></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"/><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
+<symbol id="i-tc-lluvia" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#3b9cff;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M11.5 23l-1.4 3.6M16.5 23l-1.4 3.6M21.5 23l-1.4 3.6"/></g></symbol>
+<symbol id="i-tc-nieve" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="fill:#7cc4ff;stroke:none"><circle cx="11" cy="24.5" r="1.6"/><circle cx="16.5" cy="23.5" r="1.6"/><circle cx="22" cy="24.5" r="1.6"/><circle cx="13.5" cy="28.5" r="1.6"/><circle cx="19" cy="28.5" r="1.6"/></g></symbol>
+<symbol id="i-tc-tormenta" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><path d="M17.5 19.5l-4 6.2h4l-2.2 5" style="fill:none;stroke:#f5b800;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+<symbol id="i-tc-niebla" viewBox="0 0 32 32"><path d="M10 17h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 5.2 5.9 5.9 0 0 0 10 17z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#a9b7cc;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M5 21h22M7.5 25h17M10 29h12"/></g></symbol>
 <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
 <symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"/></symbol>
 <symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"/></symbol>
@@ -9538,7 +9561,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T11:44Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T11:54Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12267,9 +12290,9 @@ function contenidoTiempo(p, modo) {
   const temp = x[0] === null ? "" : `<b>${Math.round(x[0])}°</b>`;
   const viejo = Date.now() - previsionTiempo.t > 6 * TIEMPO_CADUCA ? ` <small>(previsión de ${esc(fmtInstante(new Date(previsionTiempo.t).toISOString()))})</small>` : "";
   const aria = `Tiempo previsto ${franja}: ${texto}, ${x[0] === null ? "" : Math.round(x[0]) + " grados a la hora del partido, "}${prob}% de probabilidad de lluvia${mm ? ", " + String(mm).replace(".", ",") + " litros" : ""}, viento hasta ${viento} km/h${cubierto ? ", pista cubierta" : ""}`;
-  if (mini) return `<span class="tiempo__mini" role="img" aria-label="${esc(aria)}" title="${esc(texto + " " + franja)}"><span>${ic(icono, "ic--tiempo")}${temp}</span>
+  if (mini) return `<span class="tiempo__mini" role="img" aria-label="${esc(aria)}" title="${esc(texto + " " + franja)}"><span>${ic("tc-" + icono, "ic--tiempo ic--color")}${temp}</span>
       <span>${ic(cubierto ? "techo" : "gota", "ic--xs")} ${cubierto ? "Cubierta" : prob + "%"}</span></span>`;
-  return `<span class="tiempo__franja">Tiempo previsto ${esc(franja)}</span><span class="tiempo__linea" role="img" aria-label="${esc(aria)}">${ic(icono, "ic--tiempo")}${temp}<span class="tiempo__txt">${esc(texto)}</span>
+  return `<span class="tiempo__franja">Tiempo previsto ${esc(franja)}</span><span class="tiempo__linea" role="img" aria-label="${esc(aria)}">${ic("tc-" + icono, "ic--tiempo ic--color")}${temp}<span class="tiempo__txt">${esc(texto)}</span>
       <span class="tiempo__dato">${ic("gota", "ic--xs")} ${prob}%${mm ? ` · ${String(mm).replace(".", ",")} l/m²` : ""}</span><span class="tiempo__dato">${ic("viento", "ic--xs")} ${viento} km/h</span>${cubierto ? `<span class="tiempo__dato">${ic("techo", "ic--xs")} Cubierta</span>` : ""}</span>${viejo}${fuente}`;
 }
 /** Bloque del tiempo para insertar en una vista: se rellena (o se actualiza) cuando llega la previsión. */
