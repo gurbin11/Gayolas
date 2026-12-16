@@ -1,7 +1,7 @@
 // App instalable de Gayolas: permite abrirla aunque no haya conexión.
 // Siempre intenta primero la versión de la web (con los datos al día). Si no hay red, o tarda más de
 // unos segundos, abre la última que se guardó en el móvil (y sigue bajando la nueva para la próxima vez).
-const CACHE = "gayolas-v1";
+const CACHE = "gayolas-v2";
 const BASICOS = ["./app.html", "./manifest.webmanifest", "./iconos/gayolas-192.png", "./iconos/gayolas-512.png"];
 const ESPERA = 6000;   // milisegundos que se espera a la red antes de abrir la versión guardada
 
