@@ -1,15 +1,16 @@
 """Actualiza la liga «Federación» de app.html con el calendario de la RFFM
 (Tercera División FS, Grupo 4): día, hora y pabellón de cada partido, y resultados.
 
-Lo ejecuta GitHub (.github/workflows/federacion.yml) cada 30 minutos, pero solo baja la RFFM:
- - todos los días a las 7, 12, 17 y 21 (en cada una de esas horas, hora de Madrid), y
- - los días con partidos de la Federación, desde 1 h 30 antes del inicio del primero
-   hasta 3 h 30 después del inicio del último de ese día.
-Lanzado a mano (o con --siempre), la baja siempre. Solo toca el grupo «fed»
+Lo ejecuta GitHub (.github/workflows/federacion.yml) con dos horarios, y decide aquí si toca (hora de Madrid):
+ - --cada-10 (cada 10 minutos): solo los días de partido de la Federación (días con algún partido con hora),
+   de 9:00 a 23:59;
+ - --cada-hora (cada hora): el resto de días, de 7 a 23.
+Compara los partidos de app.html con los de la RFFM y solo guarda algo si son distintos.
+Lanzado a mano (o con --siempre), lo hace siempre. Solo toca el grupo «fed»
 del bloque de datos de app.html; si cambia algo, pone en ese grupo la fecha «actualizado»,
 y los móviles cogen esa liga al abrir la app (aunque tengan cambios propios en lo demás).
 
-Uso: python3 herramientas/actualizar_federacion.py app.html [--siempre]
+Uso: python3 herramientas/actualizar_federacion.py app.html [--cada-10 | --cada-hora | --siempre]
 """
 import datetime, json, os, re, sys, urllib.request
 from zoneinfo import ZoneInfo
@@ -96,20 +97,23 @@ def aplicar(g, web):
 
 
 MADRID = ZoneInfo("Europe/Madrid")
-ANTES, DESPUES = datetime.timedelta(minutes=90), datetime.timedelta(minutes=210)
-HORAS_DIARIAS = (7, 12, 17, 21)
+DIA_DE_PARTIDO = (9, 23)   # cada 10 minutos, de 9:00 a 23:59
+RESTO_DE_DIAS = (7, 23)    # cada hora, de 7 a 23
 
 
-def motivo_para_bajar(g, ahora):
-    """Por qué toca bajar la RFFM ahora (hora de Madrid, sin zona), o None si no toca."""
-    if ahora.hour in HORAS_DIARIAS:
-        return f"actualización diaria de las {ahora.hour}"
-    # Partidos con hora de hoy y de ayer (por si el último de ayer acabó pasada la medianoche)
-    for dia in (ahora.date(), ahora.date() - datetime.timedelta(days=1)):
-        horas = sorted(datetime.datetime.fromisoformat(p["fecha"]) for p in g["partidos"]
-                       if (p.get("fecha") or "").startswith(dia.isoformat()) and "T" in p["fecha"])
-        if horas and horas[0] - ANTES <= ahora <= horas[-1] + DESPUES:
-            return f"día de partidos ({dia:%d/%m}: de {horas[0]:%H:%M} a {horas[-1]:%H:%M})"
+def es_dia_de_partido(g, dia):
+    """Hay algún partido de la Federación ese día con día y hora confirmados."""
+    return any((p.get("fecha") or "").startswith(dia.isoformat() + "T") for p in g["partidos"])
+
+
+def motivo_para_bajar(g, ahora, modo):
+    """Por qué toca bajar la RFFM ahora (hora de Madrid, sin zona), o None si no toca.
+    modo: "cada-10" (lanzado cada 10 minutos) o "cada-hora" (lanzado cada hora)."""
+    if es_dia_de_partido(g, ahora.date()):
+        if modo == "cada-10" and DIA_DE_PARTIDO[0] <= ahora.hour <= DIA_DE_PARTIDO[1]:
+            return "día de partido: cada 10 minutos de 9:00 a 23:59"
+    elif modo == "cada-hora" and RESTO_DE_DIAS[0] <= ahora.hour <= RESTO_DE_DIAS[1]:
+        return "día sin partidos: cada hora de 7 a 23"
     return None
 
 
@@ -121,15 +125,15 @@ def leer(ruta):
     return s, a, b, bloque, i, j, json.loads(bloque[i:j + 1])
 
 
-def main(ruta, siempre=False):
+def main(ruta, modo="cada-10"):
     s, a, b, bloque, i, j, datos = leer(ruta)
     g = next((x for x in datos.get("grupos", []) if x.get("id") == "fed"), None)
     if not g or g.get("origen") != ORIGEN:
         raise SystemExit("app.html no tiene la liga Federación (Grupo 4)")
     ahora = datetime.datetime.now(MADRID).replace(tzinfo=None, second=0, microsecond=0)
-    motivo = "lanzado a mano" if siempre else motivo_para_bajar(g, ahora)
+    motivo = "lanzado a mano" if modo == "siempre" else motivo_para_bajar(g, ahora, modo)
     if not motivo:
-        print(f"{ahora:%d/%m %H:%M}: no toca (no es hora de la actualización diaria ni hay partidos de la Federación a esta hora)")
+        print(f"{ahora:%d/%m %H:%M}: no toca ({'día de partido' if es_dia_de_partido(g, ahora.date()) else 'día sin partidos'}, horario «{modo}»)")
         return
     print(f"{ahora:%d/%m %H:%M}: se actualiza ({motivo})")
     cal, web = partidos_web(bajar(URL))
@@ -148,4 +152,5 @@ def main(ruta, siempre=False):
 
 if __name__ == "__main__":
     args = [x for x in sys.argv[1:] if not x.startswith("--")]
-    main(args[0] if args else "app.html", siempre="--siempre" in sys.argv)
+    modos = [x[2:] for x in sys.argv[1:] if x in ("--cada-10", "--cada-hora", "--siempre")]
+    main(args[0] if args else "app.html", modos[0] if modos else "cada-10")

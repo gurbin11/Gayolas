@@ -1,14 +1,17 @@
 # Mantiene al día la liga «Federación» (Tercera División FS, Grupo 4) con el calendario de la RFFM:
-# resultados, días, horas y pabellones. GitHub lo lanza cada 30 minutos, pero solo baja la RFFM
-#  - todos los días a las 7, 12, 17 y 21 (hora de Madrid), y
-#  - los días con partidos de la Federación, desde 1 h 30 antes del primero hasta 3 h 30 después del último.
-# Si hay algo nuevo, lo guarda en app.html y vuelve a publicar la web.
+# compara los partidos de app.html con los de la web (resultados, días, horas y pabellones) y,
+# solo si hay algo distinto, lo guarda en app.html y vuelve a publicar la web. Hora de Madrid:
+#  - días de partido de la Federación: cada 10 minutos, de 9:00 a 23:59;
+#  - resto de días: cada hora, de 7 a 23.
+# (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
+#  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
 # También se puede lanzar a mano: pestaña Actions › «Actualizar Federación» › Run workflow.
 name: Actualizar Federación
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # cada 30 minutos (GitHub puede retrasarlo unos minutos)
+    - cron: "2-52/10 7-22 * * *"   # cada 10 minutos (días de partido)
+    - cron: "7 5-22 * * *"         # cada hora (resto de días)
   workflow_dispatch: {}
 
 permissions:
@@ -25,16 +28,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Actualizar y publicar
+      - name: Comparar con la RFFM y, si cambia algo, publicar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          A_MANO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || '' }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || (github.event.schedule == '7 5-22 * * *' && '--cada-hora' || '--cada-10') }}
         run: |
           git config user.name "Actualización automática"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for intento in 1 2 3; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
-            python3 herramientas/actualizar_federacion.py app.html $A_MANO
+            python3 herramientas/actualizar_federacion.py app.html $MODO
             if git diff --quiet; then exit 0; fi
             git commit -q -am "Federación: datos de la RFFM ($(TZ=Europe/Madrid date '+%d/%m %H:%M'))"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then
