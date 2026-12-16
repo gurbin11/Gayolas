@@ -1,0 +1,48 @@
+# Mantiene al día la liga «Federación» (Tercera División FS, Grupo 4) con el calendario de la RFFM:
+# resultados, días, horas y pabellones. GitHub lo lanza cada 30 minutos, pero solo baja la RFFM
+#  - todos los días a las 7 (de 7:00 a 7:59, hora de Madrid), y
+#  - los días con partidos de la Federación, desde 1 h 30 antes del primero hasta 3 h 30 después del último.
+# Si hay algo nuevo, lo guarda en app.html y vuelve a publicar la web.
+# También se puede lanzar a mano: pestaña Actions › «Actualizar Federación» › Run workflow.
+name: Actualizar Federación
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # cada 30 minutos (GitHub puede retrasarlo unos minutos)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # para guardar app.html
+  pages: write      # para volver a publicar la web (GitHub Pages)
+
+concurrency:
+  group: federacion
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actualizar y publicar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          A_MANO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || '' }}
+        run: |
+          git config user.name "Actualización automática"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for intento in 1 2 3; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python3 herramientas/actualizar_federacion.py app.html $A_MANO
+            if git diff --quiet; then exit 0; fi
+            git commit -q -am "Federación: datos de la RFFM ($(TZ=Europe/Madrid date '+%d/%m %H:%M'))"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              # Lo que se sube desde aquí no vuelve a publicar la web por sí solo: se pide a GitHub Pages
+              curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" || true
+              exit 0
+            fi
+            echo "Alguien publicó a la vez: se repite"; sleep 10
+          done
+          exit 1

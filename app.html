@@ -12002,7 +12002,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-16T15:09Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-16T15:19Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -12407,12 +12407,13 @@ function normalizarDatos(d) {
   const delArchivoGrupos = typeof DATOS_INICIALES === "object" && Array.isArray(DATOS_INICIALES.grupos) ? DATOS_INICIALES.grupos : [];
   const fuenteGrupos = Array.isArray(d.grupos) ? [...d.grupos] : clonar(delArchivoGrupos);
   // Grupos nuevos del archivo (p. ej. uno que se añadió después) que aún no están en los datos guardados
-  // y grupos que el archivo trae de otra fuente (origen distinto: p. ej. se cambió de grupo de la Federación), que se sustituyen
+  // y grupos que el archivo trae de otra fuente (origen distinto: p. ej. se cambió de grupo de la Federación) o más nuevos
+  // (la Federación la actualiza GitHub cada día y le pone su fecha «actualizado»), que se sustituyen
   if (d !== DATOS_INICIALES) delArchivoGrupos.forEach(g => {
     if (!g || !g.id) return;
     const k = fuenteGrupos.findIndex(x => x && x.id === g.id);
     if (k < 0) fuenteGrupos.push(clonar(g));
-    else if (g.origen && fuenteGrupos[k].origen !== g.origen) fuenteGrupos[k] = clonar(g);
+    else if (g.origen && (fuenteGrupos[k].origen !== g.origen || (g.actualizado && !(fuenteGrupos[k].actualizado >= g.actualizado)))) fuenteGrupos[k] = clonar(g);
   });
   const idsUsados = new Set(ids);
   const grupos = fuenteGrupos.filter(g => g && g.id && Array.isArray(g.equipos) && Array.isArray(g.partidos)).map(g => {
@@ -12426,6 +12427,7 @@ function normalizarDatos(d) {
     const dj = Number(g.diaJornada);
     return { id: gid, nombre: String(g.nombre || gid), ...(g.subtitulo ? { subtitulo: String(g.subtitulo) } : {}), ...(g.origen ? { origen: String(g.origen) } : {}),
       ...(g.diaJornada != null && Number.isInteger(dj) && dj >= 0 && dj <= 6 ? { diaJornada: dj } : {}),
+      ...(typeof g.actualizado === "string" && !isNaN(Date.parse(g.actualizado)) ? { actualizado: g.actualizado } : {}),
       // destacado: equipo que se resalta en esa liga (como Gayolas en la suya); si los datos guardados no lo traen, el del archivo
       ...(() => { const f = delArchivoGrupos.find(x => x && x.id === gid && x.origen === g.origen) || {}; const dst = String(g.destacado || f.destacado || "");
         return idsG.has(dst) ? { destacado: dst } : {}; })(),
