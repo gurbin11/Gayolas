@@ -1351,7 +1351,17 @@ html.liga-fed .appbar__edicion { background: #fff; }
 :where(.eq-link) { text-align: inherit; }
 .eq-link::after { content: ""; position: absolute; inset: -6px -4px; }
 .eq-link:active { background: rgba(23, 59, 112, .14); }
-@media (hover: hover) { .eq-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } }
+/* Lo que se puede tocar (equipos y pabellones) lleva un subrayado fino de puntos */
+.eq-link, .eq-btn, .campo-link > span { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.xh-btn, .xr-btn { text-decoration: none; }
+@media (hover: hover) { .eq-link:hover, .eq-btn:hover, .campo-link:hover > span { text-decoration-style: solid; } }
+.campo-link { display: inline-flex; align-items: center; gap: 4px; color: inherit; position: relative; z-index: 3; border-radius: 4px; }
+.campo-link:active { background: rgba(127, 127, 127, .18); }
+.campo-link .ic { flex: none; }
+.ov-sub .campo-link { white-space: nowrap; max-width: 100%; }
+.ov-sub .campo-link > span { overflow: hidden; text-overflow: ellipsis; }
+.dest-prox__txt .campo-link { align-self: flex-start; }
 .match__main > .eq-link { justify-self: start; }
 .match__main > .eq-link.match__team--local { justify-self: end; }
 /* Tarjeta de partido: el botón que la abre queda debajo y ocupa toda la tarjeta; encima, solo los nombres se pueden tocar */
@@ -12451,7 +12461,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-18T22:49Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-18T23:34Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13428,6 +13438,38 @@ function marcadorTexto(p) {
   return "";
 }
 const esPasado = s => tieneResultado(s) || s.tipo === "pendiente";
+/** Nombres cortos para las vistas estrechas (filas de primera y segunda vuelta): los que no caben enteros en un móvil. */
+const NOMBRE_CORTO = {
+  fed02: "C. Spínola", fed03: "C. Torrejón B", fed10: "Fusión S. Fdo.", fed15: "S. L. Abantos", cat: "Catacrokers",
+};
+const nombreCorto = id => NOMBRE_CORTO[id] || nombreEq(id);
+/** Pabellones de la liga municipal: su dirección para el mapa. Los demás (Federación, otros nuevos) se buscan por su nombre. */
+const DIRECCION_CAMPO = {
+  "Polideportivo": "Centro Deportivo Municipal Chamartín, Plaza del Perú, Madrid",
+  "IBM": "Calle de Santa Hortensia, 34, Madrid",
+  "Rosa Jardón": "Calle de Rosa Jardón, 11, Madrid",
+  "Marcenado": "Calle de Marcenado, 49, Madrid",
+  "San Ramón y San Antonio": "Calle de Rodríguez Marín, 57, Madrid",
+  "Padre Claret": "Calle del Padre Claret, 18, Madrid",
+  "Moratalaz": "Centro Deportivo Municipal Moratalaz, Calle de Valdebernardo, 2, Madrid",
+};
+/** Lo que se busca en el mapa: la dirección conocida o el nombre del pabellón con las abreviaturas de la RFFM escritas
+ *  enteras («Torrejón de Ardoz - P.M. Joaquín Blume» → «Pabellón Municipal Joaquín Blume, Torrejón de Ardoz»). */
+function direccionCampo(campo) {
+  if (DIRECCION_CAMPO[campo]) return DIRECCION_CAMPO[campo];
+  const m = String(campo).match(/^(.+?) - (.+)$/);
+  let lugar = m ? m[1] : "Madrid", sitio = m ? m[2] : String(campo);
+  const largo = t => t.replace(/\bP\.M\./g, "Pabellón Municipal").replace(/\bPab\. Mpal\./g, "Pabellón Municipal").replace(/\bPolid\./g, "Polideportivo")
+    .replace(/\bCol\./g, "Colegio").replace(/\bNtra\. Sra\./g, "Nuestra Señora").replace(/\bC\.D\.M\./g, "Centro Deportivo Municipal")
+    .replace(/\bS\.S\. Reyes\b/g, "San Sebastián de los Reyes");
+  sitio = largo(sitio).replace(/\s+Principal$/i, "");
+  return `${sitio}, ${largo(lugar)}`;
+}
+const urlMapa = campo => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(direccionCampo(campo));
+/** Pabellón que se puede tocar: abre Google Maps para ir (en el móvil, la app de mapas). */
+function linkCampo(campo, icono = "ic--s") {
+  return campo ? `<a class="campo-link" href="${esc(urlMapa(campo))}" target="_blank" rel="noopener" aria-label="Cómo llegar a ${esc(campo)} (abre el mapa)">${ic("pin", icono)}<span>${esc(campo)}</span></a>` : "";
+}
 /** Nombre de un equipo que se puede tocar: lleva a sus partidos (Partidos › Liga filtrada por él). */
 function btnEq(id, cls = "", txt = nombreEq(id)) {
   return `<button class="eq-link ${cls}" data-action="equipo-partidos" data-e="${esc(id)}" aria-label="Ver los partidos de ${esc(nombreEq(id))}">${esc(txt)}</button>`;
@@ -13709,7 +13751,7 @@ function vistaInicio() {
         <span class="home-prox__der">${bajas ? `<span class="chip chip--bajas">${ic("warn", "ic--xs")} ${plural(bajas, "baja", "bajas")}</span>` : ""}${escDest}${ic("chev-r", "home-prox__chev")}</span></div>
       <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival: </span>${esc(nombreEq(rivalDe(pg)))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pg))}</span>` : ""}</div>
         ${futuro ? bloqueTiempo(pg, "tiempo--hero", "mini") : ""}</div>
-      <div class="home-prox__meta"><span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${fmtHora(s.fecha) ? `<span>${ic("clock", "ic--s")} ${esc(fmtHora(s.fecha))}</span>` : ""}<span>${ic("pin", "ic--s")} ${esc(pg.campo || "Sin campo")}</span></div>
+      <div class="home-prox__meta"><span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${fmtHora(s.fecha) ? `<span>${ic("clock", "ic--s")} ${esc(fmtHora(s.fecha))}</span>` : ""}${pg.campo ? linkCampo(pg.campo) : `<span>${ic("pin", "ic--s")} Sin campo</span>`}</div>
       <button class="home-prox__abrir tap" data-action="abrir-prox" data-id="${pg.id}"
         aria-label="Abrir el partido de la jornada ${pg.jornada} contra ${esc(nombreEq(rivalDe(pg)))}${futuro ? ": convocatoria y jornada" : ""}${txtDest ? ". " + esc(txtDest) : ""}"></button>
     </section>`;
@@ -13974,7 +14016,7 @@ function vistaVueltas(L, e, estado, cumpleEstado, ed, opc = {}) {
     const dentro = `<span class="vfila__j">J${p.jornada}</span>
       <span class="vfila__f ${p.fechaReprogramada ? "txt-alerta" : ""}">${esc(fechaTxt(p, s))}</span>
       <span class="vfila__lv" title="${local ? "En casa" : "Fuera"}">${ic(local ? "home" : "bus", "ic--s")}</span>
-      <span class="vfila__riv ${riv === dest ? "es-propio" : ""}">${ed ? `<span>${esc(nombreEq(riv))}</span>` : btnEq(riv)}${bajas ? `<span class="badge-bajas" aria-hidden="true">${bajas}</span>` : ""}</span>
+      <span class="vfila__riv ${riv === dest ? "es-propio" : ""}">${ed ? `<span>${esc(nombreCorto(riv))}</span>` : btnEq(riv, "", nombreCorto(riv))}${bajas ? `<span class="badge-bajas" aria-hidden="true">${bajas}</span>` : ""}</span>
       ${finde ? "" : `<span class="vfila__campo">${esc(campo)}</span>`}
       <span class="vfila__res vfila__res--${derCls}">${esc(der)}</span>`;
     // El nombre del rival lleva a sus partidos; el resto de la fila abre el partido
@@ -14309,7 +14351,7 @@ function vistaInicioFed() {
       <div class="home-prox__top"><span class="hero__overline">${ic("ball", "ic--s")} ${esHoy ? "Hoy" : futuro ? "Próximo" : "Último"} · J${pc.jornada} · ${local ? "Local" : "Visitante"}</span>
         <span class="home-prox__der">${co ? `<span class="esc-dest esc-dest--gay esc-dest--${co.c}" title="${esc(txtGay)}">${ic("escudo", "esc-dest__ic")}</span>` : ""}${ic("chev-r", "home-prox__chev")}</span></div>
       <div class="home-prox__fila"><div class="home-prox__rival"><span class="sr-only">Rival de ${esc(nombreEq(e))}: </span>${esc(nombreEq(rival))}${tieneResultado(s) ? ` <span class="home-prox__res">${esc(marcadorTexto(pc))}</span>` : ""}</div></div>
-      <div class="home-prox__meta">${porConfirmar ? `<span>${ic("clock", "ic--s")} Día y hora por confirmar</span>` : `<span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${h ? `<span>${ic("clock", "ic--s")} ${esc(h)}</span>` : ""}`}<span>${ic("pin", "ic--s")} ${esc(pc.campo || "Pabellón por confirmar")}</span></div>
+      <div class="home-prox__meta">${porConfirmar ? `<span>${ic("clock", "ic--s")} Día y hora por confirmar</span>` : `<span>${ic("cal", "ic--s")} ${esc(fmtDia(s.fecha))}</span>${h ? `<span>${ic("clock", "ic--s")} ${esc(h)}</span>` : ""}`}${pc.campo ? linkCampo(pc.campo) : `<span>${ic("pin", "ic--s")} Pabellón por confirmar</span>`}</div>
       <button class="home-prox__abrir tap" data-action="acta" data-id="${pc.id}"
         aria-label="Abrir el partido de la jornada ${pc.jornada}: ${esc(nombreEq(pc.local))} contra ${esc(nombreEq(pc.visitante))}${txtGay ? ". " + esc(txtGay) : ""}"></button>
     </section>`;
@@ -15722,6 +15764,8 @@ const MANUAL = [
       <li>El desplegable de arriba enseña la clasificación tal como estaba tras cualquier jornada ya jugada. Actual vuelve a la de hoy.</li>
       <li>Al tocar un equipo se abre su ficha: su puesto, sus puntos, victorias, empates, derrotas y goles, y sus partidos en dos pantallas, primera y segunda vuelta (con los botones o deslizando de lado). Atrás vuelve a la clasificación.</li>
       <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí, en las actas y dentro de otra ficha. La ficha se abre encima, sin cambiar de pestaña, y atrás vuelve a donde se estaba. En la ficha, tocar una fila abre el partido (la convocatoria, el detalle o el acta) y tocar un rival abre su ficha encima. El botón Partidos de arriba lleva a Partidos › Liga con ese equipo filtrado, para usar los filtros. Los cuadros de victorias, empates y derrotas van en verde, amarillo y rojo. Abajo, la casa cierra todas las fichas y pantallas que se hayan ido abriendo una encima de otra y vuelve a Inicio. Para abrir un partido desde una tarjeta o una fila, toca fuera de los nombres: el resultado, la hora o la fecha.</li>
+      <li>Todo lo que se puede tocar así (los nombres de los equipos y los pabellones) lleva un subrayado fino de puntos. En las filas de primera y segunda vuelta, algunos equipos de nombre largo salen abreviados (C. Spínola, Fusión S. Fdo.…); al tocarlos se ve su nombre entero en su ficha.</li>
+      <li>Cómo llegar: al tocar un pabellón (en la tarjeta del próximo partido de Inicio, en la convocatoria, en el detalle de un partido, en el bloque de FS Chamberí o en un acta) se abre Google Maps con su dirección. En la tarjeta de Inicio, tocar el pabellón abre el mapa y tocar el resto de la tarjeta sigue abriendo el partido.</li>
       <li>Debajo de la tabla se explican los desempates y, si los hay, los equipos eliminados por incomparecencias.</li></ul>`],
   ["Partidos", `
     <p>Partidos se abre siempre en el Calendario y tiene tres pestañas: Calendario, Liga y Vista cruzada.</p>
@@ -15741,6 +15785,7 @@ const MANUAL = [
       <li>Recuadro de FS Chamberí: su partido de ese fin de semana, con fecha y hora, rival y pabellón. El borde sigue los mismos colores que en Inicio. Si la Federación no tiene jornada ese fin de semana, pone No juega ese fin de semana.</li>
       <li>Editar: para marcar a cada jugador. Si no estás en modo edición, pide la contraseña.</li>
       <li>Copiar: copia un texto listo para pegar en WhatsApp, con jornada, día, hora, campo y la lista de convocados.</li>
+      <li>Calendario: guarda el partido en el calendario del móvil, con la hora, el pabellón y su dirección, y un aviso dos horas antes. En el iPhone se abre para añadirlo; en Android se descarga y, al abrirlo, se elige el calendario. Si el partido cambia, se puede volver a añadir y se actualiza el mismo evento (en la mayoría de calendarios). Solo sale en partidos por jugar con la hora ya fijada.</li>
       <li>Ver jornada: todos los partidos de esa jornada.</li></ul>
     <p><b>Detalle (partidos jugados)</b></p>
     <ul><li>Marcador y goles, con goleador, asistente y parte. Si los goles apuntados no cuadran con el resultado, sale un aviso.</li>
@@ -15850,7 +15895,7 @@ function contenidoActa(p, st) {
   const s = situacion(p), g = p.grupo ? grupoPorId(p.grupo) : null, dest = g && g.destacado;
   const h = fmtHora(s.fecha);
   const cuando = !h && g && g.diaJornada != null && !esPasado(s) ? "Día y hora por confirmar" : fmtDia(s.fecha) + (h ? " · " + h : "");
-  const meta = `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(cuando)}</span> <span class="nowrap">${ic("pin", "ic--s")} ${esc(p.campo || "Pabellón por confirmar")}</span></p>`;
+  const meta = `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(cuando)}</span> ${p.campo ? linkCampo(p.campo) : `<span class="nowrap">${ic("pin", "ic--s")} Pabellón por confirmar</span>`}</p>`;
   const centro = s.tipo === "jugado" ? `${p.golesLocal} - ${p.golesVisitante}` : s.tipo === "pendiente" ? "? - ?" : (h || "vs");
   const eq = id => `<div class="md-eq ${id === dest ? "es-propio" : ""}">${btnEq(id)}<small>${id === p.local ? "Local" : "Visitante"}</small></div>`;
   const res = dest && tieneResultado(s) && !s.anulado && (p.local === dest || p.visitante === dest) ? resultadoPara(p, dest) : null;
@@ -15993,7 +16038,7 @@ function abrirPartidoGay(id) {
 }
 function metaPartido(p) {
   const s = situacion(p);
-  return `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(fmtDia(s.fecha))}${fmtHora(s.fecha) ? ` · ${esc(fmtHora(s.fecha))}` : ""}</span> <span class="nowrap">${ic("pin", "ic--s")} ${esc(p.campo || "Sin campo")}</span></p>
+  return `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(fmtDia(s.fecha))}${fmtHora(s.fecha) ? ` · ${esc(fmtHora(s.fecha))}` : ""}</span> ${p.campo ? linkCampo(p.campo) : `<span class="nowrap">${ic("pin", "ic--s")} Sin campo</span>`}</p>
     ${p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (fecha original: ${esc(fmtDia(p.fecha))})</p>` : ""}
     ${esGay(p) ? bloqueTiempo(p, "tiempo--det", "det") : ""}`;
 }
@@ -16187,7 +16232,7 @@ function bloqueDestacado(pg) {
     <div class="dest-prox__txt"><b>${btnEq(e)}<small>${esc(g.nombre)} · J${pc.jornada}</small></b>
       <span>${ic("cal", "ic--xs")} ${esc(cuando)}</span>
       <span>${ic("ball", "ic--xs")} ${local ? "Local" : "Visitante"} contra <b>${btnEq(local ? pc.visitante : pc.local)}</b></span>
-      <span>${ic("pin", "ic--xs")} ${esc(pc.campo || "Pabellón por confirmar")}</span>
+      ${pc.campo ? linkCampo(pc.campo, "ic--xs") : `<span>${ic("pin", "ic--xs")} Pabellón por confirmar</span>`}
       <span class="dest-prox__estado">${esc(co.c === "pend" ? "Aún no se sabe si coincide con Gayolas" : co.txt)}</span></div>
   </section>`;
 }
@@ -16207,7 +16252,44 @@ function convVer(p, opc = {}) {
     ${esPasado(situacion(p)) ? "" : bloqueDestacado(p)}
     <div class="botonera"><button class="btn btn--primary tap" data-action="conv-pedir-edicion" aria-label="${modoEdicion ? "Editar la convocatoria" : "Editar la convocatoria (pide la contraseña de edición)"}">${ic(modoEdicion ? "edit" : "lock")} Editar</button>
       <button class="btn btn--tonal tap" data-action="copiar-conv" data-id="${p.id}">${ic("copy")} Copiar</button>
-      <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}">${ic("list")} Ver jornada</button></div>`;
+      <button class="btn btn--outline tap" data-action="jornada" data-j="${p.jornada}">${ic("list")} Ver jornada</button>
+      ${!esPasado(situacion(p)) && fmtHora(fechaEfectiva(p)) ? `<button class="btn btn--outline tap" data-action="ics-partido" data-id="${p.id}" aria-label="Añadir el partido al calendario del móvil">${ic("cal")} Calendario</button>` : ""}</div>`;
+}
+/** Evento de calendario (.ics, el formato estándar) de un partido: título, hora (1 h), pabellón con su dirección, aviso 2 h antes.
+ *  Lleva siempre el mismo identificador, así que volver a añadirlo actualiza el evento en vez de duplicarlo (en la mayoría de calendarios). */
+function icsPartido(p) {
+  const fe = fechaEfectiva(p), ini = instante(fe), fin = ini + 60 * 60000;
+  const utc = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const txt = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const L = ligaPropia(), local = p.local === EQUIPO_PROPIO;
+  const web = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://gurbin11.github.io/Gayolas/app.html";
+  const lugar = p.campo ? `${p.campo} (${direccionCampo(p.campo)})` : "";
+  const lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gayolas//Liga Municipal Chamartin//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:gayolas-${p.id}@gurbin11.github.io`, `DTSTAMP:${utc(Date.now())}`, `DTSTART:${utc(ini)}`, `DTEND:${utc(fin)}`,
+    `SUMMARY:${txt(`${nombreEq(p.local)} - ${nombreEq(p.visitante)} (J${p.jornada})`)}`,
+    lugar ? `LOCATION:${txt(lugar)}` : "",
+    `DESCRIPTION:${txt(`Liga Municipal Chamartín · Jornada ${p.jornada} · ${local ? "Local" : "Visitante"}${p.campo ? "\nCómo llegar: " + urlMapa(p.campo) : ""}\nApp: ${web}`)}`,
+    `URL:${web}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT2H", `DESCRIPTION:${txt(`Partido a las ${fmtHora(fe)}${p.campo ? " en " + p.campo : ""}`)}`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].filter(Boolean);
+  // Líneas de 75 bytes como máximo (las largas siguen en la siguiente, empezando por un espacio)
+  const enc = new TextEncoder();
+  const doblar = l => { let out = "", cur = "", n = 0;
+    for (const ch of l) { const b = enc.encode(ch).length; if (n + b > 73) { out += cur + "\r\n "; cur = ""; n = 1; } cur += ch; n += b; }
+    return out + cur; };
+  return lineas.map(doblar).join("\r\n") + "\r\n";
+}
+/** Descarga el evento: en el iPhone se abre para añadirlo al Calendario; en Android, al abrir el archivo se elige el calendario. */
+function descargarIcs(id) {
+  const p = partidoPorId(id);
+  if (!p) return;
+  const nombre = `Gayolas J${p.jornada} ${nombreEq(p.local === EQUIPO_PROPIO ? p.visitante : p.local)}.ics`.replace(/[^\p{L}\p{N} ._-]/gu, "");
+  const url = URL.createObjectURL(new Blob([icsPartido(p)], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = nombre; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  avisar("Evento del partido listo: ábrelo para añadirlo al calendario");
 }
 function filaConvEditar(p, d, j, conNombre = true) {
   const c = d.convocatoria[j.id] || {}, e = estadoConv(d, j.id), at = `data-p="${p.id}" data-j="${j.id}"`;
@@ -16471,6 +16553,7 @@ const ACCIONES = {
   "elegir-contexto": () => abrirElegirContexto(),
   // Barra de arriba: Chamartín | Federación, un toque cambia de liga
   "cambiar-ctx": el => cambiarContexto(el.dataset.v),
+  "ics-partido": el => descargarIcs(el.dataset.id),
   // Ficha de un equipo › casa: cierra todo lo encadenado y va a Inicio
   "ir-inicio": () => cerrarTodo(() => { ui.tab = "inicio"; ui.ligaEdicion = false; render(); window.scrollTo(0, 0); }),
   manual: () => abrirManual(),
