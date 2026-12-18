@@ -1367,6 +1367,21 @@ html.liga-fed .appbar__edicion { background: #fff; }
 .vfila .eq-link::after { inset: 0 -4px; }
 .xh-btn, .xr-btn { display: block; width: 100%; color: inherit; text-align: center; }
 .xh-btn::after, .xr-btn::after { display: none; }
+/* Ficha de un equipo (al tocar su nombre): cabecera con sus números y sus partidos por vueltas */
+.ov--ficha .ov__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2; }
+.ficha__partidos { flex: none; min-height: 40px; padding: 6px 14px; gap: 6px; font-size: 15px; }
+.ov--ficha .ov__body { padding-top: 12px; }
+.ficha__cab { display: flex; align-items: center; gap: 12px; }
+.ficha__esc { flex: none; width: 44px; height: 48px; }
+.ficha__info { flex: 1; min-width: 0; }
+.ficha__liga { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--grey-ink); }
+.ficha__liga b { color: var(--color-text); font-weight: 800; }
+.ficha__datos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.7fr); gap: 4px; }
+.ficha__dato { display: flex; flex-direction: column; align-items: center; padding: 5px 2px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); }
+.ficha__dato b { font-size: 17px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ficha__dato small { font-size: 14px; font-weight: 600; color: var(--grey-ink); line-height: 1.2; }
+.ficha__dato--pts { background: var(--color-brand-tint); border-color: transparent; }
+.ficha__dato--pts b { color: var(--color-brand); }
 </style>
 </head>
 <body>
@@ -12415,7 +12430,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-18T17:21Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-18T19:32Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13061,7 +13076,7 @@ const ui = {
   clasifFed: "",                       // Federación › Clasificación: "" = actual; número = tras esa jornada
   filtroGrupo: { j: "", e: [], estado: "todos", gay: false },  // filtros de Otras ligas › Partidos (gay: solo el equipo destacado)
   clasifGrupo: "",                     // Otros grupos › Clasificación: "" = actual; número = tras esa jornada
-  vuelta: null,                        // Partidos de un equipo: { k: liga|equipo|filtro, n: 1 o 2 }, la vuelta que se eligió
+  vueltas: {},                         // Partidos de un equipo: vuelta elegida (1 o 2) según liga|equipo|filtro, o por ficha
 };
 
 /* ---------- Consultas sobre los datos ---------- */
@@ -13287,8 +13302,8 @@ function atras(luego) {
     }
   }, 700);
 }
-function cerrarTodo(luego) {
-  const k = overlays.length;
+function cerrarTodo(luego, hasta = 0) {
+  const k = overlays.length - hasta;
   if (!k) { if (luego) luego(); return; }
   if (luego) trasAtras.push(luego);
   if (historialOk && history.state && history.state.n === pila.length) { esperandoPop = true; history.go(-k); setTimeout(() => { if (esperandoPop) { historialOk = false; esperandoPop = false; while (overlays.length && pila.length) pila.pop()(); actualizarBotonAtras(); ejecutarTrasAtras(); } }, 700); }
@@ -13312,22 +13327,24 @@ function actualizarBotonAtras() {
 }
 
 function abrirOverlay(cfg) {
-  const { tipo = "sheet", titulo = "", contenido, pie = "", acciones = {}, alEntrada = null, alCambio = null, alCerrar = null, refrescable = false } = cfg;
+  // cabDer: botones a la derecha del título; trasPintar(cuerpo): tras pintar el contenido (ya en la página)
+  const { tipo = "sheet", titulo = "", contenido, pie = "", acciones = {}, alEntrada = null, alCambio = null, alCerrar = null, refrescable = false, cabDer = "", trasPintar = null } = cfg;
   const el = document.createElement("div");
   el.className = `ov ov--${tipo}`;
   const idT = nuevoId("t");
   el.innerHTML = `<div class="ov__scrim" data-action="ov-cerrar"></div>
     <section class="ov__panel" role="dialog" aria-modal="true" ${titulo ? `aria-labelledby="${idT}"` : `aria-label="Diálogo"`} tabindex="-1">
-      ${titulo ? `<header class="ov__head"><button class="icon-btn tap" data-action="ov-cerrar" aria-label="Volver">${ic("back")}</button><h2 class="ov__title" id="${idT}">${titulo}</h2></header>` : ""}
+      ${titulo ? `<header class="ov__head"><button class="icon-btn tap" data-action="ov-cerrar" aria-label="Volver">${ic("back")}</button><h2 class="ov__title" id="${idT}">${titulo}</h2>${cabDer}</header>` : ""}
       <div class="ov__body"></div>
       ${pie ? `<footer class="ov__foot">${pie}</footer>` : ""}
     </section>`;
   const o = { el, acciones, alEntrada, alCambio, alCerrar, refrescable, cuerpo: $(".ov__body", el), contenido };
-  o.pintar = () => { const y = o.cuerpo.scrollTop; o.cuerpo.innerHTML = o.contenido(); o.cuerpo.scrollTop = y; };
+  o.pintar = () => { const y = o.cuerpo.scrollTop; o.cuerpo.innerHTML = o.contenido(); o.cuerpo.scrollTop = y; if (trasPintar && el.isConnected) trasPintar(o.cuerpo); };
   o.pintar();
   el.style.zIndex = String(200 + overlays.length * 2);
   document.body.appendChild(el);
   overlays.push(o);
+  if (trasPintar) trasPintar(o.cuerpo);
   document.body.style.overflow = "hidden";
   empujar(() => cerrarOverlay(o));
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("abierto")));
@@ -13610,7 +13627,7 @@ function render() {
   document.documentElement.classList.toggle("snap-liga", !!$(".liga-jornadas"));
   document.documentElement.classList.toggle("modo-edicion", modoEdicion);
   if (ui.ligaIrAJornada) { ui.ligaIrAJornada = false; irAJornadaLiga(); }
-  prepararVueltas();
+  prepararVueltas(v);
   actualizarBotonAtras();
 }
 
@@ -13881,7 +13898,8 @@ function vistaLiga(L = ligaPrincipal()) {
 
 /* 3.2.1 Partidos de un equipo (escudo o un solo equipo en el filtro): dos pantallas sin scroll, primera y segunda vuelta.
    Se pasa de una a otra con los botones de arriba o deslizando de lado; se abre en la vuelta del próximo partido. */
-function vistaVueltas(L, e, estado, cumpleEstado, ed) {
+function vistaVueltas(L, e, estado, cumpleEstado, ed, opc = {}) {
+  // opc.clave: dónde recordar la vuelta elegida (la ficha de un equipo lleva la suya); opc.pref: prefijo de los id
   const calc = L.calc, finde = L.diaJornada != null;
   const total = Math.max(0, ...calc.jornadas.keys());
   const mitad = Math.ceil(total / 2);
@@ -13893,8 +13911,8 @@ function vistaVueltas(L, e, estado, cumpleEstado, ed) {
   const r = { V: 0, E: 0, D: 0 };
   vistos.forEach(p => { const s = situacion(p); if (tieneResultado(s) && !s.anulado) r[resultadoPara(p, e)]++; });
   // Vuelta que se ve: la que se eligió (mientras no cambien equipo ni filtro) o la del próximo partido (o del último jugado)
-  const clave = `${L.id}|${e}|${estado}`;
-  let n = ui.vuelta && ui.vuelta.k === clave ? ui.vuelta.n : 0;
+  const clave = opc.clave || `${L.id}|${e}|${estado}`, pref = opc.pref || "vuelta";
+  let n = ui.vueltas[clave] || 0;
   if (!n) {
     const ref = estado === "jugados" ? vistos[vistos.length - 1] : vistos.includes(prox) ? prox : vistos.find(p => !esPasado(situacion(p))) || vistos[vistos.length - 1];
     n = ref && ref.jornada > mitad ? 2 : 1;
@@ -13949,56 +13967,67 @@ function vistaVueltas(L, e, estado, cumpleEstado, ed) {
       if (estado === "todos" && L.descansos[j] === e && !suyos.some(p => p.jornada === j)) filas.push(descanso(j));
     }
     const nombre = v === 1 ? "Primera vuelta" : "Segunda vuelta";
-    return `<section class="vu-pag" id="vuelta-${v}" aria-label="${nombre}: jornadas ${desde} a ${hasta}">
+    return `<section class="vu-pag" id="${pref}-${v}" aria-label="${nombre}: jornadas ${desde} a ${hasta}">
       ${filas.length ? `<div class="vu-lista" data-filas="${filas.length}">${filas.join("")}</div>`
         : vacio(estado === "jugados" ? "Aún no hay partidos jugados en esta vuelta" : estado === "pendientes" ? "No quedan partidos en esta vuelta" : "No hay partidos en esta vuelta", "list")}</section>`;
   };
-  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="vuelta-${v}">${v}ª vuelta</button>`;
+  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="${pref}-${v}">${v}ª vuelta</button>`;
   return `<div class="vueltas ${finde ? "vueltas--finde" : ""}" data-k="${esc(clave)}" data-n="${n}">
     <div class="vueltas__cab"><div class="seg seg--vuelta" role="group" aria-label="Vuelta">${boton(1)}${boton(2)}</div>
-      <span class="liga-resumen__datos" aria-label="${r.V} ${r.V === 1 ? "victoria" : "victorias"}, ${r.E} ${r.E === 1 ? "empate" : "empates"}, ${r.D} ${r.D === 1 ? "derrota" : "derrotas"}">${circulo("V")} ${r.V} ${circulo("E")} ${r.E} ${circulo("D")} ${r.D}</span>${botonEdicion("liga-edicion", ed, true)}</div>
+      ${opc.sinResumen ? "" : `<span class="liga-resumen__datos" aria-label="${r.V} ${r.V === 1 ? "victoria" : "victorias"}, ${r.E} ${r.E === 1 ? "empate" : "empates"}, ${r.D} ${r.D === 1 ? "derrota" : "derrotas"}">${circulo("V")} ${r.V} ${circulo("E")} ${r.E} ${circulo("D")} ${r.D}</span>`}${opc.ficha ? "" : botonEdicion("liga-edicion", ed, true)}</div>
     ${ed ? avisoEdicion() : ""}
     <div class="vueltas__pista">${pagina(1, 1, mitad)}${pagina(2, mitad + 1, total)}</div></div>`;
 }
-/** Tras pintar: ajusta el alto de las filas para que cada vuelta quepa en la pantalla y deja a la vista la vuelta elegida. */
-function prepararVueltas() {
-  const cont = $(".vueltas");
-  document.getElementById("vista").classList.toggle("vista--vueltas", !!cont);
-  if (!cont) return;
-  const pista = cont.querySelector(".vueltas__pista");
-  ajustarVueltas();
-  let t;
-  pista.addEventListener("scroll", () => {
-    clearTimeout(t);
-    t = setTimeout(() => marcarVuelta(pista.scrollLeft > posVuelta(pista, 2) / 2 ? 2 : 1), 90);
-  }, { passive: true });
+/** Tras pintar (la vista o una ficha de equipo): ajusta el alto de las filas para que cada vuelta quepa en la pantalla,
+ *  deja a la vista la vuelta elegida y sigue el deslizamiento lateral. */
+function prepararVueltas(raiz) {
+  if (raiz.id === "vista") raiz.classList.toggle("vista--vueltas", !!$(".vueltas", raiz));
+  $$(".vueltas", raiz).forEach(cont => {
+    const pista = cont.querySelector(".vueltas__pista");
+    ajustarVueltas(cont);
+    let t;
+    pista.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => marcarVuelta(cont, pista.scrollLeft > posVuelta(pista, 2) / 2 ? 2 : 1), 90);
+    }, { passive: true });
+  });
 }
-/** Alto de cada fila: lo que queda entre la cabecera y la barra de abajo, repartido entre las filas de la vuelta más larga. */
-function ajustarVueltas() {
-  const cont = $(".vueltas");
-  if (!cont) return;
+/** Alto de cada fila: lo que queda hasta abajo (la barra de navegación o el final de la ficha), repartido entre las filas
+ *  de la vuelta más larga (entre 24 y 46 px). */
+function ajustarVueltas(cont) {
+  if (!cont || !cont.isConnected) return;
   const pista = cont.querySelector(".vueltas__pista");
-  const nav = $(".navbar");
-  const tope = nav ? nav.getBoundingClientRect().top : window.innerHeight;
-  // (el hueco de abajo de la vista, ya ajustado a la barra de abajo, y unos píxeles para los bordes de la lista)
-  const pie = parseFloat(getComputedStyle(document.getElementById("vista")).paddingBottom) || 0;
-  const libre = Math.min(tope, window.innerHeight - pie) - (pista.getBoundingClientRect().top + window.scrollY) - 6;
   const filas = Math.max(1, ...$$(".vu-lista", pista).map(x => Number(x.dataset.filas) || 1));
+  const caja = cont.closest(".ov__body");
+  let libre;
+  if (caja) {
+    // En una ficha: el alto del cuerpo del panel (en pantallas anchas el panel crece con el contenido: filas de 40 px)
+    if (window.matchMedia("(min-width: 640px)").matches) libre = 40 * filas;
+    else {
+      const cs = getComputedStyle(caja);
+      const arriba = pista.getBoundingClientRect().top - caja.getBoundingClientRect().top + caja.scrollTop;
+      libre = caja.clientHeight - parseFloat(cs.paddingBottom) - arriba - 6;
+    }
+  } else {
+    const nav = $(".navbar");
+    const tope = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+    // (el hueco de abajo de la vista, ya ajustado a la barra de abajo, y unos píxeles para los bordes de la lista)
+    const pie = parseFloat(getComputedStyle(document.getElementById("vista")).paddingBottom) || 0;
+    libre = Math.min(tope, window.innerHeight - pie) - (pista.getBoundingClientRect().top + window.scrollY) - 6;
+  }
   pista.style.setProperty("--fila", Math.max(24, Math.min(46, Math.floor(libre / filas))) + "px");
   pista.scrollLeft = posVuelta(pista, Number(cont.dataset.n));
 }
 /** Desplazamiento lateral en el que empieza una vuelta. */
 const posVuelta = (pista, n) => { const v = pista.children[n - 1]; return v ? v.offsetLeft - pista.children[0].offsetLeft : 0; };
-window.addEventListener("resize", () => ajustarVueltas());
-/** Marca la vuelta que se ve (botones de arriba) y la recuerda mientras no cambien el equipo o el filtro. */
-function marcarVuelta(n) {
-  const cont = $(".vueltas");
+window.addEventListener("resize", () => $$(".vueltas").forEach(ajustarVueltas));
+/** Marca la vuelta que se ve (botones de arriba) y la recuerda (en la vista, mientras no cambien el equipo o el filtro). */
+function marcarVuelta(cont, n) {
   if (!cont || !(n === 1 || n === 2)) return;
   cont.dataset.n = n;
-  ui.vuelta = { k: cont.dataset.k, n };
+  ui.vueltas[cont.dataset.k] = n;
   $$(".seg--vuelta > button", cont).forEach(b => { const on = Number(b.dataset.v) === n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
 }
-
 /* 3.3 Calendario: todos los días de partido de la liga (domingos o sábados, según el grupo), por meses, en una pantalla */
 function vistaCalendario(L = ligaPrincipal()) {
   const calc = L.calc, propio = L.propio || L.destacado || null;
@@ -14309,6 +14338,41 @@ function abrirJornada(num, opc = {}) {
     },
     acciones: { "jor-editar": () => { st.editar = !st.editar; o.pintar(); } },
   });
+}
+
+/** Ficha de un equipo (al tocar su nombre en cualquier sitio): su puesto y sus números, y sus partidos en dos pantallas,
+ *  primera y segunda vuelta, como en Partidos. Arriba, «Partidos» lleva a Partidos › Liga filtrada por él (con todos los filtros).
+ *  Si su ficha ya está abierta debajo, se vuelve a ella en vez de abrir otra. */
+function abrirFichaEquipo(id) {
+  const d = ligaDeEquipo(id);
+  if (!d) return;
+  const i = overlays.findIndex(x => x.fichaDe === id);
+  if (i >= 0) { if (i < overlays.length - 1) cerrarTodo(null, i + 1); return; }
+  const clave = nuevoId("ficha"), pref = nuevoId("fv");
+  const o = abrirOverlay({
+    tipo: "full", titulo: esc(nombreEq(id)), refrescable: true,
+    cabDer: `<button class="btn btn--tonal ficha__partidos tap" data-action="ficha-partidos" aria-label="Abrir en Partidos, con los filtros">${ic("filter", "ic--s")}<span>Partidos</span></button>`,
+    contenido: () => {
+      const L = (ligaDeEquipo(id) || d).L;
+      return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true });
+    },
+    trasPintar: cuerpo => prepararVueltas(cuerpo),
+    acciones: { "ficha-partidos": () => abrirPartidosDeEquipo(id) },
+  });
+  o.fichaDe = id;
+  o.el.classList.add("ov--ficha");
+}
+/** Cabecera de la ficha de un equipo: escudo (Gayolas y Chamberí), liga, puesto y números de la clasificación. */
+function resumenEquipo(L, id) {
+  const f = L.calc.porId.get(id);
+  const escudo = L.propio && id === EQUIPO_PROPIO ? ic("escudo", "ficha__esc") : L.destacado && id === L.destacado ? ic("escudo-" + L.id, "ficha__esc") : "";
+  const nombreLiga = L.propio ? "Liga Municipal Chamartín" : L.nombre || "";
+  if (!f) return `<div class="ficha__cab">${escudo}<p class="ov-sub">${esc(nombreLiga)}</p></div>`;
+  const dato = (v, t, cls = "") => `<span class="ficha__dato ${cls}"><b>${v}</b><small>${t}</small></span>`;
+  return `<div class="ficha__cab">${escudo}<div class="ficha__info">
+      <p class="ficha__liga">${esc(nombreLiga)}${f.eliminado ? " · Eliminado" : f.pos ? ` · <b>${f.pos}º</b> de ${L.calc.filas.filter(x => !x.eliminado).length}` : ""}</p>
+      <div class="ficha__datos">${dato(f.pts, "Pts", "ficha__dato--pts")}${dato(f.pj, "PJ")}${dato(f.pg, "V")}${dato(f.pe, "E")}${dato(f.pp, "D")}${dato(`${f.gf}-${f.gc}`, "Goles")}</div>
+    </div></div>`;
 }
 
 /** Diálogo de edición de un partido: estado, goles, incomparecencia, reprogramación y campo. */
@@ -15631,8 +15695,8 @@ const MANUAL = [
       <tr><td>Últimos 5</td><td>Resultado de los cinco últimos partidos (V, E o D)</td></tr></tbody></table>
     <ul><li>Un reloj con un número indica los partidos que ese equipo tiene pendientes de jugar o de resultado.</li>
       <li>El desplegable de arriba enseña la clasificación tal como estaba tras cualquier jornada ya jugada. Actual vuelve a la de hoy.</li>
-      <li>Al tocar un equipo se abren todos sus partidos. Atrás vuelve a la clasificación.</li>
-      <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí y en las actas. Se cierra lo que estuviera abierto, se cambia de liga si hace falta y atrás vuelve a donde se estaba. Gayolas y FS Chamberí se abren con su escudo puesto. Para abrir el partido, toca la tarjeta o la fila fuera de los nombres: el resultado, la hora o la fecha.</li>
+      <li>Al tocar un equipo se abre su ficha: su puesto, sus puntos, victorias, empates, derrotas y goles, y sus partidos en dos pantallas, primera y segunda vuelta (con los botones o deslizando de lado). Atrás vuelve a la clasificación.</li>
+      <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí, en las actas y dentro de otra ficha. La ficha se abre encima, sin cambiar de pestaña, y atrás vuelve a donde se estaba. En la ficha, tocar una fila abre el partido (la convocatoria, el detalle o el acta) y tocar un rival abre su ficha encima. El botón Partidos de arriba lleva a Partidos › Liga con ese equipo filtrado, para usar los filtros. Para abrir un partido desde una tarjeta o una fila, toca fuera de los nombres: el resultado, la hora o la fecha.</li>
       <li>Debajo de la tabla se explican los desempates y, si los hay, los equipos eliminados por incomparecencias.</li></ul>`],
   ["Partidos", `
     <p>Partidos se abre siempre en el Calendario y tiene tres pestañas: Calendario, Liga y Vista cruzada.</p>
@@ -16254,12 +16318,12 @@ function abrirPartidosDeEquipo(id) {
   const f = ui[k];
   if (enDestino() && !!f.gay === !!filtro.gay && f.e.join() === filtro.e.join() && f.estado === "todos") { window.scrollTo(0, 0); return; }
   const copia = x => ({ ...x, e: [...x.e] });
-  const prev = { ctx: ui.ctx, tab: ui.tab, sub: ui.subPartidos, subGrupo: ui.subGrupo, grupo: ui.grupo, vuelta: ui.vuelta,
+  const prev = { ctx: ui.ctx, tab: ui.tab, sub: ui.subPartidos, subGrupo: ui.subGrupo, grupo: ui.grupo,
     filtroLiga: copia(ui.filtroLiga), filtroFed: copia(ui.filtroFed), filtroGrupo: copia(ui.filtroGrupo), y: window.scrollY };
   const volver = () => {
     if (!enDestino()) return;
     const cambia = ui.ctx !== prev.ctx;
-    Object.assign(ui, { ctx: prev.ctx, tab: prev.tab, subPartidos: prev.sub, subGrupo: prev.subGrupo, grupo: prev.grupo, vuelta: prev.vuelta,
+    Object.assign(ui, { ctx: prev.ctx, tab: prev.tab, subPartidos: prev.sub, subGrupo: prev.subGrupo, grupo: prev.grupo,
       filtroLiga: prev.filtroLiga, filtroFed: prev.filtroFed, filtroGrupo: prev.filtroGrupo, ligaEdicion: false });
     render(); window.scrollTo(0, prev.y);
     if (cambia) avisar(ui.ctx === LIGA_FED ? "Federación" : "Liga Municipal Chamartín");
@@ -16353,11 +16417,12 @@ const ACCIONES = {
   "filtro-equipos": () => abrirFiltroEquipos(),
   // Partidos de un equipo: primera o segunda vuelta (también se pasa deslizando de lado)
   vuelta: el => {
-    const pista = $(".vueltas__pista"), n = Number(el.dataset.v);
-    if (!pista) return;
+    const cont = el.closest(".vueltas"), n = Number(el.dataset.v);
+    if (!cont) return;
+    const pista = cont.querySelector(".vueltas__pista");
     const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     pista.scrollTo({ left: posVuelta(pista, n), behavior: suave ? "smooth" : "auto" });
-    marcarVuelta(n);
+    marcarVuelta(cont, n);
   },
   atras: () => atras(),
   "ov-cerrar": () => atras(),
@@ -16387,7 +16452,7 @@ const ACCIONES = {
     else abrirConvocatoria(p.id, { titulo: `Jornada ${p.jornada} · ${abrevEq(p.local)} – ${abrevEq(p.visitante)}` });
   },
   editar: el => abrirEditar(el.dataset.id),
-  "equipo-partidos": el => abrirPartidosDeEquipo(el.dataset.e),
+  "equipo-partidos": el => abrirFichaEquipo(el.dataset.e),
   "gol-nuevo": el => {
     const d = detalle(el.dataset.p), prev = d.goles[d.goles.length - 1];
     d.goles.push({ id: nuevoId("g"), equipo: el.dataset.v, parte: prev ? prev.parte : null, minuto: null, goleador: "desconocido", asistente: "desconocido" });
