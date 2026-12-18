@@ -1382,6 +1382,27 @@ html.liga-fed .appbar__edicion { background: #fff; }
 .ficha__dato small { font-size: 14px; font-weight: 600; color: var(--grey-ink); line-height: 1.2; }
 .ficha__dato--pts { background: var(--color-brand-tint); border-color: transparent; }
 .ficha__dato--pts b { color: var(--color-brand); }
+/* Barra de arriba: Chamartín | Federación (un toque cambia de liga) */
+.ctx-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); max-width: 100%; vertical-align: middle; }
+.ctx-seg__btn { min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 15px; font-weight: 800; letter-spacing: 0; color: #c9d4e8; white-space: nowrap; }
+.ctx-seg__btn.on { background: #fff; color: #1f2226; }
+html.liga-fed .ctx-seg { border-color: #d6bf62; }
+html.liga-fed .ctx-seg__btn { color: #5c4600; }
+html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
+@media (max-width: 400px) {
+  .ctx-seg__btn { padding: 0 10px; font-size: 14px; }
+  .modo-edicion .appbar__edicion { font-size: 0; gap: 0; padding: 0 8px; }
+}
+/* Ficha de un equipo: victorias, empates y derrotas en colores; abajo, la casa para volver a Inicio */
+.ficha__dato--V { background: var(--win); border-color: transparent; color: #fff; }
+.ficha__dato--E { background: var(--draw); border-color: transparent; color: var(--draw-on); }
+.ficha__dato--D { background: var(--loss); border-color: transparent; color: #fff; }
+.ficha__dato--V small, .ficha__dato--D small { color: rgba(255, 255, 255, .92); }
+.ficha__dato--E small { color: var(--draw-on); }
+.ov--ficha .ov__foot { justify-content: center; padding: 6px 16px calc(6px + var(--sab)); }
+.ficha__casa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 140px; padding: 0 20px;
+  border-radius: 999px; background: var(--color-brand-tint); color: var(--color-brand); font-size: 15px; font-weight: 800; }
+.ficha__casa .ic { width: 22px; height: 22px; }
 </style>
 </head>
 <body>
@@ -12430,7 +12451,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-18T19:32Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-18T22:49Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13614,13 +13635,16 @@ function render() {
   v.classList.toggle("vista--home", ui.tab === "inicio");
   v.classList.toggle("vista--grupos", ui.tab === "grupos");
   v.innerHTML = (vistas[ui.tab] || vistaInicio)();
-  // Título de la barra de arriba: en Otros grupos, el grupo (al tocarlo, se elige otro); si no, la liga que se ve
-  // (al tocarla, se cambia entre la Liga Municipal Chamartín y la Federación)
+  // Título de la barra de arriba: en Otros grupos, el grupo (al tocarlo, se elige otro); si no, las dos ligas, Chamartín
+  // y Federación, una al lado de la otra: un toque cambia de liga
   const g = ui.tab === "grupos" && grupoVisible();
   const nomLiga = ui.ctx === LIGA_FED ? "Federación" : "Liga Municipal Chamartín";
   $(".appbar__title").innerHTML = g
     ? `<button class="appbar__liga tap" data-action="elegir-liga" aria-haspopup="dialog" aria-label="Grupo: ${esc(g.nombre)}. Cambiar de grupo"><span>${esc(g.nombre)}</span>${ic("down", "ic--s")}</button>`
-    : `<button class="appbar__liga tap" data-action="elegir-contexto" aria-haspopup="dialog" aria-label="Liga: ${nomLiga}. Cambiar a ${ui.ctx === LIGA_FED ? "la Liga Municipal Chamartín" : "la Federación"}"><span>${nomLiga}</span>${ic("down", "ic--s")}</button>`;
+    : grupoPorId(LIGA_FED)
+      ? `<span class="sr-only">${nomLiga}</span><span class="ctx-seg" role="group" aria-label="Liga">${[["mun", "Chamartín", "Liga Municipal Chamartín"], [LIGA_FED, "Federación", "Federación"]]
+          .map(([c, t, l]) => `<button class="ctx-seg__btn tap ${ui.ctx === c ? "on" : ""}" data-action="cambiar-ctx" data-v="${c}" aria-pressed="${ui.ctx === c}" aria-label="${l}">${t}</button>`).join("")}</span>`
+      : nomLiga;
   document.documentElement.classList.toggle("liga-fed", ui.ctx === LIGA_FED);
   // Color de la barra del sistema del móvil, a juego con la de arriba
   const tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", ui.ctx === LIGA_FED ? "#fff3bf" : "#1f2226");
@@ -14356,6 +14380,8 @@ function abrirFichaEquipo(id) {
       const L = (ligaDeEquipo(id) || d).L;
       return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true });
     },
+    // Abajo, la casa: cierra todas las fichas y pantallas que se hayan ido encadenando y vuelve a Inicio
+    pie: `<button class="ficha__casa tap" data-action="ir-inicio" aria-label="Cerrar todo e ir a Inicio">${ic("home")}<span>Inicio</span></button>`,
     trasPintar: cuerpo => prepararVueltas(cuerpo),
     acciones: { "ficha-partidos": () => abrirPartidosDeEquipo(id) },
   });
@@ -14371,7 +14397,7 @@ function resumenEquipo(L, id) {
   const dato = (v, t, cls = "") => `<span class="ficha__dato ${cls}"><b>${v}</b><small>${t}</small></span>`;
   return `<div class="ficha__cab">${escudo}<div class="ficha__info">
       <p class="ficha__liga">${esc(nombreLiga)}${f.eliminado ? " · Eliminado" : f.pos ? ` · <b>${f.pos}º</b> de ${L.calc.filas.filter(x => !x.eliminado).length}` : ""}</p>
-      <div class="ficha__datos">${dato(f.pts, "Pts", "ficha__dato--pts")}${dato(f.pj, "PJ")}${dato(f.pg, "V")}${dato(f.pe, "E")}${dato(f.pp, "D")}${dato(`${f.gf}-${f.gc}`, "Goles")}</div>
+      <div class="ficha__datos">${dato(f.pts, "Pts", "ficha__dato--pts")}${dato(f.pj, "PJ")}${dato(f.pg, "V", "ficha__dato--V")}${dato(f.pe, "E", "ficha__dato--E")}${dato(f.pp, "D", "ficha__dato--D")}${dato(`${f.gf}-${f.gc}`, "Goles")}</div>
     </div></div>`;
 }
 
@@ -14493,7 +14519,6 @@ function cambiarContexto(v) {
   if (ui.tab === "grupos") ui.tab = "inicio";
   ui.subPartidos = "calendario"; ui.ligaEdicion = false;
   render(); window.scrollTo(0, 0);
-  avisar(v === LIGA_FED ? "Federación" : "Liga Municipal Chamartín");
 }
 
 /** Otros grupos: elegir el grupo que se ve (desde su nombre en la barra de arriba). */
@@ -15672,7 +15697,7 @@ const MANUAL = [
       <tr><td>Partidos</td><td>Calendario, todos los partidos de la liga y vista cruzada</td></tr>
       <tr><td>Equipo</td><td>Destacados y estadísticas de cada jugador</td></tr>
       <tr><td>Otros grupos</td><td>Los demás grupos de la Liga Municipal Chamartín</td></tr></tbody></table>
-    <p>Tocando el título de la barra de arriba (Liga Municipal Chamartín ▾) se cambia a la Federación, que tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
+    <p>Arriba están las dos ligas, Chamartín y Federación, una al lado de la otra: la que se ve va resaltada y con un toque en la otra se cambia. La Federación tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
   ["Inicio", `
     <p>Inicio reúne en una pantalla el próximo partido de Gayolas, un resumen de la clasificación y cómo va la temporada.</p>
     <p><b>Tarjeta del próximo partido.</b> Muestra el rival, la jornada, si se juega en casa o fuera, el día, la hora, el campo y las bajas que hay. Si hay previsión, añade el icono del tiempo y la temperatura para la franja del partido (desde 3 horas antes hasta el final). Al tocar la tarjeta se abre la convocatoria, con el partido de FS Chamberí de ese fin de semana y el botón Ver jornada. Si el partido ya se jugó, se abre su detalle.</p>
@@ -15696,7 +15721,7 @@ const MANUAL = [
     <ul><li>Un reloj con un número indica los partidos que ese equipo tiene pendientes de jugar o de resultado.</li>
       <li>El desplegable de arriba enseña la clasificación tal como estaba tras cualquier jornada ya jugada. Actual vuelve a la de hoy.</li>
       <li>Al tocar un equipo se abre su ficha: su puesto, sus puntos, victorias, empates, derrotas y goles, y sus partidos en dos pantallas, primera y segunda vuelta (con los botones o deslizando de lado). Atrás vuelve a la clasificación.</li>
-      <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí, en las actas y dentro de otra ficha. La ficha se abre encima, sin cambiar de pestaña, y atrás vuelve a donde se estaba. En la ficha, tocar una fila abre el partido (la convocatoria, el detalle o el acta) y tocar un rival abre su ficha encima. El botón Partidos de arriba lleva a Partidos › Liga con ese equipo filtrado, para usar los filtros. Para abrir un partido desde una tarjeta o una fila, toca fuera de los nombres: el resultado, la hora o la fecha.</li>
+      <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí, en las actas y dentro de otra ficha. La ficha se abre encima, sin cambiar de pestaña, y atrás vuelve a donde se estaba. En la ficha, tocar una fila abre el partido (la convocatoria, el detalle o el acta) y tocar un rival abre su ficha encima. El botón Partidos de arriba lleva a Partidos › Liga con ese equipo filtrado, para usar los filtros. Los cuadros de victorias, empates y derrotas van en verde, amarillo y rojo. Abajo, la casa cierra todas las fichas y pantallas que se hayan ido abriendo una encima de otra y vuelve a Inicio. Para abrir un partido desde una tarjeta o una fila, toca fuera de los nombres: el resultado, la hora o la fecha.</li>
       <li>Debajo de la tabla se explican los desempates y, si los hay, los equipos eliminados por incomparecencias.</li></ul>`],
   ["Partidos", `
     <p>Partidos se abre siempre en el Calendario y tiene tres pestañas: Calendario, Liga y Vista cruzada.</p>
@@ -15735,7 +15760,7 @@ const MANUAL = [
       <li>Al tocar un jugador se abre su ficha: sus estadísticas y, partido a partido, si jugó, sus goles, asistencias, cañas, expulsiones, destacados y bajas.</li>
       <li>En modo edición, el botón + Jugador añade jugadores, y desde la ficha se cambia el nombre, el dorsal (0 a 99, sin repetir entre los activos) o si está activo.</li></ul>`],
   ["Federación", `
-    <p>La app tiene dos ligas. El título de la barra de arriba (Liga Municipal Chamartín ▾) cambia a la <b>Federación</b> (Tercera División FS, Grupo 4, de la Real Federación de Fútbol de Madrid), donde el equipo resaltado es FS Chamberí. Tocándolo otra vez se vuelve a la liga municipal.</p>
+    <p>La app tiene dos ligas. Con un toque en <b>Federación</b>, arriba, se cambia a la Federación (Tercera División FS, Grupo 4, de la Real Federación de Fútbol de Madrid), donde el equipo resaltado es FS Chamberí. Con un toque en <b>Chamartín</b> se vuelve a la liga municipal.</p>
     <p>En la Federación, la barra de abajo tiene Inicio, Clasificación, Partidos y Equipo:</p>
     <ul><li>Inicio: el próximo partido de FS Chamberí en una tarjeta de parqué, con el rival, el día, la hora y el pabellón. El escudo de Gayolas lleva el borde de colores (verde, amarillo, rojo o gris) según coincida con el próximo partido de Gayolas. Debajo, la clasificación resumida y la temporada, con los resultados de Chamberí.</li>
       <li>Clasificación: la tabla completa, con FS Chamberí resaltado. Aquí no se resaltan los dos primeros.</li>
@@ -16444,6 +16469,10 @@ const ACCIONES = {
   "instalar-app": () => instalarApp(),
   "elegir-liga": () => abrirElegirLiga(),
   "elegir-contexto": () => abrirElegirContexto(),
+  // Barra de arriba: Chamartín | Federación, un toque cambia de liga
+  "cambiar-ctx": el => cambiarContexto(el.dataset.v),
+  // Ficha de un equipo › casa: cierra todo lo encadenado y va a Inicio
+  "ir-inicio": () => cerrarTodo(() => { ui.tab = "inicio"; ui.ligaEdicion = false; render(); window.scrollTo(0, 0); }),
   manual: () => abrirManual(),
   "abrir-prox": el => {
     const p = partidoPorId(el.dataset.id);
