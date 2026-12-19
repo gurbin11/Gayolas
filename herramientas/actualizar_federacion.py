@@ -8,6 +8,8 @@ Lo ejecuta GitHub (.github/workflows/federacion.yml) con dos horarios, y decide 
 Compara los partidos de app.html con los de la RFFM y solo guarda algo si son distintos.
 Además guarda en federacion_actas.json el acta de cada partido jugado (goles con minuto y jugador,
 tarjetas, alineaciones, entrenadores y árbitros): solo baja las que aún no tiene o no estaban cerradas.
+El calendario de la RFFM tarda (a veces horas) en poner los resultados: de los partidos sin resultado que
+empezaron hace más de 45 minutos se mira también el acta, y si está cerrada se toma su marcador.
 Lanzado a mano (o con --siempre), lo hace siempre. Solo toca el grupo «fed»
 del bloque de datos de app.html; si cambia algo, pone en ese grupo la fecha «actualizado»,
 y los móviles cogen esa liga al abrir la app (aunque tengan cambios propios en lo demás).
@@ -23,6 +25,7 @@ ORIGEN = "rffm:26771029"
 URL_ACTA = "https://www.rffm.es/acta-partido/{}?temporada=22&competicion=26738221&grupo=26771029"
 ARCHIVO_ACTAS = "federacion_actas.json"
 MAX_ACTAS = 40   # actas que se bajan como mucho en una ejecución (para no cargar la web de la RFFM)
+ESPERA_ACTA = 45  # minutos desde el inicio de un partido para empezar a mirar su acta (antes, se está jugando)
 INI, FIN = "/* @@DATOS_INICIALES_INICIO@@ */", "/* @@DATOS_INICIALES_FIN@@ */"
 PARTICULAS = {"de", "del", "y"}
 TILDES = {"Gomez": "Gómez", "Zaburdon": "Zaburdón", "Torrejon": "Torrejón", "Alcala": "Alcalá",
@@ -167,6 +170,32 @@ def partidos_web(html):
     return cal, out
 
 
+def resultados_de_actas(g, ahora, bajar_pagina):
+    """El calendario de la RFFM tarda en poner los resultados (a veces horas), aunque el acta ya esté cerrada.
+    De los partidos sin resultado que empezaron hace más de ESPERA_ACTA minutos (en la última semana), se mira el
+    acta: si está cerrada y trae el marcador, ese es el resultado. Devuelve cuántos partidos cambian."""
+    cambios = 0
+    for p in g["partidos"]:
+        t = p.get("fechaReprogramada") or p.get("fecha") or ""
+        if p.get("estado") == "jugado" or not p.get("acta") or "T" not in t:
+            continue
+        inicio = datetime.datetime.fromisoformat(t)
+        if not ahora - datetime.timedelta(days=7) <= inicio <= ahora - datetime.timedelta(minutes=ESPERA_ACTA):
+            continue
+        try:
+            game = leer_json_pagina(bajar_pagina(URL_ACTA.format(p["acta"]))).get("game") or {}
+        except Exception as e:   # una acta que falla no para el resto
+            print("Aviso: acta", p["acta"], "no disponible:", e); continue
+        gl, gv = (str(game.get(k) or "").strip() for k in ("goles_local", "goles_visitante"))
+        if str(game.get("acta_cerrada")) == "1" and str(game.get("suspendido") or "0") == "0" \
+                and re.fullmatch(r"\d+", gl) and re.fullmatch(r"\d+", gv):
+            p.update(estado="jugado", golesLocal=int(gl), golesVisitante=int(gv))
+            cambios += 1
+            print(f"J{p['jornada']}: {gl}-{gv} del acta {p['acta']} (el calendario aún no lo tiene)")
+        time.sleep(0.5)
+    return cambios
+
+
 def aplicar(g, web):
     eq = {}
     for e in g["equipos"]:
@@ -243,6 +272,11 @@ def main(ruta, modo="cada-10"):
         print(f"{ahora:%d/%m %H:%M}: no toca ({'día de partido' if es_dia_de_partido(g, ahora.date()) else 'día sin partidos'}, horario «{modo}»)")
         return
     print(f"{ahora:%d/%m %H:%M}: se actualiza ({motivo})")
+    paginas = {}
+    def bajar_una_vez(url):   # cada acta se baja una sola vez por ejecución
+        if url not in paginas:
+            paginas[url] = bajar(url)
+        return paginas[url]
     cal, web = partidos_web(bajar(URL))
     print(cal.get("competicion"), cal.get("grupo"), len(web), "partidos en la RFFM")
     cambios, avisos = aplicar(g, web)
@@ -250,13 +284,15 @@ def main(ruta, modo="cada-10"):
         print("Aviso:", x)
     if len(avisos) > len(web) // 2:
         raise SystemExit("Demasiados partidos sin reconocer: no se toca nada")
+    # Resultados que el calendario aún no tiene, pero sí el acta cerrada
+    cambios += resultados_de_actas(g, ahora, bajar_una_vez)
     print("Partidos con cambios:", cambios)
     if cambios:
         g["actualizado"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         nuevo = bloque[:i] + json.dumps(datos, ensure_ascii=False, indent=2) + bloque[j + 1:]
         open(ruta, "w", encoding="utf-8").write(s[:a] + nuevo + s[b:])
     # Actas de los partidos jugados (en un archivo aparte, que la app lee al abrir un partido)
-    actualizar_actas(g, os.path.join(os.path.dirname(os.path.abspath(ruta)), ARCHIVO_ACTAS), bajar)
+    actualizar_actas(g, os.path.join(os.path.dirname(os.path.abspath(ruta)), ARCHIVO_ACTAS), bajar_una_vez)
 
 
 if __name__ == "__main__":

@@ -96,6 +96,9 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   del grupo.
 - **Aplazado:** se juega después del fin de semana de su jornada. Va con `fecha` = el domingo de la jornada y
   `fechaReprogramada` = cuándo se juega.
+- **El calendario de la RFFM tarda (a veces horas) en poner los resultados.** De los partidos sin resultado que
+  empezaron hace más de 45 min (última semana) se mira también el acta (`resultados_de_actas`): si está cerrada y no
+  suspendida, se toma su marcador. El calendario sin resultado no lo borra después.
 - Baja las actas a `federacion_actas.json`: `{acta, cerrada, gl, gv, goles[{e,m,n,d,t}], tarjetas[...], jug{l,v},
   ent, arb}`.
   - Goles: `t` es `g` (gol), `p` (penalti) o `pp` (en propia puerta; `e` es el equipo al que sube el gol).
@@ -194,7 +197,8 @@ actualizador de la liga municipal (`t39.py` imita la web y no necesita el servid
 los datos nuevos con los cambios propios del móvil, `t41.py` el aviso de resultados pendientes y `t42.py`, la ficha de un
 partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzón (en local, con KV en memoria; con
 `WRANGLER=<carpeta con wrangler instalado>` corre en el entorno real de Workers; necesita `pip install http-ece`),
-`t44.py` qué avisos salen de cada cambio y `t45.py` Ajustes › Avisos y `sw.js`. Las demás (y `t38.py`) esperan:
+`t44.py` qué avisos salen de cada cambio y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación
+sacados del acta (sin red). Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;
