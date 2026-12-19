@@ -12469,7 +12469,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T07:35Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T07:38Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -15939,6 +15939,8 @@ function contenidoActa(p, st) {
   return meta + marcador + cuerpo + botones;
 }
 
+/** Minuto de un gol o una tarjeta: la RFFM pone 999 cuando no lo anota (p. ej., tarjetas al acabar el partido). */
+const minutoActa = m => Number.isInteger(m) && m < 200 ? m + "'" : "";
 function detalleActa(p, a, dest) {
   const ab = e => abrevEq(e === "l" ? p.local : p.visitante);
   const esDest = e => !!dest && (e === "l" ? p.local : p.visitante) === dest;
@@ -15949,12 +15951,12 @@ function detalleActa(p, a, dest) {
   const TIPO_GOL = { p: " · penalti", pp: " · en propia puerta" };
   const goles = (a.goles || []).map(x => {
     if (x.e === "l") l++; else v++;
-    return `<li class="acta-fila"><span class="acta-min">${x.m != null ? x.m + "'" : ""}</span><span class="acta-marc">${l}-${v}</span>
+    return `<li class="acta-fila"><span class="acta-min">${minutoActa(x.m)}</span><span class="acta-marc">${l}-${v}</span>
       <span class="acta-txt">${ic("ball", "ic--xs" + (x.t === "pp" ? " ic--pp" : ""))} ${quien(x)}<small>${TIPO_GOL[x.t] || ""}</small></span>${equipo(x.e)}</li>`;
   }).join("");
   const TARJ = { A: "Amarilla", "2A": "Segunda amarilla (expulsión)", R: "Roja directa" };
-  const tarjetas = (a.tarjetas || []).map(x => `<li class="acta-fila"><span class="acta-min">${x.m != null ? x.m + "'" : ""}</span>
-      <span class="tarj tarj--${x.t}" role="img" aria-label="${TARJ[x.t] || "Tarjeta"}"></span><span class="acta-txt">${quien(x)}<small>${x.t === "A" ? "" : " · " + (x.t === "R" ? "roja directa" : "segunda amarilla")}</small></span>${equipo(x.e)}</li>`).join("");
+  const tarjetas = (a.tarjetas || []).map(x => `<li class="acta-fila"><span class="acta-min">${minutoActa(x.m)}</span>
+      <span class="tarj tarj--${x.t}" role="img" aria-label="${TARJ[x.t] || "Tarjeta"}"></span><span class="acta-txt">${quien(x)}<small>${a.ent && a.ent[x.e] === x.n ? " · entrenador" : ""}${x.t === "A" ? "" : " · " + (x.t === "R" ? "roja directa" : "segunda amarilla")}</small></span>${equipo(x.e)}</li>`).join("");
   // Alineaciones: titulares y suplentes, con lo que hizo cada uno
   const marcas = (e, j) => {
     const gs = (a.goles || []).filter(x => x.n === j.n && (x.t === "pp" ? x.e !== e : x.e === e));
