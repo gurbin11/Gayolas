@@ -246,8 +246,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .av-tipo small { font-size: 14px; line-height: 1.35; color: var(--grey-ink); }
 .av-tipo:has(input:disabled) { cursor: default; opacity: .6; }
 .av-lista + .botonera, .aviso + .botonera { margin-top: 4px; }
-.av-botones { flex-direction: column; }
-.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; }
+.botonera.av-botones { flex-direction: column; gap: 8px; }
+.botonera.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; padding: 10px 16px; }
 /* Inicio: aviso de resultados por actualizar */
 .home-alerta {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border-radius: 14px; text-align: left;
@@ -12522,7 +12522,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T12:28Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T13:19Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {

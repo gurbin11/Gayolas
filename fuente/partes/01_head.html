@@ -246,8 +246,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .av-tipo small { font-size: 14px; line-height: 1.35; color: var(--grey-ink); }
 .av-tipo:has(input:disabled) { cursor: default; opacity: .6; }
 .av-lista + .botonera, .aviso + .botonera { margin-top: 4px; }
-.av-botones { flex-direction: column; }
-.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; }
+.botonera.av-botones { flex-direction: column; gap: 8px; }
+.botonera.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; padding: 10px 16px; }
 /* Inicio: aviso de resultados por actualizar */
 .home-alerta {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border-radius: 14px; text-align: left;

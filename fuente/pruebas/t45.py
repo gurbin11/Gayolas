@@ -78,6 +78,8 @@ with sync_playwright() as p:
        and peticiones[0][1]['sub']['endpoint'].endswith('prueba123'), "Activar: se apunta en el buzón con sus tipos")
     ok(pg.evaluate("window._claveUsada") == 65, "Con la clave pública del buzón (65 bytes)")
     ok("Avisos activados en este móvil" in pg.locator('.ov--full .ov__body').inner_text() and pg.locator('.ov--full [data-action="av-desactivar"]').count() == 1, "Pantalla de activados")
+    altos = pg.evaluate("[...document.querySelectorAll('.ov--full .av-botones .btn')].map(e => Math.round(e.getBoundingClientRect().height))")
+    ok(len(altos) == 2 and all(48 <= a <= 56 for a in altos), f"Botones de 48 px, no más grandes {altos}")
     peticiones.clear()
     pg.locator('.ov--full .av-tipo:has([data-tipo="res_fed"])').click(); W(500)
     ok(len(peticiones) == 1 and peticiones[0][1]['tipos'] == ["res_gay", "cambio_gay", "res_cha", "res_fed"], "Ya activados: añadir uno se guarda en el buzón")
