@@ -1140,7 +1140,10 @@ html.liga-fed .appbar__edicion { background: #fff; }
 .acta-txt .ic { vertical-align: -2px; color: var(--grey-ink); }
 .acta-txt small { color: var(--grey-ink); }
 .acta-eq { flex: none; font-size: 13px; font-weight: 800; color: var(--grey-ink); }
-.acta-eq.es-propio, .acta-col h4.es-propio { color: var(--color-brand); }
+.acta-col h4.es-propio { color: var(--color-brand); }
+.acta-eq { min-width: 40px; padding: 2px 6px; border-radius: 6px; text-align: center; font-size: 14px; }
+/* FS Chamberí (equipo destacado): su abreviatura sobre fondo amarillo */
+.acta-eq.es-propio { background: #faeeda; color: #633806; box-shadow: inset 0 0 0 1px #efd29c; }
 .tarj { flex: none; display: inline-block; width: 12px; height: 16px; border-radius: 2px; background: var(--draw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .tarj--R { background: var(--loss); }
 .tarj--2A { background: linear-gradient(135deg, var(--draw) 0 50%, var(--loss) 50% 100%); }
@@ -12469,7 +12472,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T07:38Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T07:42Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
