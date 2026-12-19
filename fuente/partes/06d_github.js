@@ -57,6 +57,17 @@ async function errorGithub(r) {
   return `GitHub ha respondido con un error (${r.status})${m ? `: ${m}` : ""}.`;
 }
 
+/** Datos de un app.html (su bloque DATOS_INICIALES), ya normalizados; null si no se pueden leer. */
+function datosDeHtml(texto) {
+  try {
+    const ini = "/* @@DATOS_INICIALES_" + "INICIO@@ */", fin = "/* @@DATOS_INICIALES_" + "FIN@@ */";
+    const a = texto.indexOf(ini), b = a < 0 ? -1 : texto.indexOf(fin, a);
+    if (b < 0) return null;
+    const bloque = texto.slice(a + ini.length, b);
+    return normalizarDatos(JSON.parse(bloque.slice(bloque.indexOf("{"), bloque.lastIndexOf("}") + 1)));
+  } catch (e) { return null; }
+}
+
 /** Fecha de los datos y versión de la app que hay ahora en GitHub (para no pisar nada más nuevo). */
 function infoDeHtml(texto) {
   const i = texto.indexOf("const DATOS_INICIALES");
@@ -72,7 +83,7 @@ function abrirPublicarGithub() {
   const st = { editar: !g, borrador: { ...(g || def), token: "" }, error: "", ocupado: false, aviso: null };
   const marcarPublicado = fecha => {
     datos.actualizado = fecha;
-    almacen = { base: fecha, cambios: false };   // este móvil queda igual que lo publicado
+    almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que lo publicado
     guardar(true);
   };
   const publicar = async (forzar) => {
@@ -81,19 +92,28 @@ function abrirPublicarGithub() {
     try {
       // 1. Lo que hay ahora en GitHub: su identificador (sha) y su contenido
       const meta = await pedirGithub(g);
-      let sha = null, remoto = null;
+      let sha = null, remoto = null, texto = "";
       if (meta.status === 200) {
         sha = (await meta.json()).sha;
         const raw = await pedirGithub(g, {}, "application/vnd.github.raw+json");
-        if (raw.ok) remoto = infoDeHtml(await raw.text());
+        if (raw.ok) { texto = await raw.text(); remoto = infoDeHtml(texto); }
       } else if (meta.status !== 404) throw new Error(await errorGithub(meta));
       // 2. No pisar una app más nueva (cambios de diseño) ni datos publicados después de los de este móvil
       if (remoto && remoto.version && VERSION_APP && remoto.version > VERSION_APP) {
         st.aviso = { tipo: "version" }; return;
       }
       const base = Date.parse(almacen.base || ""), remota = Date.parse((remoto && remoto.actualizado) || "");
+      let alDia = 0;
       if (!forzar && Number.isFinite(remota) && (!Number.isFinite(base) || remota > base + 1000)) {
-        st.aviso = { tipo: "datos", fecha: remoto.actualizado }; return;
+        // En GitHub hay datos más nuevos (p. ej. de la actualización automática): se juntan con los de este móvil
+        // (resultados, horarios y campos de GitHub; lo de Gayolas, de aquí) y se publica todo junto
+        const nuevos = datosDeHtml(texto);
+        if (!nuevos) { st.aviso = { tipo: "datos", fecha: remoto.actualizado }; return; }
+        const j = juntarConNuevos(datos, nuevos, almacen.baseWeb);
+        datos = j.datos;
+        almacen = { base: remoto.actualizado, cambios: true, baseWeb: webDePartidos(nuevos.partidos) };
+        alDia = j.partidos;
+        aplicarCambios("", true);
       }
       // 3. Subir el app.html nuevo
       const fecha = new Date().toISOString();
@@ -104,7 +124,7 @@ function abrirPublicarGithub() {
       if (!r.ok) throw new Error(await errorGithub(r));
       marcarPublicado(fecha);
       st.cerrado = true;
-      cerrarTodo(() => avisar("Publicado en GitHub. La web se actualiza en 1 o 2 minutos"));
+      cerrarTodo(() => avisar(`Publicado en GitHub${alDia ? `, con ${alDia === 1 ? "1 partido puesto" : `${alDia} partidos puestos`} al día con la web` : ""}. La web se actualiza en 1 o 2 minutos`));
     } catch (e) {
       st.error = e && e.message ? e.message : "No se ha podido publicar.";
     } finally {

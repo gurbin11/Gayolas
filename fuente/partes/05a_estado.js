@@ -209,42 +209,98 @@ const almacenamientoOk = probarAlmacenamiento();
 const FECHA_ARCHIVO = typeof DATOS_INICIALES.actualizado === "string" ? DATOS_INICIALES.actualizado : null;
 const datosDelArchivo = () => normalizarDatos(clonar(DATOS_INICIALES));
 
+/* ---------- Lo que viene de la web y lo que es de este móvil ----------
+ * De cada partido de la liga de Gayolas, el horario, el campo y el resultado vienen de la web del Ayuntamiento
+ * (GitHub los pone al día cada hora). Lo demás es de cada móvil: goles, asistencias y convocatorias de Gayolas,
+ * jugadores, ajustes de puntos, equipos… Cuando llegan datos más nuevos a un móvil con cambios propios (al abrirlo
+ * o al publicar), se juntan: lo de la web se coge de los nuevos y lo demás se queda como está en el móvil.
+ * Si algo de la web se cambió en el móvil y en los datos nuevos sigue como estaba, se queda lo del móvil: p. ej. el
+ * resultado puesto a mano el domingo, hasta que la web publique el suyo (lunes o martes), que es el que vale. */
+const DATOS_WEB = { horario: ["fecha", "fechaReprogramada"], campo: ["campo"], resultado: ["estado", "golesLocal", "golesVisitante", "noPresentado"] };
+const huellaWeb = (p, k) => JSON.stringify(DATOS_WEB[k].map(c => p[c] === undefined ? null : p[c]));
+/** Lo de la web de cada partido de la liga de Gayolas, tal como estaba en los datos de los que parte el móvil. */
+const webDePartidos = partidos => Object.fromEntries(partidos.map(p => [p.id, Object.fromEntries(Object.keys(DATOS_WEB).map(k => [k, huellaWeb(p, k)]))]));
+const conResultado = p => p.estado === "jugado" || p.estado === "incomparecencia";
+/** Junta los datos de este móvil con otros más nuevos (los del archivo o los de GitHub). baseWeb: lo de la web de los
+ *  datos de los que partía el móvil; si no se tiene (móviles de antes), un resultado puesto aquí se queda solo mientras
+ *  los nuevos no traigan ninguno. Devuelve { datos, partidos: cuántos partidos se han puesto al día }. */
+function juntarConNuevos(locales, nuevos, baseWeb) {
+  const r = clonar(locales);
+  const porId = new Map(r.partidos.map(p => [p.id, p]));
+  let n = 0;
+  nuevos.partidos.forEach(a => {
+    const l = porId.get(a.id);
+    if (!l) return;
+    const b = baseWeb && baseWeb[a.id];
+    let cambia = false;
+    Object.keys(DATOS_WEB).forEach(k => {
+      const ha = huellaWeb(a, k);
+      if (ha === huellaWeb(l, k)) return;
+      const soloEnEsteMovil = b ? b[k] === ha : k === "resultado" && conResultado(l) && !conResultado(a);
+      if (soloEnEsteMovil) return;
+      DATOS_WEB[k].forEach(c => { l[c] = a[c] === undefined ? null : a[c]; });
+      cambia = true;
+    });
+    if (cambia) n++;
+  });
+  // Campos nuevos y otros grupos que llegan de una fuente (origen) más nuevos, como al cargar
+  nuevos.campos.forEach(c => { if (!r.campos.some(x => x.nombre.toLocaleLowerCase("es") === c.nombre.toLocaleLowerCase("es"))) r.campos.push(clonar(c)); });
+  nuevos.grupos.forEach(g => {
+    const k = r.grupos.findIndex(x => x.id === g.id);
+    if (k < 0) r.grupos.push(clonar(g));
+    else if (g.origen && (r.grupos[k].origen !== g.origen || (g.actualizado && !(r.grupos[k].actualizado >= g.actualizado)))) r.grupos[k] = clonar(g);
+  });
+  r.actualizado = nuevos.actualizado || r.actualizado;
+  return { datos: r, partidos: n };
+}
+const sinFecha = d => JSON.stringify({ ...d, actualizado: null });
+const textoAlDia = n => `${n === 1 ? "1 partido puesto" : `${n} partidos puestos`} al día con la web; lo tuyo se mantiene`;
+
 /**
- * CARGA. En localStorage se guarda { base, cambios, datos }:
+ * CARGA. En localStorage se guarda { base, cambios, baseWeb, datos }:
  *  - base: fecha («actualizado») de los datos de archivo de los que parten los de este móvil;
- *  - cambios: si se han tocado datos en este móvil desde entonces.
+ *  - cambios: si se han tocado datos en este móvil desde entonces;
+ *  - baseWeb: lo de la web de cada partido en esos datos (webDePartidos), para juntar sin perder nada.
  * Si se abre un app.html con datos más nuevos que la base: sin cambios propios se cargan
- * directamente; con cambios propios se pregunta al arrancar (archivoPendiente).
+ * directamente; con cambios propios se juntan con los del móvil (juntarConNuevos).
  */
-let almacen = { base: FECHA_ARCHIVO, cambios: false };
-let archivoPendiente = false;
+let almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: null };
 let avisoInicial = "";
 let datos = (function cargarDatos() {
-  let guardado = null, base = null, cambios = true;
+  let guardado = null, base = null, cambios = true, baseWeb = null;
   try {
     const s = localStorage.getItem(CLAVE_STORAGE);
     if (s) {
       const g = JSON.parse(s);
-      if (g && g.datos) { guardado = normalizarDatos(g.datos); base = g.base || null; cambios = g.cambios !== false; }
+      if (g && g.datos) {
+        guardado = normalizarDatos(g.datos); base = g.base || null; cambios = g.cambios !== false;
+        baseWeb = g.baseWeb && typeof g.baseWeb === "object" ? g.baseWeb : null;
+      }
       else { guardado = normalizarDatos(g); base = guardado.actualizado; }   // formato antiguo (solo datos)
     }
   } catch (e) { guardado = null; /* sin almacenamiento o datos dañados: se usan los del archivo */ }
-  if (!guardado) {
-    // Primera vez en este navegador: se guarda ya la fecha de estos datos, para que abrir después
-    // un archivo más antiguo no sustituya a los más nuevos.
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: FECHA_ARCHIVO, cambios: false, datos: datosDelArchivo() })); } catch (e) { /* sin almacenamiento */ }
-    return datosDelArchivo();
-  }
+  const deArchivo = aviso => {
+    const d = datosDelArchivo();
+    almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(d.partidos) };
+    avisoInicial = aviso;
+    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: d })); } catch (e) { /* sin almacenamiento o se reintenta al guardar */ }
+    return d;
+  };
+  // Primera vez en este navegador: se guarda ya la fecha de estos datos, para que abrir después
+  // un archivo más antiguo no sustituya a los más nuevos.
+  if (!guardado) return deArchivo("");
   const archivoMasNuevo = !!FECHA_ARCHIVO && (!base || FECHA_ARCHIVO > base);
-  if (archivoMasNuevo && !cambios) {
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    avisoInicial = "Datos actualizados con los de este archivo";
-    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: FECHA_ARCHIVO, cambios: false, datos: datosDelArchivo() })); } catch (e) { /* se reintenta al guardar */ }
-    return datosDelArchivo();
+  if (archivoMasNuevo && !cambios) return deArchivo("Datos actualizados con los de este archivo");
+  if (archivoMasNuevo) {
+    // Con cambios propios: resultados, horarios y campos del archivo; lo demás (lo de Gayolas), del móvil
+    const archivo = datosDelArchivo();
+    const j = juntarConNuevos(guardado, archivo, baseWeb);
+    almacen = { base: FECHA_ARCHIVO, cambios: sinFecha(j.datos) !== sinFecha(archivo), baseWeb: webDePartidos(archivo.partidos) };
+    if (j.partidos) avisoInicial = textoAlDia(j.partidos);
+    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: j.datos })); } catch (e) { /* se reintenta al guardar */ }
+    return j.datos;
   }
-  almacen = { base, cambios };
-  archivoPendiente = archivoMasNuevo;
+  almacen = { base, cambios, baseWeb };
   return guardado;
 })();
 let calc = null;                // resultados derivados (clasificación, eliminaciones, jornadas…)
@@ -255,7 +311,7 @@ let avisoGuardadoMostrado = false;
 function guardar(sinCambios) {
   clearTimeout(temporizadorGuardado); temporizadorGuardado = null;
   if (!sinCambios) almacen.cambios = true;
-  try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: almacen.base, cambios: almacen.cambios, datos })); return true; }
+  try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: almacen.base, cambios: almacen.cambios, baseWeb: almacen.baseWeb || null, datos })); return true; }
   catch (e) {
     if (!avisoGuardadoMostrado) { avisoGuardadoMostrado = true; avisar("No se han podido guardar los datos en este dispositivo"); }
     return false;

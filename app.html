@@ -12472,7 +12472,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T08:25Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T08:33Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13040,42 +13040,98 @@ const almacenamientoOk = probarAlmacenamiento();
 const FECHA_ARCHIVO = typeof DATOS_INICIALES.actualizado === "string" ? DATOS_INICIALES.actualizado : null;
 const datosDelArchivo = () => normalizarDatos(clonar(DATOS_INICIALES));
 
+/* ---------- Lo que viene de la web y lo que es de este móvil ----------
+ * De cada partido de la liga de Gayolas, el horario, el campo y el resultado vienen de la web del Ayuntamiento
+ * (GitHub los pone al día cada hora). Lo demás es de cada móvil: goles, asistencias y convocatorias de Gayolas,
+ * jugadores, ajustes de puntos, equipos… Cuando llegan datos más nuevos a un móvil con cambios propios (al abrirlo
+ * o al publicar), se juntan: lo de la web se coge de los nuevos y lo demás se queda como está en el móvil.
+ * Si algo de la web se cambió en el móvil y en los datos nuevos sigue como estaba, se queda lo del móvil: p. ej. el
+ * resultado puesto a mano el domingo, hasta que la web publique el suyo (lunes o martes), que es el que vale. */
+const DATOS_WEB = { horario: ["fecha", "fechaReprogramada"], campo: ["campo"], resultado: ["estado", "golesLocal", "golesVisitante", "noPresentado"] };
+const huellaWeb = (p, k) => JSON.stringify(DATOS_WEB[k].map(c => p[c] === undefined ? null : p[c]));
+/** Lo de la web de cada partido de la liga de Gayolas, tal como estaba en los datos de los que parte el móvil. */
+const webDePartidos = partidos => Object.fromEntries(partidos.map(p => [p.id, Object.fromEntries(Object.keys(DATOS_WEB).map(k => [k, huellaWeb(p, k)]))]));
+const conResultado = p => p.estado === "jugado" || p.estado === "incomparecencia";
+/** Junta los datos de este móvil con otros más nuevos (los del archivo o los de GitHub). baseWeb: lo de la web de los
+ *  datos de los que partía el móvil; si no se tiene (móviles de antes), un resultado puesto aquí se queda solo mientras
+ *  los nuevos no traigan ninguno. Devuelve { datos, partidos: cuántos partidos se han puesto al día }. */
+function juntarConNuevos(locales, nuevos, baseWeb) {
+  const r = clonar(locales);
+  const porId = new Map(r.partidos.map(p => [p.id, p]));
+  let n = 0;
+  nuevos.partidos.forEach(a => {
+    const l = porId.get(a.id);
+    if (!l) return;
+    const b = baseWeb && baseWeb[a.id];
+    let cambia = false;
+    Object.keys(DATOS_WEB).forEach(k => {
+      const ha = huellaWeb(a, k);
+      if (ha === huellaWeb(l, k)) return;
+      const soloEnEsteMovil = b ? b[k] === ha : k === "resultado" && conResultado(l) && !conResultado(a);
+      if (soloEnEsteMovil) return;
+      DATOS_WEB[k].forEach(c => { l[c] = a[c] === undefined ? null : a[c]; });
+      cambia = true;
+    });
+    if (cambia) n++;
+  });
+  // Campos nuevos y otros grupos que llegan de una fuente (origen) más nuevos, como al cargar
+  nuevos.campos.forEach(c => { if (!r.campos.some(x => x.nombre.toLocaleLowerCase("es") === c.nombre.toLocaleLowerCase("es"))) r.campos.push(clonar(c)); });
+  nuevos.grupos.forEach(g => {
+    const k = r.grupos.findIndex(x => x.id === g.id);
+    if (k < 0) r.grupos.push(clonar(g));
+    else if (g.origen && (r.grupos[k].origen !== g.origen || (g.actualizado && !(r.grupos[k].actualizado >= g.actualizado)))) r.grupos[k] = clonar(g);
+  });
+  r.actualizado = nuevos.actualizado || r.actualizado;
+  return { datos: r, partidos: n };
+}
+const sinFecha = d => JSON.stringify({ ...d, actualizado: null });
+const textoAlDia = n => `${n === 1 ? "1 partido puesto" : `${n} partidos puestos`} al día con la web; lo tuyo se mantiene`;
+
 /**
- * CARGA. En localStorage se guarda { base, cambios, datos }:
+ * CARGA. En localStorage se guarda { base, cambios, baseWeb, datos }:
  *  - base: fecha («actualizado») de los datos de archivo de los que parten los de este móvil;
- *  - cambios: si se han tocado datos en este móvil desde entonces.
+ *  - cambios: si se han tocado datos en este móvil desde entonces;
+ *  - baseWeb: lo de la web de cada partido en esos datos (webDePartidos), para juntar sin perder nada.
  * Si se abre un app.html con datos más nuevos que la base: sin cambios propios se cargan
- * directamente; con cambios propios se pregunta al arrancar (archivoPendiente).
+ * directamente; con cambios propios se juntan con los del móvil (juntarConNuevos).
  */
-let almacen = { base: FECHA_ARCHIVO, cambios: false };
-let archivoPendiente = false;
+let almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: null };
 let avisoInicial = "";
 let datos = (function cargarDatos() {
-  let guardado = null, base = null, cambios = true;
+  let guardado = null, base = null, cambios = true, baseWeb = null;
   try {
     const s = localStorage.getItem(CLAVE_STORAGE);
     if (s) {
       const g = JSON.parse(s);
-      if (g && g.datos) { guardado = normalizarDatos(g.datos); base = g.base || null; cambios = g.cambios !== false; }
+      if (g && g.datos) {
+        guardado = normalizarDatos(g.datos); base = g.base || null; cambios = g.cambios !== false;
+        baseWeb = g.baseWeb && typeof g.baseWeb === "object" ? g.baseWeb : null;
+      }
       else { guardado = normalizarDatos(g); base = guardado.actualizado; }   // formato antiguo (solo datos)
     }
   } catch (e) { guardado = null; /* sin almacenamiento o datos dañados: se usan los del archivo */ }
-  if (!guardado) {
-    // Primera vez en este navegador: se guarda ya la fecha de estos datos, para que abrir después
-    // un archivo más antiguo no sustituya a los más nuevos.
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: FECHA_ARCHIVO, cambios: false, datos: datosDelArchivo() })); } catch (e) { /* sin almacenamiento */ }
-    return datosDelArchivo();
-  }
+  const deArchivo = aviso => {
+    const d = datosDelArchivo();
+    almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(d.partidos) };
+    avisoInicial = aviso;
+    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: d })); } catch (e) { /* sin almacenamiento o se reintenta al guardar */ }
+    return d;
+  };
+  // Primera vez en este navegador: se guarda ya la fecha de estos datos, para que abrir después
+  // un archivo más antiguo no sustituya a los más nuevos.
+  if (!guardado) return deArchivo("");
   const archivoMasNuevo = !!FECHA_ARCHIVO && (!base || FECHA_ARCHIVO > base);
-  if (archivoMasNuevo && !cambios) {
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    avisoInicial = "Datos actualizados con los de este archivo";
-    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: FECHA_ARCHIVO, cambios: false, datos: datosDelArchivo() })); } catch (e) { /* se reintenta al guardar */ }
-    return datosDelArchivo();
+  if (archivoMasNuevo && !cambios) return deArchivo("Datos actualizados con los de este archivo");
+  if (archivoMasNuevo) {
+    // Con cambios propios: resultados, horarios y campos del archivo; lo demás (lo de Gayolas), del móvil
+    const archivo = datosDelArchivo();
+    const j = juntarConNuevos(guardado, archivo, baseWeb);
+    almacen = { base: FECHA_ARCHIVO, cambios: sinFecha(j.datos) !== sinFecha(archivo), baseWeb: webDePartidos(archivo.partidos) };
+    if (j.partidos) avisoInicial = textoAlDia(j.partidos);
+    try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: j.datos })); } catch (e) { /* se reintenta al guardar */ }
+    return j.datos;
   }
-  almacen = { base, cambios };
-  archivoPendiente = archivoMasNuevo;
+  almacen = { base, cambios, baseWeb };
   return guardado;
 })();
 let calc = null;                // resultados derivados (clasificación, eliminaciones, jornadas…)
@@ -13086,7 +13142,7 @@ let avisoGuardadoMostrado = false;
 function guardar(sinCambios) {
   clearTimeout(temporizadorGuardado); temporizadorGuardado = null;
   if (!sinCambios) almacen.cambios = true;
-  try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: almacen.base, cambios: almacen.cambios, datos })); return true; }
+  try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: almacen.base, cambios: almacen.cambios, baseWeb: almacen.baseWeb || null, datos })); return true; }
   catch (e) {
     if (!avisoGuardadoMostrado) { avisoGuardadoMostrado = true; avisar("No se han podido guardar los datos en este dispositivo"); }
     return false;
@@ -14666,7 +14722,7 @@ function abrirCompartirApp() {
   const compartir = puedeCompartirArchivo(NOMBRE_ARCHIVO_APP, "text/html");
   const hecho = (fecha, msg) => {
     datos.actualizado = fecha;
-    almacen = { base: fecha, cambios: false };   // este móvil queda igual que el archivo generado
+    almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que el archivo generado
     guardar(true);
     cerrarTodo(() => avisar(msg));
   };
@@ -14715,24 +14771,6 @@ function abrirCompartirApp() {
       },
     },
   });
-}
-
-/** Al abrir un archivo con datos más nuevos que los de este móvil, que tenía cambios propios. */
-async function preguntarDatosDelArchivo() {
-  const ok = await confirmar({
-    titulo: "Este archivo trae datos nuevos",
-    texto: `Tiene datos actualizados el ${fmtInstante(FECHA_ARCHIVO)}, más recientes que los de este móvil, pero aquí hay cambios que no están en el archivo. Si cargas los del archivo, esos cambios se perderán.`,
-    ok: "Cargar los del archivo", cancelar: "Mantener los míos",
-  });
-  if (ok) {
-    datos = datosDelArchivo();
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    ui.fichaId = null;
-    aplicarCambios("Datos del archivo cargados", true).forEach(avisar);
-  } else {
-    almacen.base = FECHA_ARCHIVO;   // no se vuelve a preguntar por este archivo
-    guardar(true);
-  }
 }
 
 function confirmar({ titulo, texto, ok = "Aceptar", cancelar = "Cancelar", peligro = false }) {
@@ -14841,7 +14879,7 @@ async function importarTexto(texto) {
   if (!ok) return;
   datos = nuevos;
   // Lo importado pasa a ser la base de este móvil: un archivo posterior lo sustituirá sin preguntar.
-  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: false };
+  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: false, baseWeb: webDePartidos(nuevos.partidos) };
   ui.fichaId = null;
   const mensajes = aplicarCambios("Datos importados", true);
   cerrarTodo(() => mensajes.forEach(avisar));
@@ -14851,7 +14889,7 @@ async function restablecer() {
   const ok = await confirmar({ titulo: "Restablecer datos originales", texto: "Se borrarán los resultados, fichas, jugadores y ajustes guardados en este móvil y se volverá a los datos que trae este archivo. No se puede deshacer.", ok: "Restablecer", peligro: true });
   if (!ok) return;
   datos = datosDelArchivo();
-  almacen = { base: FECHA_ARCHIVO, cambios: false };
+  almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(datos.partidos) };
   ui.fichaId = null;
   const mensajes = aplicarCambios("Datos originales restablecidos", true);
   cerrarTodo(() => mensajes.forEach(avisar));
@@ -15434,6 +15472,17 @@ async function errorGithub(r) {
   return `GitHub ha respondido con un error (${r.status})${m ? `: ${m}` : ""}.`;
 }
 
+/** Datos de un app.html (su bloque DATOS_INICIALES), ya normalizados; null si no se pueden leer. */
+function datosDeHtml(texto) {
+  try {
+    const ini = "/* @@DATOS_INICIALES_" + "INICIO@@ */", fin = "/* @@DATOS_INICIALES_" + "FIN@@ */";
+    const a = texto.indexOf(ini), b = a < 0 ? -1 : texto.indexOf(fin, a);
+    if (b < 0) return null;
+    const bloque = texto.slice(a + ini.length, b);
+    return normalizarDatos(JSON.parse(bloque.slice(bloque.indexOf("{"), bloque.lastIndexOf("}") + 1)));
+  } catch (e) { return null; }
+}
+
 /** Fecha de los datos y versión de la app que hay ahora en GitHub (para no pisar nada más nuevo). */
 function infoDeHtml(texto) {
   const i = texto.indexOf("const DATOS_INICIALES");
@@ -15449,7 +15498,7 @@ function abrirPublicarGithub() {
   const st = { editar: !g, borrador: { ...(g || def), token: "" }, error: "", ocupado: false, aviso: null };
   const marcarPublicado = fecha => {
     datos.actualizado = fecha;
-    almacen = { base: fecha, cambios: false };   // este móvil queda igual que lo publicado
+    almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que lo publicado
     guardar(true);
   };
   const publicar = async (forzar) => {
@@ -15458,19 +15507,28 @@ function abrirPublicarGithub() {
     try {
       // 1. Lo que hay ahora en GitHub: su identificador (sha) y su contenido
       const meta = await pedirGithub(g);
-      let sha = null, remoto = null;
+      let sha = null, remoto = null, texto = "";
       if (meta.status === 200) {
         sha = (await meta.json()).sha;
         const raw = await pedirGithub(g, {}, "application/vnd.github.raw+json");
-        if (raw.ok) remoto = infoDeHtml(await raw.text());
+        if (raw.ok) { texto = await raw.text(); remoto = infoDeHtml(texto); }
       } else if (meta.status !== 404) throw new Error(await errorGithub(meta));
       // 2. No pisar una app más nueva (cambios de diseño) ni datos publicados después de los de este móvil
       if (remoto && remoto.version && VERSION_APP && remoto.version > VERSION_APP) {
         st.aviso = { tipo: "version" }; return;
       }
       const base = Date.parse(almacen.base || ""), remota = Date.parse((remoto && remoto.actualizado) || "");
+      let alDia = 0;
       if (!forzar && Number.isFinite(remota) && (!Number.isFinite(base) || remota > base + 1000)) {
-        st.aviso = { tipo: "datos", fecha: remoto.actualizado }; return;
+        // En GitHub hay datos más nuevos (p. ej. de la actualización automática): se juntan con los de este móvil
+        // (resultados, horarios y campos de GitHub; lo de Gayolas, de aquí) y se publica todo junto
+        const nuevos = datosDeHtml(texto);
+        if (!nuevos) { st.aviso = { tipo: "datos", fecha: remoto.actualizado }; return; }
+        const j = juntarConNuevos(datos, nuevos, almacen.baseWeb);
+        datos = j.datos;
+        almacen = { base: remoto.actualizado, cambios: true, baseWeb: webDePartidos(nuevos.partidos) };
+        alDia = j.partidos;
+        aplicarCambios("", true);
       }
       // 3. Subir el app.html nuevo
       const fecha = new Date().toISOString();
@@ -15481,7 +15539,7 @@ function abrirPublicarGithub() {
       if (!r.ok) throw new Error(await errorGithub(r));
       marcarPublicado(fecha);
       st.cerrado = true;
-      cerrarTodo(() => avisar("Publicado en GitHub. La web se actualiza en 1 o 2 minutos"));
+      cerrarTodo(() => avisar(`Publicado en GitHub${alDia ? `, con ${alDia === 1 ? "1 partido puesto" : `${alDia} partidos puestos`} al día con la web` : ""}. La web se actualiza en 1 o 2 minutos`));
     } catch (e) {
       st.error = e && e.message ? e.message : "No se ha podido publicar.";
     } finally {
@@ -15846,17 +15904,17 @@ const MANUAL = [
       <tr><td>Importar datos</td><td>Desde un archivo .json o pegando los datos copiados</td><td>Sí</td></tr>
       <tr><td>Restablecer datos originales</td><td>Borra lo guardado en el móvil y vuelve a los datos del archivo</td><td>Sí</td></tr></tbody></table>`],
   ["Cómo se actualizan los datos", `
-    <p>Cada móvil guarda sus datos, y la versión común está publicada en GitHub: al abrir la app, si la publicada es más nueva, se carga sola. Si el móvil tiene cambios propios sin publicar, la app pregunta antes de sustituirlos.</p>
+    <p>Cada móvil guarda sus datos, y la versión común está publicada en GitHub: al abrir la app, si la publicada es más nueva, se carga sola. Si el móvil tiene cambios propios sin publicar, se juntan sin perder nada: los resultados, horarios y campos se cogen de la publicada (vienen de la web) y lo demás (goles, asistencias y convocatorias de Gayolas, jugadores…) se queda como está en el móvil. Un resultado puesto a mano se mantiene hasta que la web del Ayuntamiento publique el suyo, que es el que vale.</p>
     <p><b>Liga municipal (Gayolas y los otros grupos).</b> Se actualiza sola desde la web de Deportes del Ayuntamiento, con otra tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la web del Ayuntamiento</th></tr></thead><tbody>
       <tr><td>Todos los días</td><td>Cada hora, de 6:00 a 23:59</td></tr></tbody></table>
-    <p>Cada vez compara resultados, fechas y horas, campos, aplazados, incomparecencias y descansos, y solo guarda algo si ha cambiado. Lo propio de Gayolas (goles, asistencias, convocatorias, cañas, crónicas…) no lo toca. Si cambia la liga de Gayolas, los móviles la cogen al abrir la app; el que tenga cambios propios sin publicar pregunta antes. Los otros grupos se cogen siempre. Si hace falta, se puede seguir haciendo a mano en modo edición: Ajustes › Actualizar desde la web con la página de encuentros guardada, o los resultados en Partidos › Liga, y después Ajustes › Publicar en GitHub.</p>
+    <p>Cada vez compara resultados, fechas y horas, campos, aplazados, incomparecencias y descansos, y solo guarda algo si ha cambiado. Lo propio de Gayolas (goles, asistencias, convocatorias, cañas, crónicas…) no lo toca. Los móviles lo cogen al abrir la app, también el que tenga cambios propios sin publicar (se juntan, como se explica arriba). Si hace falta, se puede seguir haciendo a mano en modo edición: Ajustes › Actualizar desde la web con la página de encuentros guardada, o los resultados en Partidos › Liga, y después Ajustes › Publicar en GitHub.</p>
     <p><b>Federación.</b> Se actualiza sola desde la web de la Real Federación de Fútbol de Madrid, con una tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la federación</th></tr></thead><tbody>
       <tr><td>Días con algún partido de la Federación con hora</td><td>Cada 10 minutos, de 9:00 a 23:59</td></tr>
       <tr><td>Resto de días</td><td>Cada hora, de 7:00 a 23:00</td></tr></tbody></table>
     <p>Cada vez compara, partido a partido, el día y la hora, el pabellón y el resultado, y baja el acta de los partidos ya jugados que aún no tenía. Si algo ha cambiado, lo guarda y la web se vuelve a publicar en unos minutos. Si no, no hace nada. Los móviles cogen la Federación nueva al abrir la app, aunque tengan cambios propios en lo demás. Lo que se cambie a mano en la Federación se sustituye por lo que diga la federación.</p>
-    <p><b>Publicar en GitHub.</b> La primera vez pide un token de GitHub, que se guarda solo en ese móvil. Si en GitHub hay datos más nuevos que los del móvil, la app avisa antes de sustituirlos.</p>`],
+    <p><b>Publicar en GitHub.</b> La primera vez pide un token de GitHub, que se guarda solo en ese móvil. Si en GitHub hay datos más nuevos que los del móvil (por ejemplo, de la actualización automática), se juntan con los del móvil antes de publicar, igual que al abrir la app.</p>`],
   ["Problemas habituales", `
     <table><thead><tr><th>Problema</th><th>Solución</th></tr></thead><tbody>
       <tr><td>En Android no aparece Instalar aplicación</td><td>Comprueba que estás en Chrome y no dentro de WhatsApp. Recarga la página, espera unos segundos y vuelve a abrir el menú ⋮</td></tr>
@@ -16757,7 +16815,6 @@ window.addEventListener("pagehide", () => { if (temporizadorGuardado) guardar(tr
     render();
     setInterval(refrescarSiCambia, 60000);
     if (avisoInicial) avisar(avisoInicial);
-    if (archivoPendiente) setTimeout(preguntarDatosDelArchivo, 300);
   } catch (e) {
     // Si algo falla al arrancar, se explica en pantalla en lugar de dejarla en blanco.
     $("#vista").innerHTML = `<section class="card sec sin-js"><h2 class="sec__title">${ic("warn")} La app no ha podido arrancar en este visor</h2>

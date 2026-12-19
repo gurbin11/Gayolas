@@ -274,7 +274,7 @@ function abrirCompartirApp() {
   const compartir = puedeCompartirArchivo(NOMBRE_ARCHIVO_APP, "text/html");
   const hecho = (fecha, msg) => {
     datos.actualizado = fecha;
-    almacen = { base: fecha, cambios: false };   // este móvil queda igual que el archivo generado
+    almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que el archivo generado
     guardar(true);
     cerrarTodo(() => avisar(msg));
   };
@@ -323,24 +323,6 @@ function abrirCompartirApp() {
       },
     },
   });
-}
-
-/** Al abrir un archivo con datos más nuevos que los de este móvil, que tenía cambios propios. */
-async function preguntarDatosDelArchivo() {
-  const ok = await confirmar({
-    titulo: "Este archivo trae datos nuevos",
-    texto: `Tiene datos actualizados el ${fmtInstante(FECHA_ARCHIVO)}, más recientes que los de este móvil, pero aquí hay cambios que no están en el archivo. Si cargas los del archivo, esos cambios se perderán.`,
-    ok: "Cargar los del archivo", cancelar: "Mantener los míos",
-  });
-  if (ok) {
-    datos = datosDelArchivo();
-    almacen = { base: FECHA_ARCHIVO, cambios: false };
-    ui.fichaId = null;
-    aplicarCambios("Datos del archivo cargados", true).forEach(avisar);
-  } else {
-    almacen.base = FECHA_ARCHIVO;   // no se vuelve a preguntar por este archivo
-    guardar(true);
-  }
 }
 
 function confirmar({ titulo, texto, ok = "Aceptar", cancelar = "Cancelar", peligro = false }) {
@@ -449,7 +431,7 @@ async function importarTexto(texto) {
   if (!ok) return;
   datos = nuevos;
   // Lo importado pasa a ser la base de este móvil: un archivo posterior lo sustituirá sin preguntar.
-  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: false };
+  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: false, baseWeb: webDePartidos(nuevos.partidos) };
   ui.fichaId = null;
   const mensajes = aplicarCambios("Datos importados", true);
   cerrarTodo(() => mensajes.forEach(avisar));
@@ -459,7 +441,7 @@ async function restablecer() {
   const ok = await confirmar({ titulo: "Restablecer datos originales", texto: "Se borrarán los resultados, fichas, jugadores y ajustes guardados en este móvil y se volverá a los datos que trae este archivo. No se puede deshacer.", ok: "Restablecer", peligro: true });
   if (!ok) return;
   datos = datosDelArchivo();
-  almacen = { base: FECHA_ARCHIVO, cambios: false };
+  almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(datos.partidos) };
   ui.fichaId = null;
   const mensajes = aplicarCambios("Datos originales restablecidos", true);
   cerrarTodo(() => mensajes.forEach(avisar));

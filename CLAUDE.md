@@ -70,11 +70,19 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 - `actualizado` (arriba del todo): fecha de los datos del archivo.
 
 ### Cómo cogen los móviles los datos nuevos (importante para cualquier actualización automática)
-- **Liga principal:** cada móvil guarda `{ base, cambios, datos }` en localStorage. Si el `actualizado` del archivo es
-  más nuevo que su `base` y el móvil **no** tiene cambios propios, carga los del archivo sin preguntar. Si tiene
-  cambios propios (normalmente el del administrador), le pregunta al arrancar.
-- **Antes de subir datos a GitHub** desde la app (`06d_github.js`), se mira si el `actualizado` remoto es más nuevo
-  que la `base` del móvil y, si lo es, se avisa para no machacarlo.
+- **Liga principal:** cada móvil guarda `{ base, cambios, baseWeb, datos }` en localStorage. Si el `actualizado` del
+  archivo es más nuevo que su `base` y el móvil **no** tiene cambios propios, carga los del archivo sin preguntar. Si
+  tiene cambios propios (normalmente el del administrador), **se juntan** (`juntarConNuevos`, `05a_estado.js`):
+  - de cada partido, el horario (`fecha`, `fechaReprogramada`), el `campo` y el resultado (`estado`, goles,
+    `noPresentado`) vienen de la web: se cogen del archivo;
+  - lo demás (`detalleGayolas`, `jugadores`, `ajustesPuntos`, `equipos`…) se queda como está en el móvil;
+  - si algo de la web se cambió en el móvil y en el archivo sigue igual que en `baseWeb` (lo de la web de los datos
+    de los que partía el móvil), se queda lo del móvil: así el resultado puesto a mano el domingo aguanta hasta que
+    la web publique el suyo (lunes o martes), que es el que manda. Sin `baseWeb` (móviles de antes), un resultado
+    del móvil se queda solo mientras el archivo no traiga ninguno.
+- **Antes de subir datos a GitHub** desde la app (`06d_github.js`), si el `actualizado` remoto es más nuevo que la
+  `base` del móvil, se bajan esos datos, se juntan igual y se publica todo junto. Solo si no se pueden leer se avisa
+  para no machacarlos.
 - **Grupos con `origen`:** se sustituyen en el móvil cuando el `actualizado` del archivo es más nuevo, aunque el móvil
   tenga cambios. Así se reparte ya la Federación.
 
@@ -143,7 +151,8 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 
 ## 7. Pruebas
 `fuente/pruebas/t*.py` (Playwright para Python con Chrome en `/usr/bin/google-chrome`). `t38.py` y `t39.py` prueban el
-actualizador de la liga municipal (`t39.py` imita la web y no necesita el servidor). Las demás (y `t38.py`) esperan:
+actualizador de la liga municipal (`t39.py` imita la web y no necesita el servidor). `t40.py` prueba cómo se juntan
+los datos nuevos con los cambios propios del móvil. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

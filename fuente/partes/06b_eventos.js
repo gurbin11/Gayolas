@@ -691,7 +691,6 @@ window.addEventListener("pagehide", () => { if (temporizadorGuardado) guardar(tr
     render();
     setInterval(refrescarSiCambia, 60000);
     if (avisoInicial) avisar(avisoInicial);
-    if (archivoPendiente) setTimeout(preguntarDatosDelArchivo, 300);
   } catch (e) {
     // Si algo falla al arrancar, se explica en pantalla en lugar de dejarla en blanco.
     $("#vista").innerHTML = `<section class="card sec sin-js"><h2 class="sec__title">${ic("warn")} La app no ha podido arrancar en este visor</h2>
