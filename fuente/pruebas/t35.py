@@ -1,0 +1,107 @@
+# Tocar un equipo en cualquier sitio: su ficha (encima, con atrás); «Partidos» lleva a Partidos › Liga filtrada por él
+from playwright.sync_api import sync_playwright
+import datetime
+res={'ok':0,'fail':0}
+def ok(c,m):
+    res['ok' if c else 'fail']+=1; print(('OK  ' if c else 'FAIL'), m)
+P={'x':14,'y':10}
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':360,'height':740}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    ctx.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=503, body=''))
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-18T17:20:00+01:00'))
+    ev=pg.evaluate; W=lambda t=350: pg.wait_for_timeout(t)
+    fichas=lambda: ev("overlays.filter(o=>o.fichaDe).map(o=>o.fichaDe)")
+    top=lambda: '.ov:last-of-type'
+    pg.goto('http://127.0.0.1:8765/Gayolas/app.html'); W(900)
+    # 1) Jornada → equipo: ficha encima
+    pg.click('.nav-btn[data-tab="partidos"]'); W()
+    pg.click('.cal__d.cal--prox'); W(500)
+    ok(pg.locator('.ov .match .eq-link').count()>=8, 'jornada: los nombres se pueden tocar')
+    pg.click('.ov .eq-link[data-e="basi"]'); W(800)
+    ok(ev("overlays.length")==2 and fichas()==['basi'] and ev("ui.subPartidos")=='calendario', 'jornada → ficha de Basi encima (sin cambiar de pestaña)')
+    t=pg.inner_text('.ov--ficha .ov__title'); cab=pg.inner_text('.ov--ficha .ficha__cab').replace('\n',' '); print(t, '|', cab)
+    ok(t=='Basi' and 'de 10' in cab and 'Pts' in cab and 'Goles' in cab, 'ficha: nombre, puesto y números')
+    ok(pg.locator('.ov--ficha .vu-pag').count()==2 and pg.locator('.ov--ficha .vfila').count()==18, 'ficha: primera y segunda vuelta')
+    cols=ev("['V','E','D'].map(r=>getComputedStyle(document.querySelector('.ov--ficha .ficha__dato--'+r)).backgroundColor)"); print(cols)
+    ok(len(set(cols))==3 and 'rgba(0, 0, 0, 0)' not in cols, 'ficha: victorias, empates y derrotas en colores')
+    ok(pg.locator('.ov--ficha .ov__foot [data-action="ir-inicio"]').count()==1, 'ficha: abajo, la casa para ir a Inicio')
+    ok(ev("(()=>{const c=document.querySelector('.ov--ficha .ov__body');return c.scrollHeight<=c.clientHeight})()"), 'ficha: cabe sin scroll')
+    ok(pg.get_attribute('.ov--ficha [data-action="vuelta"][data-v="1"]','aria-pressed')=='true', 'ficha: se abre en la vuelta del próximo partido')
+    pg.click('.ov--ficha [data-action="vuelta"][data-v="2"]'); W(800)
+    x=ev("(()=>{const p=document.querySelector('.ov--ficha .vueltas__pista');return [p.scrollLeft, posVuelta(p,2)]})()")
+    ok(abs(x[0]-x[1])<2, 'ficha: botón 2ª vuelta')
+    # 2) Dentro de la ficha: abrir un partido (sobre la fila) y atrás
+    pg.click('.ov--ficha [data-action="vuelta"][data-v="1"]'); W(700)
+    pg.click('.ov--ficha .vfila__abrir >> nth=0', position=P); W(600)
+    ok(ev("overlays.length")==3, 'ficha: tocar una fila abre el partido encima')
+    pg.go_back(); W(600); ok(ev("overlays.length")==2 and fichas()==['basi'], 'atrás: vuelve a la ficha')
+    # 3) Rival dentro de la ficha → otra ficha encima; atrás de una en una
+    pg.click('.ov--ficha .vfila .eq-link[data-e="gay"]'); W(800)
+    ok(fichas()==['basi','gay'] and pg.locator('.ov--ficha .ficha__esc').count()==1, 'rival (Gayolas) → su ficha encima, con escudo')
+    # Gayolas en su ficha: la convocatoria del próximo partido
+    pg.click('.ov--ficha:last-of-type .vfila--prox .vfila__abrir', position=P); W(600)
+    ok('onvocatoria' in pg.inner_text('.ov:last-of-type'), 'ficha de Gayolas: próximo partido → convocatoria')
+    # Desde la convocatoria, Basi otra vez: se vuelve a su ficha (no se apila otra)
+    ev("abrirFichaEquipo('basi')"); W(900)
+    ok(fichas()==['basi'] and ev("overlays.length")==2, 'el mismo equipo otra vez: se vuelve a su ficha')
+    pg.go_back(); W(600); ok(ev("overlays.length")==1, 'atrás: la jornada')
+    pg.go_back(); W(600); ok(ev("overlays.length")==0 and ev("ui.subPartidos")=='calendario', 'atrás: el calendario, como estaba')
+    # La casa: con varias pantallas encadenadas, cierra todo y va a Inicio
+    pg.click('.cal__d.cal--prox'); W(500); pg.click('.ov .eq-link[data-e="basi"]'); W(800)
+    pg.click('.ov--ficha .vfila .eq-link[data-e="gay"]'); W(800)
+    pg.click('.ov--ficha:last-of-type .vfila .eq-link >> nth=0'); W(800)
+    ok(ev("overlays.length")==4, 'cuatro pantallas encadenadas')
+    pg.click('.ov--ficha:last-of-type [data-action="ir-inicio"]'); W(1200)
+    ok(ev("overlays.length")==0 and ev("ui.tab")=='inicio' and pg.locator('.home-prox').count()==1, 'casa: cierra todo y va a Inicio')
+    pg.click('.nav-btn[data-tab="partidos"]'); W()
+    # 4) «Partidos» desde la ficha: Partidos › Liga filtrada; atrás vuelve a donde se estaba
+    pg.click('.cal__d.cal--prox'); W(500); pg.click('.ov .eq-link[data-e="q107"]'); W(800)
+    pg.click('.ov--ficha [data-action="ficha-partidos"]'); W(1000)
+    ok(ev("overlays.length")==0 and ev("ui.tab")=='partidos' and ev("ui.subPartidos")=='liga' and ev("ui.filtroLiga.e")==['q107'] and pg.locator('#vista .vueltas').count()==1, 'Partidos: la liga filtrada por Q-107, con sus filtros')
+    ok(pg.is_visible('#btn-atras'), 'con ← para volver')
+    pg.click('#btn-atras'); W(800)
+    ok(ev("ui.subPartidos")=='calendario' and ev("ui.filtroLiga.e")==[], 'atrás: el calendario')
+    # 5) Partidos › Liga con el escudo: el rival abre su ficha (sin cambiar el filtro)
+    pg.click('[data-action="sub-partidos"][data-v="liga"]'); W(); pg.click('.liga-gay-btn'); W(500)
+    pg.click('#vuelta-1 .vfila .eq-link >> nth=0'); W(800)
+    ok(len(fichas())==1 and ev("ui.filtroLiga.gay")==True, 'vueltas de la pestaña: el rival abre su ficha')
+    pg.go_back(); W(600)
+    # 6) Clasificación → ficha
+    pg.click('.nav-btn[data-tab="clasificacion"]'); W()
+    pg.click('.standings tbody tr:has-text("Panthers") .eq-btn'); W(700)
+    ok(fichas()==['pan'] or len(fichas())==1, 'clasificación → ficha'); ok(ev("ui.tab")=='clasificacion', 'sin salir de la clasificación')
+    pg.go_back(); W(600)
+    # 7) Convocatoria: Chamberí → su ficha (Federación), con «Partidos» lleva a la Federación
+    prox=ev("proximoGay().id"); ev(f"abrirConvocatoria('{prox}')"); W(500)
+    pg.click('.ov .dest-prox .eq-link >> nth=0'); W(900)
+    ok(fichas()==['fed09'] and 'Federación' in pg.inner_text('.ov--ficha .ficha__liga') and pg.locator('.ov--ficha .vfila').count()==30, 'Chamberí: su ficha de la Federación (30 partidos)')
+    ok(ev("(()=>{const c=document.querySelector('.ov--ficha .ov__body');return c.scrollHeight<=c.clientHeight})()"), 'ficha de la Federación: cabe sin scroll')
+    pg.click('.ov--ficha [data-action="ficha-partidos"]'); W(1000)
+    ok(ev("ui.ctx")=='fed' and ev("ui.filtroFed.gay")==True and ev("overlays.length")==0, '«Partidos»: la Federación con el escudo de Chamberí')
+    pg.click('#btn-atras'); W(800); ok(ev("ui.ctx")=='mun' and ev("ui.tab")=='clasificacion', 'atrás: la liga municipal, en la clasificación')
+    # 8) Acta (Federación) → equipo de la alineación
+    pg.click('.ctx-seg__btn[data-v="fed"]'); W(500); ev("abrirActa('fed_j12p7')"); W(1200)
+    pg.click('.ov .acta-col h4 .eq-link >> nth=1'); W(900)
+    ok(len(fichas())==1 and ev("overlays.length")==2, 'acta → ficha encima')
+    pg.go_back(); W(500); pg.go_back(); W(500)
+    # 9) Vista cruzada → ficha
+    pg.click('.nav-btn[data-tab="partidos"]'); W(); pg.click('[data-action="sub-partidos"][data-v="cruzada"]'); W(500)
+    pg.click('.xr-btn >> nth=2'); W(800); ok(len(fichas())==1 and ev("ui.subPartidos")=='cruzada', 'vista cruzada → ficha')
+    pg.go_back(); W(500)
+    # 10) Otros grupos: descanso → ficha; «Partidos» → Otros grupos › Partidos
+    ev("cambiarContexto('mun')"); W(500); pg.click('.nav-btn[data-tab="grupos"]'); W(400)
+    ev("ui.grupo='dm2'; render()"); W(300)
+    jd=ev("Object.keys(grupoPorId('dm2').descansos)[0]"); ev(f"abrirJornada({jd}, {{grupo:'dm2'}})"); W(500)
+    pg.click('.ov .descansa .eq-link'); W(900)
+    ok(len(fichas())==1 and pg.locator('.ov--ficha .vfila--desc').count()>=1, 'otro grupo: ficha con sus descansos')
+    pg.click('.ov--ficha [data-action="ficha-partidos"]'); W(1000)
+    ok(ev("ui.tab")=='grupos' and ev("ui.subGrupo")=='partidos' and len(ev("ui.filtroGrupo.e"))==1 and ev("overlays.length")==0, '«Partidos»: Otros grupos › Partidos filtrado')
+    ok(ev("document.documentElement.scrollWidth")<=360, 'sin desbordar a lo ancho')
+    # Pantalla baja
+    pg.set_viewport_size({'width':390,'height':664}); W(300)
+    ev("abrirFichaEquipo('fed09')"); W(900)
+    ok(ev("(()=>{const c=document.querySelector('.ov--ficha .ov__body');return c.scrollHeight<=c.clientHeight+1})()"), 'ficha de la Federación cabe en 390x664')
+    print(errs); ok(not errs, 'sin errores')
+    print(res)

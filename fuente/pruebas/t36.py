@@ -1,0 +1,61 @@
+# Nombres tocables con subrayado, nombres cortos, «cómo llegar» (mapa) y «añadir al calendario» (.ics)
+from playwright.sync_api import sync_playwright
+import datetime, re
+res={'ok':0,'fail':0}
+def ok(c,m):
+    res['ok' if c else 'fail']+=1; print(('OK  ' if c else 'FAIL'), m)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':360,'height':740}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
+    ctx.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=503, body=''))
+    ctx.route('https://www.google.com/**', lambda r: r.fulfill(status=200, body='mapa', content_type='text/html'))
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-19T00:30:00+01:00'))
+    ev=pg.evaluate; W=lambda t=350: pg.wait_for_timeout(t)
+    pg.goto('http://127.0.0.1:8765/Gayolas/app.html'); W(900)
+    # 2) subrayado de puntos
+    st=ev("(()=>{const s=getComputedStyle(document.querySelector('.home-clas .eq-btn'));return [s.textDecorationLine,s.textDecorationStyle]})()")
+    ok(st==['underline','dotted'], f'clasificación de Inicio: nombres con subrayado de puntos {st}')
+    # 5) Inicio: el pabellón abre el mapa y no el partido
+    href=pg.get_attribute('.home-prox .campo-link','href'); print(href)
+    ok(href.startswith('https://www.google.com/maps/search/?api=1&query=') and 'Santa%20Hortensia' in href, 'Inicio: el pabellón lleva al mapa con su dirección')
+    with ctx.expect_page() as nueva: pg.click('.home-prox .campo-link')
+    nueva.value.close(); W(300)
+    ok(ev("overlays.length")==0, 'tocar el pabellón no abre el partido')
+    pg.click('.home-prox__abrir', position={'x':40,'y':20}); W(600)
+    ok(ev("overlays.length")==1, 'el resto de la tarjeta sigue abriendo el partido'); ev('cerrarTodo()'); W(400)
+    q=ev("[direccionCampo('Torrejón de Ardoz - P.M. Joaquín Blume'), direccionCampo('S.S. Reyes - P.M. Valvanera'), direccionCampo('Col. Ntra. Sra. del Pilar'), direccionCampo('San Lorenzo de El Escorial - P.M. El Zaburdón Principal'), direccionCampo('Collado Villalba - Pab. Mpal. Enrique Blas Echevarría')]"); print(q)
+    ok(q==['Pabellón Municipal Joaquín Blume, Torrejón de Ardoz','Pabellón Municipal Valvanera, San Sebastián de los Reyes','Colegio Nuestra Señora del Pilar, Madrid','Pabellón Municipal El Zaburdón, San Lorenzo de El Escorial','Pabellón Municipal Enrique Blas Echevarría, Collado Villalba'], 'Federación: abreviaturas escritas enteras para el mapa')
+    ok(all(ev(f"!!DIRECCION_CAMPO[{repr(c['nombre'])}]") for c in ev("datos.campos")), 'todos los pabellones municipales tienen dirección')
+    # 6) Convocatoria: calendario
+    prox=ev("proximoGay().id"); ev(f"abrirConvocatoria('{prox}')"); W(600)
+    ok(pg.locator('.ov .ov-sub .campo-link').count()==1 and pg.locator('.ov .dest-prox .campo-link').count()==1, 'convocatoria: su pabellón y el de Chamberí llevan al mapa')
+    with pg.expect_download() as dl: pg.click('.ov [data-action="ics-partido"]')
+    d=dl.value; ics=open(d.path(),'rb').read().decode('utf-8'); print(d.suggested_filename)
+    ok(d.suggested_filename=='Gayolas J8 Q-107.ics', 'archivo .ics con nombre claro')
+    ok('DTSTART:20261220T120000Z' in ics and 'DTEND:20261220T130000Z' in ics, 'hora correcta (13:00 en Madrid = 12:00 UTC en invierno)')
+    ok('SUMMARY:Gayolas - Q-107 (J8)' in ics and 'LOCATION:IBM (Calle de Santa Hortensia\\, 34\\, Madrid)' in ics and 'TRIGGER:-PT2H' in ics, 'título, lugar con dirección y aviso 2 h antes')
+    ok('\r\n' in ics and all(len(l.encode())<=75 for l in ics.split('\r\n')), 'formato estándar: CRLF y líneas de 75 bytes como máximo')
+    ok('UID:gayolas-'+prox+'@gurbin11.github.io' in ics, 'identificador fijo (no duplica al volver a añadirlo)')
+    ev('cerrarTodo()'); W(400)
+    # Horario de verano: marzo, +2
+    t=ev("(()=>{const p={...partidoPorId(proximoGay().id), fecha:'2027-04-11T10:00', fechaReprogramada:null}; return icsPartido(p).match(/DTSTART:(\\w+)/)[1]})()"); print(t)
+    ok(t=='20270411T080000Z', 'horario de verano: 10:00 = 08:00 UTC')
+    # partido jugado: sin botón de calendario
+    pj=ev("partidosGay().find(p=>esPasado(situacion(p))).id"); ev(f"abrirConvocatoria('{pj}')"); W(500)
+    ok(pg.locator('.ov [data-action="ics-partido"]').count()==0, 'partido jugado: sin botón de calendario'); ev('cerrarTodo()'); W(400)
+    # 4) nombres cortos en las filas de vueltas (Federación)
+    ev("abrirFichaEquipo('fed09')"); W(900)
+    txt=ev("[...document.querySelectorAll('.ov--ficha .vfila .eq-link')].map(b=>b.textContent)"); print(txt[:12])
+    ok('C. Spínola' in txt and 'Fusión S. Fdo.' in txt and 'C. Torrejón B' in txt and 'S. L. Abantos' in txt, 'Federación: nombres cortos')
+    ok(ev("[...document.querySelectorAll('.ov--ficha .vfila .eq-link')].every(b=>{const r=document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().width<=b.clientWidth+0.5})"), 'ningún nombre cortado con «…» a 360 px')
+    al=ev("document.querySelector('.ov--ficha .vfila .eq-link[data-e=\"fed02\"]').getAttribute('aria-label')")
+    ok(al=='Ver los partidos de Cardenal Spínola Chamartín', 'el lector de pantalla dice el nombre entero')
+    ev('cerrarTodo()'); W(400)
+    ev("abrirFichaEquipo('gay')"); W(800)
+    ok(ev("[...document.querySelectorAll('.ov--ficha .vfila .eq-link')].every(b=>{const r=document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().width<=b.clientWidth+0.5})"), 'municipal: ningún nombre cortado')
+    # Acta de un partido por jugar: pabellón al mapa
+    ev('cerrarTodo()'); W(400); ev("abrirActa(proximoDestacado().id)"); W(1200)
+    ok(pg.locator('.ov .campo-link').count()>=1, 'acta: el pabellón lleva al mapa')
+    print(errs); ok(not errs, 'sin errores')
+    print(res)

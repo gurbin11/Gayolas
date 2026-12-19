@@ -1,0 +1,50 @@
+# Federación (RFFM, Grupo 4): jornadas en domingo; día, hora y campo de cada partido desde la RFFM
+from playwright.sync_api import sync_playwright
+res={'ok':0,'fail':0}
+def ok(c,m):
+    res['ok' if c else 'fail']+=1; print(('OK  ' if c else 'FAIL'), m)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':360,'height':740}, device_scale_factor=2, is_mobile=True, has_touch=True, timezone_id='Europe/Madrid')
+    ctx.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=503, body=''))
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+    ev=pg.evaluate; W=lambda t=300: pg.wait_for_timeout(t)
+    # 1) Móvil con la versión anterior (Grupo 4 sin horas), sin cambios propios: coge los datos nuevos
+    pg.goto('file:///home/claude/gayolas/app.html'); W(600)
+    ok(ev("grupoPorId('fed').subtitulo")=='Tercera División FS · Grupo 4', 'versión anterior: Grupo 4')
+    pg.goto('file:///home/claude/out/app.html'); W(700)
+    ok(ev("partidoPorId('fed_j13p1').fecha")=='2026-12-17T21:00', 'app nueva: día y hora de la RFFM (jue 17 · 21:00)')
+    ok(ev("partidoPorId('fed_j13p1').campo")=='P.M. Majalastablas Los Molinos', 'campo de la RFFM')
+    ok(ev("datos.grupos.length")==5 and ev("calcsGrupos.fed.jornadas.get(13).fecha")=='2026-12-20' and ev("calcsGrupos.fed.jornadas.get(1).fecha")=='2026-09-20', 'jornadas en domingo')
+    # 2) Vistas
+    ev("cambiarContexto('fed')"); W(400); pg.click('.nav-btn[data-tab="partidos"]'); W(400)
+    ok(ev("ui.subPartidos")=='calendario', 'Federación › Partidos se abre en Calendario')
+    pg.click('.nav-btn[data-tab="clasificacion"]'); W(300)
+    ok(pg.locator('.standings tbody tr').count()==16, 'clasificación de 16')
+    pg.click('.nav-btn[data-tab="partidos"]'); W(400)
+    cel=ev("[...document.querySelectorAll('.cal__mes')].find(m=>m.querySelector('.cal__mt').textContent==='Dic').innerText.replace(/\\n/g,' ')")
+    ok('20 J13' in cel, 'calendario: J13 el domingo 20')
+    (pg.click('.nav-btn[data-tab="partidos"]'), pg.wait_for_timeout(300), pg.click('[data-action="sub-partidos"][data-v="liga"]')); W(500)
+    j13=pg.inner_text('.liga-jor[data-j="13"]'); print(j13[:330].replace('\n',' | '))
+    ok('jue 17 dic' in j13 and '21:00' in j13 and 'sáb 19 dic' in j13 and 'por confirmar' not in j13, 'J13: cada partido con su día y hora')
+    pg.screenshot(path='shots/443_fed4_horas.png')
+    j14=pg.inner_text('.liga-jor[data-j="14"]'); print(j14[:200].replace('\n',' | '))
+    ok('Día y hora por confirmar' in j14 and 'dom 10 ene' in j14, 'J14: domingo 10 ene, día y hora por confirmar')
+    ev("document.querySelector('.liga-jor[data-j=\"14\"]').scrollIntoView()"); W(200); pg.screenshot(path='shots/444_fed4_j14.png')
+    # 3) Poner a mano día y hora a un partido sin confirmar
+    ev("activarModoEdicion('Elcapi'); render()"); W()
+    ev("abrirEditar('fed_j14p1')"); W(400)
+    ok(pg.locator('.ov input[data-k="fh"]').count()==1, 'editor: Día y hora del partido')
+    pg.fill('.ov input[data-k="fh"]', '2027-01-09T18:30'); pg.click('.ov [data-action="guardar"]'); W(500)
+    ok(ev("partidoPorId('fed_j14p1').fecha")=='2027-01-09T18:30' and ev("calcsGrupos.fed.jornadas.get(14).fecha")=='2027-01-10', 'guardado sábado 18:30; la jornada sigue en domingo')
+    ev("abrirEditar('fed_j14p1')"); W(300); pg.click('.ov [data-action="quitar-fh"]'); W(200); pg.click('.ov [data-action="guardar"]'); W(500)
+    ok(ev("partidoPorId('fed_j14p1').fecha")=='2027-01-10', 'quitar: vuelve a la fecha de la jornada')
+    ev("abrirJornada(13,{grupo:'fed'})"); W(400)
+    t=pg.inner_text('.ov'); ok('dom 20 dic' in t and 'jue 17 dic' in t, 'detalle de jornada'); ev('cerrarTodo()'); W(300)
+    # 4) Importar la página guardada de la RFFM: no toca días, horas ni campos
+    ev("abrirActualizarWeb()"); W(300)
+    pg.set_input_files('#input-web', '/home/claude/rffm/tercera4.mht'); W(1500)
+    t=pg.inner_text('.ov >> nth=-1'); print(t[:200].replace('\n',' | '))
+    ok(ev("document.querySelector('.ov select[data-k=liga]').value")=='fed' and 'Todo coincide' in t, 'importar RFFM: todo coincide')
+    ok(ev("partidoPorId('fed_j13p1').fecha")=='2026-12-17T21:00' and ev("partidoPorId('fed_j13p1').campo")!='', 'se conservan hora y campo')
+    print('ERRS', errs); print('RESULTADO', res); b.close()

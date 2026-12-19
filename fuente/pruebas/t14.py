@@ -1,0 +1,74 @@
+# Modo edición: por defecto solo consulta; se activa en Ajustes con la contraseña
+from playwright.sync_api import sync_playwright
+import datetime
+URL='file:///home/claude/work/gayolas.html'
+res={'ok':0,'fail':0}
+def ok(c,m):
+    res['ok' if c else 'fail']+=1; print(('OK  ' if c else 'FAIL'), m)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':360,'height':700}, device_scale_factor=2, is_mobile=True, has_touch=True, timezone_id='Europe/Madrid')
+    pg=ctx.new_page(); errs=[]
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and 'net::' not in m.text else None)
+    pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-08T12:00:00+01:00'))
+    pg.goto(URL); pg.wait_for_timeout(400)
+    ev=pg.evaluate; W=lambda t=300: pg.wait_for_timeout(t)
+    ok(ev('modoEdicion')==False and not pg.locator('.appbar__edicion').is_visible(), 'por defecto: solo consulta, sin indicador')
+    # Inicio: sin aviso de actualizar aunque falten resultados
+    ev("(()=>{const p=partidoPorId('j06p2'); p.estado='programado'; p.golesLocal=null; p.golesVisitante=null; recalcular(); render();})()"); W()
+    ok(pg.locator('div.home-alerta').count()==1 and 'Jornada 6 aún sin actualizar' in pg.inner_text('.home-alerta') and pg.locator('[data-action="actualizar-jornada"]').count()==0 and ev('document.documentElement.scrollHeight')<=700, 'Inicio: aviso de jornada sin actualizar para todos (sin botón de actualizar) y sin scroll')
+    pg.screenshot(path='shots/280_aviso_consulta.png')
+    # Jornada, Liga, detalle, convocatoria, jugadores
+    pg.click('.tira__j[data-j="5"]'); W(400); ok(pg.locator('.ov [data-action="jor-editar"]').count()==0, 'jornada: sin botón de editar'); ev('cerrarTodo()'); W(400)
+    pg.click('.nav-btn[data-tab="partidos"]'); pg.click('.tab[data-v="liga"]'); W(400)
+    ok(pg.locator('[data-action="liga-edicion"]').count()==0, 'Liga: sin editar resultados')
+    g5=ev("datos.partidos.find(p=>p.jornada===5&&esGay(p)).id"); g8=ev("datos.partidos.find(p=>p.jornada===8&&esGay(p)).id")
+    ev(f"abrirDetalleGay('{g5}')"); W(400); ok(pg.locator('.ov [data-action="det-editar"]').count()==0 and pg.locator('.ov [data-action="jornada"]').count()==1, 'detalle: sin Editar (sí «Ver jornada»)'); ev('cerrarTodo()'); W(400)
+    ev(f"abrirConvocatoria('{g8}')"); W(400); ok(pg.locator('.ov [data-action="conv-editar"]').count()==0 and pg.locator('.ov [data-action="conv-pedir-edicion"] use').get_attribute('href')=='#i-lock' and pg.locator('.ov [data-action="conv"]').count()==0 and pg.locator('.ov [data-action="copiar-conv"]').count()==1, 'convocatoria: Editar con candado (pide contraseña), sin edición directa'); ev('cerrarTodo()'); W(400)
+    pg.click('.nav-btn[data-tab="equipo"]'); pg.click('.tab[data-v="jugadores"]'); W(300)
+    ok(pg.locator('[data-action="jugador-nuevo"]').count()==0, 'jugadores: sin botón de añadir')
+    pg.click('.ptable tbody tr >> nth=0 >> .pj-nombre'); W(400)
+    ok(pg.locator('.ov [data-action="jugador-editar"]').count()==0 and pg.locator('.ov [data-action="conv"]').count()==0 and pg.locator('.ov .jp-fila--fut .chip').count()>0, 'ficha de jugador: sin editar y convocatoria solo de lectura')
+    ev('cerrarTodo()'); W(400)
+    # Red de seguridad
+    ev("document.body.insertAdjacentHTML('beforeend','<button id=\"falso\" data-action=\"equipos\">x</button>')"); ev("document.getElementById('falso').click()"); W(300)
+    ok(pg.locator('.ov').count()==0 and 'modo edición' in pg.inner_text('#snackbar'), 'acción de edición bloqueada sin modo edición')
+    # Ajustes
+    pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400)
+    acc=[x.get_attribute('data-action') for x in pg.locator('.ov .lista-acc > button').all()]
+    ok(acc==['manual','modo-edicion','exportar'], f'Ajustes solo consulta: {acc}')
+    pg.screenshot(path='shots/260_ajustes_consulta.png')
+    pg.click('.ov [data-action="modo-edicion"]'); W(400)
+    ok(ev("document.activeElement && document.activeElement.dataset.k")=='clave', 'contraseña enfocada')
+    pg.keyboard.type('capi'); pg.keyboard.press('Enter'); W(300)
+    ok('incorrecta' in pg.inner_text('.ov >> nth=-1') and not ev('modoEdicion'), 'contraseña incorrecta')
+    pg.screenshot(path='shots/261_clave_mal.png')
+    pg.fill('.ov >> nth=-1 >> input[data-k="clave"]', ' elcapi '); pg.click('.ov >> nth=-1 >> [data-action="entrar"]'); W(500)
+    ok(ev('modoEdicion') and pg.locator('.ov').count()==0 and pg.locator('.appbar__edicion').is_visible(), 'contraseña correcta (sin distinguir mayúsculas): modo edición con indicador')
+    pg.screenshot(path='shots/262_edicion_on.png')
+    pg.click('.nav-btn[data-tab="inicio"]'); W(300); ok(pg.locator('button.home-alerta[data-action="actualizar-jornada"]').count()==1, 'Inicio: en modo edición el aviso lleva a actualizar')
+    pg.reload(); W(500); ok(ev('modoEdicion'), 'se mantiene al recargar')
+    ev(f"abrirDetalleGay('{g5}')"); W(400); ok(pg.locator('.ov [data-action="det-editar"]').count()==1, 'detalle: Editar visible'); ev('cerrarTodo()'); W(400)
+    pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400)
+    acc=[x.get_attribute('data-action') for x in pg.locator('.ov .lista-acc > button').all()]
+    ok(acc[0]=='manual' and acc[1]=='salir-edicion' and 'equipos' in acc and 'actualizar-web' in acc and 'restablecer' in acc, 'Ajustes en modo edición: todas las opciones')
+    pg.screenshot(path='shots/263_ajustes_edicion.png')
+    pg.click('.ov [data-action="salir-edicion"]'); W(500)
+    ok(not ev('modoEdicion') and not pg.locator('.appbar__edicion').is_visible() and pg.locator('[data-action="actualizar-jornada"]').count()==0, 'salir del modo edición')
+    pg.reload(); W(500); ok(not ev('modoEdicion'), 'sigue en consulta al recargar')
+    # Contraseña recordada (casilla marcada por defecto): volver a entrar con un toque
+    pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400)
+    ok('recordada' in pg.inner_text('.ov .lista-acc') and pg.locator('.ov [data-action="olvidar-clave"]').count()==1, 'Ajustes: contraseña recordada y opción de olvidarla')
+    pg.screenshot(path='shots/264_recordada.png')
+    pg.click('.ov [data-action="modo-edicion"]'); W(500)
+    ok(ev('modoEdicion') and pg.locator('.ov').count()==0, 'entra en modo edición sin pedir la contraseña')
+    pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400); pg.click('.ov [data-action="olvidar-clave"]'); W(400)
+    ok(pg.locator('.ov [data-action="olvidar-clave"]').count()==0 and not ev('claveRecordada()'), 'olvidar la contraseña')
+    pg.click('.ov [data-action="salir-edicion"]'); W(500)
+    pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400); pg.click('.ov [data-action="modo-edicion"]'); W(400)
+    ok(pg.locator('.ov input[data-k="clave"]').count()==1, 'tras olvidarla vuelve a pedirla')
+    pg.screenshot(path='shots/265_clave_dialogo.png')
+    pg.click('.ov >> nth=-1 >> input[data-k="recordar"]'); W(200)
+    pg.fill('.ov >> nth=-1 >> input[data-k="clave"]', 'Elcapi'); pg.click('.ov >> nth=-1 >> [data-action="entrar"]'); W(500)
+    ok(ev('modoEdicion') and not ev('claveRecordada()'), 'sin marcar «Recordar»: entra pero no la recuerda')
+    print('ERRS', errs); print('RESULTADO', res); b.close()
