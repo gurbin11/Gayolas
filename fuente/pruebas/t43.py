@@ -169,8 +169,13 @@ try:
     # Prueba y baja
     recibidos.clear()
     st, d, h = pedir('/prueba', {"endpoint": f"http://127.0.0.1:{FALSO}/push/a"})
-    ok(st == 200 and d.get('ok') and len(recibidos) == 1 and descifrar('a', recibidos[0][2])['tag'] == 'prueba', "Aviso de prueba a A")
+    ej = [descifrar('a', x[2]) for x in recibidos]
+    ok(st == 200 and d.get('ok') and [m['tag'] for m in ej] == ['prueba', 'prueba-fed'] and ej[0]['url'].endswith('ctx=mun') and ej[1]['url'].endswith('ctx=fed'),
+       "Prueba a A (Gayolas y Chamberí): un ejemplo de cada liga")
     ok(pedir('/prueba', {"endpoint": f"http://127.0.0.1:{FALSO}/push/a"})[0] == 429, "Otra prueba enseguida: espera")
+    recibidos.clear()
+    st, d, h = pedir('/prueba', {"endpoint": f"http://127.0.0.1:{FALSO}/push/b"})
+    ok(st == 200 and [descifrar('b', x[2])['tag'] for x in recibidos] == ['prueba-fed'], "Prueba a B (solo Chamberí): solo el ejemplo de la Federación")
     ok(pedir('/prueba', {"endpoint": f"http://127.0.0.1:{FALSO}/push/zz"})[0] == 404, "Prueba a un móvil sin avisos: no")
     ok(pedir('/baja', {"endpoint": f"http://127.0.0.1:{FALSO}/push/a"})[0] == 200, "Baja de A")
     pedir('/suscribir', {"sub": movil('b2'), "tipos": []})

@@ -115,9 +115,13 @@ with sync_playwright() as p:
     if reg:
         datos = json.dumps({"t": "FS Chamberí · Jornada 13", "b": "Escurialense 2-4 FS Chamberí", "tag": "fed-fed_j13p4", "url": "./app.html?ctx=fed"})
         cdp.send('ServiceWorker.deliverPushMessage', {'origin': 'http://127.0.0.1:8765', 'registrationId': reg['registrationId'], 'data': datos}); W(1200)
-        ns = pg.evaluate("navigator.serviceWorker.ready.then(r => r.getNotifications()).then(ns => ns.map(n => [n.title, n.body, n.tag, n.data && n.data.url]))")
+        datos = json.dumps({"t": "Liga Chamartín · Jornada 8: resultados", "b": "Gayolas 6-3 Q-107", "tag": "res-gay-j8", "url": "./app.html?ctx=mun"})
+        cdp.send('ServiceWorker.deliverPushMessage', {'origin': 'http://127.0.0.1:8765', 'registrationId': reg['registrationId'], 'data': datos}); W(1200)
+        ns = pg.evaluate("navigator.serviceWorker.ready.then(r => r.getNotifications()).then(ns => ns.map(n => [n.title, n.body, n.tag, n.data && n.data.url, n.icon]))")
         print("  ", ns)
-        ok(["FS Chamberí · Jornada 13", "Escurialense 2-4 FS Chamberí", "fed-fed_j13p4", "./app.html?ctx=fed"] in ns, "sw.js enseña el aviso")
+        fed = next((n for n in ns if n[2] == "fed-fed_j13p4"), None); mun = next((n for n in ns if n[2] == "res-gay-j8"), None)
+        ok(fed and fed[:4] == ["FS Chamberí · Jornada 13", "Escurialense 2-4 FS Chamberí", "fed-fed_j13p4", "./app.html?ctx=fed"], "sw.js enseña el aviso")
+        ok(fed and fed[4].endswith('iconos/chamberi-192.png') and mun and mun[4] == '', "Federación con el escudo del Chamberí; liga de Gayolas sin escudo grande")
 
     # Abierta desde un aviso
     pg.goto(URL + '?ctx=fed'); W(1500)

@@ -13,6 +13,11 @@ class KV {
     if (!x || (x.caduca && x.caduca < Date.now())) return null;
     return tipo === "json" ? JSON.parse(x.v) : x.v;
   }
+  async getWithMetadata(k, tipo) {
+    const x = this.m.get(k);
+    if (!x || (x.caduca && x.caduca < Date.now())) return { value: null, metadata: null };
+    return { value: tipo === "json" ? JSON.parse(x.v) : x.v, metadata: x.meta };
+  }
   async put(k, v, o = {}) { this.m.set(k, { v, meta: o.metadata ?? null, caduca: o.expirationTtl ? Date.now() + o.expirationTtl * 1000 : 0 }); }
   async delete(k) { this.m.delete(k); }
   async list({ prefix = "", limit = 1000, cursor } = {}) {

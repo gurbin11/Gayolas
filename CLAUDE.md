@@ -138,7 +138,9 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   `cambio_gay`, `res_cha`, `horario_cha`, `res_fed`; por defecto todos menos `res_fed`), se suscribe con Web Push y se
   apunta en el buzón. Los tipos se guardan en localStorage (`gayolas-avisos`) y una copia en la caché `gayolas-avisos`
   para `sw.js` (`pushsubscriptionchange`). Cada 7 días se le recuerda al buzón. En iPhone, solo con la app en la
-  pantalla de inicio. Al tocar un aviso se abre `app.html?ctx=fed|mun` (Inicio de esa liga).
+  pantalla de inicio. Al tocar un aviso se abre `app.html?ctx=fed|mun` (Inicio de esa liga). `sw.js` pone el escudo del
+  Chamberí (`iconos/chamberi-192.png`) a los de la Federación (`ctx=fed`) y ningún icono grande a los de Gayolas (ya sale el
+  de la app). `/prueba` manda un ejemplo de cada liga que el móvil tiene elegida.
 - **Buzón** (`avisos/worker.js`, Cloudflare Workers, plan gratuito): `GET /clave`, `POST /suscribir`, `/baja`, `/prueba`
   (solo desde `ORIGENES`) y `POST /enviar` (solo el robot de GitHub, con su **token OIDC**: firma de GitHub, audiencia
   `gayolas-avisos` y `repository` = `REPO`; no hay contraseña compartida). Guarda los móviles en KV (`s:<huella>`, tipos

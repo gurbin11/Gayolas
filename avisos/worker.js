@@ -238,14 +238,23 @@ export default {
       if (url.pathname === "/prueba") {
         if (typeof datos.endpoint !== "string") return json({ error: "falta el móvil" }, 400, c);
         const k = await claveSub(datos.endpoint);
-        const sub = await env.SUS.get(k, "json");
+        const { value: sub, metadata } = await env.SUS.getWithMetadata(k, "json");
         if (!sub) return json({ error: "este móvil no tiene los avisos activados" }, 404, c);
         const freno = "p:" + k.slice(2);
         if (await env.SUS.get(freno)) return json({ error: "espera un minuto para otra prueba" }, 429, c);
         await env.SUS.put(freno, "1", { expirationTtl: 60 });
-        const st = await enviarPush(env, sub, { t: "Avisos de Gayolas", b: "Así te llegarán los avisos que has elegido.", tag: "prueba", url: "./app.html" }, { ttl: 600, urgencia: "high" });
-        if (st === 404 || st === 410) { await env.SUS.delete(k); return json({ error: "el móvil ya no acepta avisos: vuelve a activarlos" }, 410, c); }
-        return json({ ok: st >= 200 && st < 300, estado: st }, 200, c);
+        // Un ejemplo de cada liga que ha elegido: así se ve cómo se distinguen
+        const tipos = (metadata && metadata.t) || [];
+        const ejemplos = [
+          ...(tipos.some(t => ["res_gay", "cambio_gay"].includes(t)) ? [{ t: "Avisos de la liga de Gayolas", b: "Así te llegarán los de Gayolas (resultados y cambios de horario).", tag: "prueba", url: "./app.html?ctx=mun" }] : []),
+          ...(tipos.some(t => ["res_cha", "horario_cha", "res_fed"].includes(t)) ? [{ t: "Avisos de la Federación", b: "Y así los del Chamberí y la Federación, con su escudo.", tag: "prueba-fed", url: "./app.html?ctx=fed" }] : []),
+        ];
+        let st = 0;
+        for (const m of ejemplos) {
+          st = await enviarPush(env, sub, m, { ttl: 600, urgencia: "high" });
+          if (st === 404 || st === 410) { await env.SUS.delete(k); return json({ error: "el móvil ya no acepta avisos: vuelve a activarlos" }, 410, c); }
+        }
+        return json({ ok: st >= 200 && st < 300, estado: st, enviados: ejemplos.length }, 200, c);
       }
       return json({ error: "no existe" }, 404, c);
     } catch (e) {

@@ -36,13 +36,16 @@ self.addEventListener("fetch", e => {
 });
 
 /* ---------- Avisos al móvil (notificaciones) ---------- */
-// Cada aviso llega cifrado del buzón: { t: título, b: texto, tag: los del mismo partido se sustituyen, url: qué abrir }
+// Cada aviso llega cifrado del buzón: { t: título, b: texto, tag: los del mismo partido se sustituyen, url: qué abrir }.
+// Los de la Federación (abren ?ctx=fed) llevan el escudo del Chamberí a la derecha; los de la liga de Gayolas, ninguno:
+// ya sale el de la app a la izquierda.
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { b: e.data ? e.data.text() : "" }; }
+  const fed = /[?&]ctx=fed\b/.test(d.url || "");
   e.waitUntil(self.registration.showNotification(d.t || "Gayolas", {
     body: d.b || "", tag: d.tag || undefined, renotify: !!d.tag, lang: "es",
-    icon: "iconos/gayolas-192.png", badge: "iconos/aviso-badge.png", data: { url: d.url || "./app.html" },
+    ...(fed ? { icon: "iconos/chamberi-192.png" } : {}), badge: "iconos/aviso-badge.png", data: { url: d.url || "./app.html" },
   }));
 });
 // Al tocarlo: se abre la app (o se trae al frente la que ya estaba abierta) en la liga del aviso
