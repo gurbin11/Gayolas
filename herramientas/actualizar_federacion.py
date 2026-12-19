@@ -181,8 +181,16 @@ def aplicar(g, web):
             avisos.append(f"J{w['jornada']}: no se reconoce {w['local']} - {w['visitante']}"); continue
         antes = json.dumps(p, sort_keys=True)
         if w["hora"] and w["fecha"]:
-            p["fecha"] = f"{w['fecha']}T{w['hora']}"
-        elif "T" not in (p.get("fecha") or ""):
+            real = f"{w['fecha']}T{w['hora']}"
+            if w["fecha"] > w["domingo"]:
+                # Aplazado: se juega después del fin de semana de su jornada. Como en la liga municipal, «fecha» es
+                # la de su jornada (su domingo) y «fechaReprogramada», el día y la hora en que se juega
+                p["fecha"], p["fechaReprogramada"] = w["domingo"], real
+            else:
+                p["fecha"] = real
+                if p.get("fechaReprogramada"):
+                    p["fechaReprogramada"] = None   # vuelve a su fin de semana (o se adelanta): ya no está aplazado
+        elif "T" not in (p.get("fecha") or "") and not p.get("fechaReprogramada"):
             p["fecha"] = w["domingo"]          # sin día ni hora aún: la jornada (su domingo), «por confirmar»
         if w["campo"]:
             p["campo"] = w["campo"]
@@ -201,8 +209,8 @@ RESTO_DE_DIAS = (7, 23)    # cada hora, de 7 a 23
 
 
 def es_dia_de_partido(g, dia):
-    """Hay algún partido de la Federación ese día con día y hora confirmados."""
-    return any((p.get("fecha") or "").startswith(dia.isoformat() + "T") for p in g["partidos"])
+    """Hay algún partido de la Federación ese día con día y hora confirmados (los aplazados, el día en que se juegan)."""
+    return any((p.get("fechaReprogramada") or p.get("fecha") or "").startswith(dia.isoformat() + "T") for p in g["partidos"])
 
 
 def motivo_para_bajar(g, ahora, modo):

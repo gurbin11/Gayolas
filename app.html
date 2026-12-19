@@ -10663,12 +10663,13 @@ const DATOS_INICIALES = {
           "jornada": 7,
           "local": "fed06",
           "visitante": "fed11",
-          "fecha": "2026-12-09T19:15",
+          "fecha": "2026-11-01",
           "campo": "P.M. Canal Isabel II",
           "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 2,
-          "acta": "5575324"
+          "acta": "5575324",
+          "fechaReprogramada": "2026-12-09T19:15"
         },
         {
           "id": "fed_j08p1",
@@ -10747,21 +10748,23 @@ const DATOS_INICIALES = {
           "jornada": 8,
           "local": "fed03",
           "visitante": "fed10",
-          "fecha": "2026-12-03T21:15",
+          "fecha": "2026-11-08",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
           "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 1,
-          "acta": "5575331"
+          "acta": "5575331",
+          "fechaReprogramada": "2026-12-03T21:15"
         },
         {
           "id": "fed_j08p8",
           "jornada": 8,
           "local": "fed14",
           "visitante": "fed04",
-          "fecha": "2027-01-14T21:25",
+          "fecha": "2026-11-08",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "acta": "5575330"
+          "acta": "5575330",
+          "fechaReprogramada": "2027-01-14T21:25"
         },
         {
           "id": "fed_j09p1",
@@ -10852,12 +10855,13 @@ const DATOS_INICIALES = {
           "jornada": 9,
           "local": "fed04",
           "visitante": "fed02",
-          "fecha": "2026-11-17T21:00",
+          "fecha": "2026-11-15",
           "campo": "Navalagamella - P.M. La Solana",
           "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 3,
-          "acta": "5575345"
+          "acta": "5575345",
+          "fechaReprogramada": "2026-11-17T21:00"
         },
         {
           "id": "fed_j10p1",
@@ -11044,9 +11048,10 @@ const DATOS_INICIALES = {
           "jornada": 11,
           "local": "fed05",
           "visitante": "fed12",
-          "fecha": "2027-02-07T13:00",
+          "fecha": "2026-11-29",
           "campo": "P.M. Majalastablas Los Molinos",
-          "acta": "5575357"
+          "acta": "5575357",
+          "fechaReprogramada": "2027-02-07T13:00"
         },
         {
           "id": "fed_j12p1",
@@ -12447,7 +12452,7 @@ const DATOS_INICIALES = {
       "descansos": {},
       "ajustesPuntos": [],
       "destacado": "fed09",
-      "actualizado": "2026-12-18T06:59:32.000Z"
+      "actualizado": "2026-12-19T07:26:52.000Z"
     }
   ]
 };
@@ -12461,7 +12466,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-18T23:34Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T07:26Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -15895,7 +15900,8 @@ function contenidoActa(p, st) {
   const s = situacion(p), g = p.grupo ? grupoPorId(p.grupo) : null, dest = g && g.destacado;
   const h = fmtHora(s.fecha);
   const cuando = !h && g && g.diaJornada != null && !esPasado(s) ? "Día y hora por confirmar" : fmtDia(s.fecha) + (h ? " · " + h : "");
-  const meta = `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(cuando)}</span> ${p.campo ? linkCampo(p.campo) : `<span class="nowrap">${ic("pin", "ic--s")} Pabellón por confirmar</span>`}</p>`;
+  const meta = `<p class="ov-sub"><span class="nowrap">${ic("cal", "ic--s")} J${p.jornada} · ${esc(cuando)}</span> ${p.campo ? linkCampo(p.campo) : `<span class="nowrap">${ic("pin", "ic--s")} Pabellón por confirmar</span>`}</p>`
+    + (p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (su jornada era el fin de semana del ${esc(fmtDia(p.fecha))})</p>` : "");
   const centro = s.tipo === "jugado" ? `${p.golesLocal} - ${p.golesVisitante}` : s.tipo === "pendiente" ? "? - ?" : (h || "vs");
   const eq = id => `<div class="md-eq ${id === dest ? "es-propio" : ""}">${btnEq(id)}<small>${id === p.local ? "Local" : "Visitante"}</small></div>`;
   const res = dest && tieneResultado(s) && !s.anulado && (p.local === dest || p.visitante === dest) ? resultadoPara(p, dest) : null;
