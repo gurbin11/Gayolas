@@ -24,6 +24,17 @@ const MANUAL = [
       <tr><td>Equipo</td><td>Destacados y estadísticas de cada jugador</td></tr>
       <tr><td>Otros grupos</td><td>Los demás grupos de la Liga Municipal Chamartín</td></tr></tbody></table>
     <p>Arriba están las dos ligas, Chamartín y Federación, una al lado de la otra: la que se ve va resaltada y con un toque en la otra se cambia. La Federación tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
+  ["Avisos en el móvil", `
+    <p>La app puede avisarte con una notificación, aunque esté cerrada, cuando la web del Ayuntamiento o la de la Federación publican algo nuevo. Cada uno elige en su móvil qué avisos quiere, en <b>Ajustes › Avisos</b>.</p>
+    <table><thead><tr><th>Aviso</th><th>Cuándo llega</th></tr></thead><tbody>
+      <tr><td>Resultados de la liga</td><td>Cuando se publican los de una jornada de Gayolas (salen todos a la vez). Sale el de Gayolas primero.</td></tr>
+      <tr><td>Cambios en el próximo partido</td><td>Si cambian el día, la hora o el campo del partido de Gayolas de la próxima jornada, o se aplaza.</td></tr>
+      <tr><td>Resultado del Chamberí</td><td>Cuando se actualiza el resultado de su partido.</td></tr>
+      <tr><td>Horario del Chamberí</td><td>Cuando se publican o cambian el día, la hora o el pabellón de uno de sus partidos.</td></tr>
+      <tr><td>Todos los resultados (Federación)</td><td>Uno por partido, cuando se actualiza su resultado.</td></tr></tbody></table>
+    <p><b>Activarlos.</b> Marca los que quieras y toca Activar avisos; el móvil pedirá permiso para enviar notificaciones. Después, al tocar un tipo se quita o se pone y se guarda solo. Con Enviar uno de prueba se comprueba que llegan.</p>
+    <p><b>iPhone.</b> Solo funcionan con la app en la pantalla de inicio (Safari › Compartir › Añadir a pantalla de inicio) y abierta desde su icono.</p>
+    <p>Al tocar un aviso se abre la app en su liga. Pueden tardar un poco: GitHub consulta las webs cada hora (cada 10 minutos los días de partido de la Federación). Un resultado de la Federación que aparece mientras se juega no se avisa hasta que el partido ha acabado.</p>`],
   ["Inicio", `
     <p>Inicio reúne en una pantalla el próximo partido de Gayolas, un resumen de la clasificación y cómo va la temporada.</p>
     <p><b>Tarjeta del próximo partido.</b> Muestra el rival, la jornada, si se juega en casa o fuera, el día, la hora, el campo y las bajas que hay. Si hay previsión, añade el icono del tiempo y la temperatura para la franja del partido (desde 3 horas antes hasta el final). Al tocar la tarjeta se abre la convocatoria, con el partido de FS Chamberí de ese fin de semana y el botón Ver jornada. Si el partido ya se jugó, se abre su detalle.</p>
@@ -106,6 +117,7 @@ const MANUAL = [
     <p><b>Ajustes</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th><th>Modo edición</th></tr></thead><tbody>
       <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td><td>No</td></tr>
+      <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil (sale cuando los avisos están preparados)</td><td>No</td></tr>
       <tr><td>Manual de usuario</td><td>Este manual</td><td>No</td></tr>
       <tr><td>Modo edición</td><td>Entrar o salir del modo edición</td><td>No</td></tr>
       <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil</td><td>No</td></tr>

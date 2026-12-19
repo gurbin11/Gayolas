@@ -234,6 +234,20 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .aviso .ic { flex: none; width: 20px; height: 20px; }
 .aviso--info { background: var(--color-brand-tint); color: var(--color-brand); }
+.aviso--ok { background: var(--win-tint); color: var(--win-ink); }
+/* Ajustes › Avisos */
+.av-intro { margin: 0 0 4px; font-size: 15px; line-height: 1.45; }
+.av-lista { margin: 4px 0 14px; }
+.av-grupo { margin: 16px 0 2px; font-size: 13px; font-weight: 800; color: var(--grey-ink); text-transform: uppercase; letter-spacing: .04em; }
+.av-tipo { display: flex; align-items: flex-start; gap: 14px; min-height: 56px; padding: 10px 2px; border-bottom: 1px solid var(--color-border); cursor: pointer; }
+.av-tipo input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-brand); }
+.av-tipo span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.av-tipo strong { font-size: 16px; line-height: 1.25; }
+.av-tipo small { font-size: 14px; line-height: 1.35; color: var(--grey-ink); }
+.av-tipo:has(input:disabled) { cursor: default; opacity: .6; }
+.av-lista + .botonera, .aviso + .botonera { margin-top: 4px; }
+.av-botones { flex-direction: column; }
+.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; }
 /* Inicio: aviso de resultados por actualizar */
 .home-alerta {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border-radius: 14px; text-align: left;
@@ -1514,6 +1528,7 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
   <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8.5 17.5V20M15.5 17.5V20M8.5 14.3h.01M15.5 14.3h.01M9 6.5h6"/></symbol>
   <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
@@ -12507,7 +12522,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T10:09Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T12:28Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -14661,9 +14676,10 @@ function abrirEditar(id) {
 
 function abrirAjustes() {
   abrirOverlay({
-    tipo: "sheet", titulo: "Ajustes",
+    tipo: "sheet", titulo: "Ajustes", refrescable: true,
     contenido: () => `<div class="lista-acc">
       ${eventoInstalar && !enModoApp() ? `<button class="tap" data-action="instalar-app">${ic("download")}<span><strong>Instalar la app</strong><small>En este móvil, con el escudo como icono, a pantalla completa y también sin conexión</small></span></button>` : ""}
+      ${avisosEst.cfg ? `<button class="tap" data-action="avisos">${ic("bell")}<span><strong>Avisos</strong><small>${esc(textoEstadoAvisos())}</small></span></button>` : ""}
       <button class="tap" data-action="manual">${ic("info")}<span><strong>Manual de usuario</strong><small>Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…</small></span></button>
       ${modoEdicion
         ? `<button class="tap edicion-on" data-action="salir-edicion">${ic("check")}<span><strong>Modo edición activado</strong><small>Pulsa para salir y dejar la app solo para consultar</small></span></button>`
@@ -15882,6 +15898,17 @@ const MANUAL = [
       <tr><td>Equipo</td><td>Destacados y estadísticas de cada jugador</td></tr>
       <tr><td>Otros grupos</td><td>Los demás grupos de la Liga Municipal Chamartín</td></tr></tbody></table>
     <p>Arriba están las dos ligas, Chamartín y Federación, una al lado de la otra: la que se ve va resaltada y con un toque en la otra se cambia. La Federación tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
+  ["Avisos en el móvil", `
+    <p>La app puede avisarte con una notificación, aunque esté cerrada, cuando la web del Ayuntamiento o la de la Federación publican algo nuevo. Cada uno elige en su móvil qué avisos quiere, en <b>Ajustes › Avisos</b>.</p>
+    <table><thead><tr><th>Aviso</th><th>Cuándo llega</th></tr></thead><tbody>
+      <tr><td>Resultados de la liga</td><td>Cuando se publican los de una jornada de Gayolas (salen todos a la vez). Sale el de Gayolas primero.</td></tr>
+      <tr><td>Cambios en el próximo partido</td><td>Si cambian el día, la hora o el campo del partido de Gayolas de la próxima jornada, o se aplaza.</td></tr>
+      <tr><td>Resultado del Chamberí</td><td>Cuando se actualiza el resultado de su partido.</td></tr>
+      <tr><td>Horario del Chamberí</td><td>Cuando se publican o cambian el día, la hora o el pabellón de uno de sus partidos.</td></tr>
+      <tr><td>Todos los resultados (Federación)</td><td>Uno por partido, cuando se actualiza su resultado.</td></tr></tbody></table>
+    <p><b>Activarlos.</b> Marca los que quieras y toca Activar avisos; el móvil pedirá permiso para enviar notificaciones. Después, al tocar un tipo se quita o se pone y se guarda solo. Con Enviar uno de prueba se comprueba que llegan.</p>
+    <p><b>iPhone.</b> Solo funcionan con la app en la pantalla de inicio (Safari › Compartir › Añadir a pantalla de inicio) y abierta desde su icono.</p>
+    <p>Al tocar un aviso se abre la app en su liga. Pueden tardar un poco: GitHub consulta las webs cada hora (cada 10 minutos los días de partido de la Federación). Un resultado de la Federación que aparece mientras se juega no se avisa hasta que el partido ha acabado.</p>`],
   ["Inicio", `
     <p>Inicio reúne en una pantalla el próximo partido de Gayolas, un resumen de la clasificación y cómo va la temporada.</p>
     <p><b>Tarjeta del próximo partido.</b> Muestra el rival, la jornada, si se juega en casa o fuera, el día, la hora, el campo y las bajas que hay. Si hay previsión, añade el icono del tiempo y la temperatura para la franja del partido (desde 3 horas antes hasta el final). Al tocar la tarjeta se abre la convocatoria, con el partido de FS Chamberí de ese fin de semana y el botón Ver jornada. Si el partido ya se jugó, se abre su detalle.</p>
@@ -15964,6 +15991,7 @@ const MANUAL = [
     <p><b>Ajustes</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th><th>Modo edición</th></tr></thead><tbody>
       <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td><td>No</td></tr>
+      <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil (sale cuando los avisos están preparados)</td><td>No</td></tr>
       <tr><td>Manual de usuario</td><td>Este manual</td><td>No</td></tr>
       <tr><td>Modo edición</td><td>Entrar o salir del modo edición</td><td>No</td></tr>
       <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil</td><td>No</td></tr>
@@ -16194,6 +16222,191 @@ function vistaEquipoFed(L) {
       <p class="leyenda-jug leyenda-jug--cols">${leyenda}</p>
       <p class="nota">Ganados y perdidos: de los partidos que jugó. Las amarillas incluyen la segunda amarilla; las expulsiones son por segunda amarilla o roja directa. En gris, convocados que aún no han jugado.</p>`
     : vacio("Aún no hay actas de sus partidos", "users")}`;
+}
+/* =====================================================================
+   10c. AVISOS AL MÓVIL (notificaciones): Ajustes › Avisos.
+   El móvil se apunta en el buzón de avisos (avisos/worker.js, en Cloudflare) con los tipos que elige, y las
+   actualizaciones automáticas de GitHub mandan los avisos cuando la web del Ayuntamiento o la de la Federación
+   publican algo (herramientas/avisos.py). La dirección del buzón y su clave pública están en avisos.json (lo escribe
+   GitHub al preparar el buzón): sin él, Ajustes no enseña «Avisos». En iPhone solo funcionan con la app en la
+   pantalla de inicio. Los tipos elegidos se guardan en el móvil (y una copia para sw.js, por si renueva la dirección).
+   ===================================================================== */
+const TIPOS_AVISO = [
+  ["Liga de Gayolas", [
+    ["res_gay", "Resultados de la liga", "Cuando se publican los de una jornada (salen todos a la vez)"],
+    ["cambio_gay", "Cambios en el próximo partido", "Si cambian el día, la hora o el campo del partido de Gayolas, o se aplaza"]]],
+  ["Federación", [
+    ["res_cha", "Resultado del Chamberí", "En cuanto se actualiza el de su partido"],
+    ["horario_cha", "Horario del Chamberí", "Cuando se publican o cambian el día, la hora o el pabellón de su partido"],
+    ["res_fed", "Todos los resultados", "Uno por partido, cuando se actualiza su resultado"]]],
+];
+const ORDEN_AVISOS = TIPOS_AVISO.flatMap(([, ts]) => ts.map(t => t[0]));
+const TIPOS_AVISO_INICIO = ["res_gay", "cambio_gay", "res_cha", "horario_cha"];
+const CLAVE_AVISOS = "gayolas-avisos";
+const avisosEst = { cfg: undefined, sub: null, ocupado: false, error: "" };
+
+const avisosPosibles = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const esIPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const permisoAvisos = () => (avisosPosibles() ? Notification.permission : "default");
+const avisosActivos = () => !!avisosEst.sub && permisoAvisos() === "granted";
+function leerAvisosLocal() { try { return JSON.parse(localStorage.getItem(CLAVE_AVISOS)) || {}; } catch (e) { return {}; } }
+function guardarAvisosLocal(x) {
+  try { localStorage.setItem(CLAVE_AVISOS, JSON.stringify(x)); } catch (e) { /* sin almacenamiento */ }
+  try { caches.open(CLAVE_AVISOS).then(c => c.put("./_avisos_tipos", new Response(JSON.stringify(x.tipos || [])))).catch(() => {}); } catch (e) { /* sin caché */ }
+}
+const tiposElegidos = () => { const l = leerAvisosLocal(); return Array.isArray(l.tipos) ? l.tipos.filter(t => ORDEN_AVISOS.includes(t)) : TIPOS_AVISO_INICIO.slice(); };
+const bytesDeB64u = s => { const t = s.replace(/-/g, "+").replace(/_/g, "/"); return Uint8Array.from(atob(t + "===".slice((t.length + 3) % 4)), c => c.charCodeAt(0)); };
+/** El trabajador de la app (sw.js), ya activo; si no llega en 10 s, error. */
+function swListo() {
+  return Promise.race([navigator.serviceWorker.ready,
+    new Promise((_, no) => setTimeout(() => no(new Error("la app no está lista en este móvil; ciérrala y vuelve a abrirla")), 10000))]);
+}
+async function pedirBuzon(ruta, cuerpo) {
+  let r;
+  try {
+    r = await fetch(avisosEst.cfg.url.replace(/\/$/, "") + ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+  } catch (e) { throw new Error("sin conexión con el buzón de avisos"); }
+  let d = {};
+  try { d = await r.json(); } catch (e) { /* sin cuerpo */ }
+  if (!r.ok) throw new Error(d.error || "el buzón de avisos no responde");
+  return d;
+}
+async function suscribirse(reg) {
+  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytesDeB64u(avisosEst.cfg.clave) });
+}
+
+/** Al abrir la app: ¿hay buzón? ¿tiene este móvil los avisos activados? Si cambió la clave del buzón, se vuelve a
+ *  apuntar; y cada semana se le recuerda al buzón (por si se perdió). Sin avisos ni ruido si algo falla. */
+async function iniciarAvisos() {
+  if (!ES_WEB_PUBLICADA || !(avisosPosibles() || esIPhone())) { avisosEst.cfg = null; return; }
+  try {
+    const r = await fetch("avisos.json", { cache: "no-store" });
+    const j = r.ok ? await r.json() : null;
+    avisosEst.cfg = j && typeof j.url === "string" && typeof j.clave === "string" ? j : null;
+  } catch (e) { avisosEst.cfg = null; }
+  if (avisosEst.cfg && avisosPosibles()) {
+    try {
+      const reg = await swListo();
+      avisosEst.sub = await reg.pushManager.getSubscription();
+      const l = leerAvisosLocal();
+      if (avisosEst.sub && Notification.permission === "granted" && Array.isArray(l.tipos)) {
+        let renovar = !l.ultimo || Date.now() - l.ultimo > 7 * 864e5;
+        if (l.clave && l.clave !== avisosEst.cfg.clave) { await avisosEst.sub.unsubscribe(); avisosEst.sub = await suscribirse(reg); renovar = true; }
+        if (renovar) {
+          await pedirBuzon("/suscribir", { sub: avisosEst.sub.toJSON(), tipos: tiposElegidos() });
+          guardarAvisosLocal({ ...l, clave: avisosEst.cfg.clave, ultimo: Date.now() });
+        }
+      }
+    } catch (e) { /* se reintenta la próxima vez */ }
+  }
+  refrescarOverlays();
+}
+window.addEventListener("load", () => { iniciarAvisos(); });
+
+/** Texto bajo «Avisos» en Ajustes. */
+function textoEstadoAvisos() {
+  if (!avisosPosibles()) return esIPhone() && !enModoApp() ? "En iPhone, con la app en la pantalla de inicio" : "Este navegador no los permite";
+  if (permisoAvisos() === "denied") return "Bloqueados en los ajustes del móvil";
+  if (avisosActivos()) { const n = tiposElegidos().length; return n ? `Activados: ${plural(n, "tipo", "tipos")}` : "Activados, pero sin ningún tipo elegido"; }
+  return "Resultados y horarios en el móvil, aunque la app esté cerrada";
+}
+
+function contenidoAvisos() {
+  const tipos = new Set(tiposElegidos()), puede = avisosPosibles() && !!avisosEst.cfg, permiso = permisoAvisos(), activos = avisosActivos();
+  let estado;
+  if (!avisosPosibles()) estado = esIPhone() && !enModoApp()
+    ? `<div class="aviso aviso--info">${ic("info")}<span>En iPhone, los avisos solo llegan con la app en la pantalla de inicio. En Safari, toca <b>Compartir › Añadir a pantalla de inicio</b>, abre la app desde su icono y vuelve aquí.</span></div>`
+    : `<div class="aviso">${ic("warn")}<span>Este navegador no permite avisos. En Android, abre la app con Chrome; en iPhone, desde su icono de la pantalla de inicio.</span></div>`;
+  else if (permiso === "denied") estado = `<div class="aviso">${ic("warn")}<span>Los avisos de esta app están bloqueados. Para recibirlos, permítelos en los ajustes del móvil (Notificaciones › Gayolas o Chrome) y vuelve aquí.</span></div>`;
+  else if (activos) estado = `<div class="aviso aviso--ok">${ic("check")}<span>Avisos activados en este móvil. ${tipos.size ? "Toca un tipo para quitarlo o ponerlo: se guarda solo." : "No tienes ningún tipo elegido: no te llegará ninguno."}</span></div>`;
+  else estado = `<p class="av-intro">Elige qué quieres que te avise el móvil y toca «Activar avisos». Te pedirá permiso para enviarte notificaciones.</p>`;
+  const lista = TIPOS_AVISO.map(([grupo, ts]) => `<h3 class="av-grupo">${esc(grupo)}</h3>` + ts.map(([k, t, sub]) =>
+    `<label class="av-tipo"><input type="checkbox" data-tipo="${k}" ${tipos.has(k) ? "checked" : ""} ${puede && permiso !== "denied" && !avisosEst.ocupado ? "" : "disabled"}><span><strong>${esc(t)}</strong><small>${esc(sub)}</small></span></label>`).join("")).join("");
+  const botones = activos
+    ? `<button class="btn btn--tonal tap" data-action="av-prueba" ${avisosEst.ocupado || !tipos.size ? "disabled" : ""}>${ic("bell")} Enviar uno de prueba</button>
+       <button class="btn btn--outline tap" data-action="av-desactivar" ${avisosEst.ocupado ? "disabled" : ""}>Desactivar avisos</button>`
+    : puede && permiso !== "denied" ? `<button class="btn btn--primary btn--block tap" data-action="av-activar" ${avisosEst.ocupado || !tipos.size ? "disabled" : ""}>${ic("bell")} ${avisosEst.ocupado ? "Activando…" : "Activar avisos"}</button>` : "";
+  return `${estado}<div class="av-lista">${lista}</div>
+    ${avisosEst.error ? `<div class="aviso">${ic("warn")}<span>${esc(avisosEst.error)}</span></div>` : ""}
+    ${botones ? `<div class="botonera av-botones">${botones}</div>` : ""}
+    <p class="nota">Llegan cuando la web del Ayuntamiento o la de la Federación publican algo nuevo. GitHub las consulta cada hora (cada 10 minutos los días de partido de la Federación), así que pueden tardar un poco. Cada móvil elige los suyos.</p>`;
+}
+
+function abrirAvisos() {
+  avisosEst.error = "";
+  const o = abrirOverlay({
+    tipo: "full", titulo: "Avisos", refrescable: true, contenido: contenidoAvisos,
+    acciones: { "av-activar": () => activarAvisos(), "av-prueba": () => probarAvisos(), "av-desactivar": () => desactivarAvisos() },
+    alEntrada: (el, ev) => { if (ev.type === "change" && el.dataset.tipo) cambiarTipoAviso(el.dataset.tipo, el.checked); },
+  });
+  return o;
+}
+
+async function activarAvisos() {
+  const tipos = tiposElegidos();
+  if (avisosEst.ocupado || !tipos.length) return;
+  avisosEst.error = "";
+  let permiso;
+  try { permiso = await Notification.requestPermission(); }   // lo primero, justo tras el toque (iPhone lo exige)
+  catch (e) { permiso = "default"; }
+  if (permiso !== "granted") {
+    avisosEst.error = permiso === "denied" ? "" : "Sin tu permiso, el móvil no puede enseñar los avisos.";
+    refrescarOverlays(); return;
+  }
+  avisosEst.ocupado = true; refrescarOverlays();
+  try {
+    const reg = await swListo();
+    let sub = await reg.pushManager.getSubscription();
+    const l = leerAvisosLocal();
+    if (sub && l.clave && l.clave !== avisosEst.cfg.clave) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await suscribirse(reg);
+    await pedirBuzon("/suscribir", { sub: sub.toJSON(), tipos });
+    avisosEst.sub = sub;
+    guardarAvisosLocal({ tipos, clave: avisosEst.cfg.clave, ultimo: Date.now() });
+    avisar("Avisos activados");
+  } catch (e) {
+    avisosEst.error = "No se han podido activar: " + (e && e.message ? e.message : e);
+  }
+  avisosEst.ocupado = false; refrescarOverlays();
+}
+
+async function cambiarTipoAviso(k, on) {
+  const s = new Set(tiposElegidos());
+  if (on) s.add(k); else s.delete(k);
+  const tipos = ORDEN_AVISOS.filter(t => s.has(t)), l = leerAvisosLocal();
+  guardarAvisosLocal({ ...l, tipos });
+  avisosEst.error = "";
+  if (avisosActivos()) {
+    try {
+      await pedirBuzon("/suscribir", { sub: avisosEst.sub.toJSON(), tipos });
+      guardarAvisosLocal({ ...leerAvisosLocal(), ultimo: Date.now() });
+      avisar(on ? "Aviso añadido" : "Aviso quitado");
+    } catch (e) { avisosEst.error = "No se ha podido guardar en el buzón: " + e.message + ". Se volverá a intentar al abrir la app."; guardarAvisosLocal({ ...leerAvisosLocal(), ultimo: 0 }); }
+  }
+  refrescarOverlays();
+}
+
+async function probarAvisos() {
+  if (!avisosActivos() || avisosEst.ocupado) return;
+  avisosEst.error = ""; avisosEst.ocupado = true; refrescarOverlays();
+  try {
+    await pedirBuzon("/prueba", { endpoint: avisosEst.sub.endpoint });
+    avisar("Aviso de prueba enviado: llegará en unos segundos");
+  } catch (e) { avisosEst.error = "No se ha podido enviar: " + e.message; }
+  avisosEst.ocupado = false; refrescarOverlays();
+}
+
+async function desactivarAvisos() {
+  if (!avisosEst.sub || avisosEst.ocupado) return;
+  avisosEst.error = ""; avisosEst.ocupado = true; refrescarOverlays();
+  const endpoint = avisosEst.sub.endpoint;
+  try { await avisosEst.sub.unsubscribe(); } catch (e) { /* ya no estaba */ }
+  avisosEst.sub = null;
+  try { await pedirBuzon("/baja", { endpoint }); } catch (e) { /* el buzón la borrará al ver que ya no existe */ }
+  guardarAvisosLocal({ tipos: tiposElegidos() });
+  avisosEst.ocupado = false;
+  avisar("Avisos desactivados");
+  refrescarOverlays();
 }
 
 /* =====================================================================
@@ -16724,6 +16937,7 @@ const ACCIONES = {
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
+  "avisos": () => abrirAvisos(),
   "elegir-liga": () => abrirElegirLiga(),
   "elegir-contexto": () => abrirElegirContexto(),
   // Barra de arriba: Chamartín | Federación, un toque cambia de liga
@@ -16886,7 +17100,11 @@ window.addEventListener("pagehide", () => { if (temporizadorGuardado) guardar(tr
    11. ARRANQUE
    ===================================================================== */
 (function iniciar() {
-  try { history.replaceState({ n: 0 }, ""); } catch (e) { historialOk = false; }
+  // Abierta desde un aviso (?ctx=fed o ?ctx=mun): en Inicio de esa liga; y se quita de la dirección
+  let deAviso = null;
+  try { deAviso = new URLSearchParams(location.search).get("ctx"); } catch (e) { /* sin parámetros */ }
+  if (deAviso === LIGA_FED || deAviso === "mun") { ui.ctx = deAviso === LIGA_FED && grupoPorId(LIGA_FED) ? LIGA_FED : "mun"; ui.tab = "inicio"; }
+  try { history.replaceState({ n: 0 }, "", deAviso ? location.pathname + location.hash : undefined); } catch (e) { historialOk = false; }
   // El desplazamiento lo controla la app: al cerrar una hoja con «atrás» el navegador no debe devolver la vista a donde estaba
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) { /* sin efecto */ }
   try {

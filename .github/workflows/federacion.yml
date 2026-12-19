@@ -6,6 +6,7 @@
 #  - resto de días: cada hora, de 7 a 23.
 # (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
 #  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
+# Después avisa a los móviles que lo pidieron (Ajustes › Avisos): resultados y horarios (herramientas/avisos.py).
 # También se puede lanzar a mano: pestaña Actions › «Actualizar Federación» › Run workflow.
 name: Actualizar Federación
 
@@ -18,6 +19,7 @@ on:
 permissions:
   contents: write   # para guardar app.html
   pages: write      # para volver a publicar la web (GitHub Pages)
+  id-token: write   # para identificarse ante el buzón de avisos al móvil (avisos/worker.js)
 
 concurrency:
   group: federacion
@@ -26,7 +28,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Comparar con la RFFM y, si cambia algo, publicar
@@ -38,6 +40,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for intento in 1 2 3; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            cp app.html "$RUNNER_TEMP/antes.html"; cp federacion_actas.json "$RUNNER_TEMP/actas_antes.json"
             python3 herramientas/actualizar_federacion.py app.html $MODO
             git add app.html federacion_actas.json
             if git diff --cached --quiet; then exit 0; fi
@@ -46,6 +49,11 @@ jobs:
               # Lo que se sube desde aquí no vuelve a publicar la web por sí solo: se pide a GitHub Pages
               curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
                 "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" || true
+              # Avisos al móvil de lo que ha cambiado (si están activados). Nunca hace fallar la actualización
+              python3 herramientas/avisos.py "$RUNNER_TEMP/antes.html" app.html --actas-antes "$RUNNER_TEMP/actas_antes.json" \
+                  --actas-despues federacion_actas.json > "$RUNNER_TEMP/avisos_nuevos.json" \
+                && python3 herramientas/enviar_avisos.py "$RUNNER_TEMP/avisos_nuevos.json" --esperar "$(git rev-parse HEAD)" \
+                || echo "::warning::No se pudieron preparar los avisos"
               exit 0
             fi
             echo "Alguien publicó a la vez: se repite"; sleep 10

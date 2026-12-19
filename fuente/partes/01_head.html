@@ -234,6 +234,20 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .aviso .ic { flex: none; width: 20px; height: 20px; }
 .aviso--info { background: var(--color-brand-tint); color: var(--color-brand); }
+.aviso--ok { background: var(--win-tint); color: var(--win-ink); }
+/* Ajustes › Avisos */
+.av-intro { margin: 0 0 4px; font-size: 15px; line-height: 1.45; }
+.av-lista { margin: 4px 0 14px; }
+.av-grupo { margin: 16px 0 2px; font-size: 13px; font-weight: 800; color: var(--grey-ink); text-transform: uppercase; letter-spacing: .04em; }
+.av-tipo { display: flex; align-items: flex-start; gap: 14px; min-height: 56px; padding: 10px 2px; border-bottom: 1px solid var(--color-border); cursor: pointer; }
+.av-tipo input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-brand); }
+.av-tipo span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.av-tipo strong { font-size: 16px; line-height: 1.25; }
+.av-tipo small { font-size: 14px; line-height: 1.35; color: var(--grey-ink); }
+.av-tipo:has(input:disabled) { cursor: default; opacity: .6; }
+.av-lista + .botonera, .aviso + .botonera { margin-top: 4px; }
+.av-botones { flex-direction: column; }
+.av-botones .btn { flex: 0 0 auto; width: 100%; min-height: 48px; }
 /* Inicio: aviso de resultados por actualizar */
 .home-alerta {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border-radius: 14px; text-align: left;

@@ -138,9 +138,10 @@ function abrirEditar(id) {
 
 function abrirAjustes() {
   abrirOverlay({
-    tipo: "sheet", titulo: "Ajustes",
+    tipo: "sheet", titulo: "Ajustes", refrescable: true,
     contenido: () => `<div class="lista-acc">
       ${eventoInstalar && !enModoApp() ? `<button class="tap" data-action="instalar-app">${ic("download")}<span><strong>Instalar la app</strong><small>En este móvil, con el escudo como icono, a pantalla completa y también sin conexión</small></span></button>` : ""}
+      ${avisosEst.cfg ? `<button class="tap" data-action="avisos">${ic("bell")}<span><strong>Avisos</strong><small>${esc(textoEstadoAvisos())}</small></span></button>` : ""}
       <button class="tap" data-action="manual">${ic("info")}<span><strong>Manual de usuario</strong><small>Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…</small></span></button>
       ${modoEdicion
         ? `<button class="tap edicion-on" data-action="salir-edicion">${ic("check")}<span><strong>Modo edición activado</strong><small>Pulsa para salir y dejar la app solo para consultar</small></span></button>`

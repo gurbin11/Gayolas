@@ -2,7 +2,8 @@
 # (deportesweb.madrid.es): resultados, fechas, horas, campos, aplazados, incomparecencias y descansos.
 # Compara los partidos de app.html con los de la web y, solo si hay algo distinto, lo guarda en app.html
 # y vuelve a publicar la web. Hora de Madrid: todos los días, cada hora, de 6:00 a 23:59.
-# Con la temporada terminada no hace nada.
+# Con la temporada terminada no hace nada. Después avisa a los móviles que lo pidieron (Ajustes › Avisos):
+# resultados de la jornada y cambios en el próximo partido de Gayolas (herramientas/avisos.py).
 # (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
 #  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
 # La web solo se deja consultar con un navegador: se usa el Chrome que ya trae GitHub, con Playwright.
@@ -17,6 +18,7 @@ on:
 permissions:
   contents: write   # para guardar app.html
   pages: write      # para volver a publicar la web (GitHub Pages)
+  id-token: write   # para identificarse ante el buzón de avisos al móvil (avisos/worker.js)
 
 concurrency:
   group: municipal
@@ -25,7 +27,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: ¿Toca?
@@ -55,6 +57,7 @@ jobs:
           # 2. Aplicarla sobre el app.html más reciente y subirlo (si alguien publicó a la vez, se repite)
           for intento in 1 2 3 4 5; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            cp app.html "$RUNNER_TEMP/antes.html"
             python herramientas/actualizar_municipal.py app.html --aplicar "$RUNNER_TEMP/web.json"
             git add app.html
             if git diff --cached --quiet; then exit 0; fi
@@ -63,6 +66,10 @@ jobs:
               # Lo que se sube desde aquí no vuelve a publicar la web por sí solo: se pide a GitHub Pages
               curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
                 "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" || true
+              # Avisos al móvil de lo que ha cambiado (si están activados). Nunca hace fallar la actualización
+              python herramientas/avisos.py "$RUNNER_TEMP/antes.html" app.html > "$RUNNER_TEMP/avisos_nuevos.json" \
+                && python herramientas/enviar_avisos.py "$RUNNER_TEMP/avisos_nuevos.json" --esperar "$(git rev-parse HEAD)" \
+                || echo "::warning::No se pudieron preparar los avisos"
               exit 0
             fi
             echo "Alguien publicó a la vez: se repite"; sleep $((intento * 10))

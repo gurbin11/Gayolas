@@ -25,7 +25,11 @@ El dueño es Eduardo. **Respóndele siempre en español**, de forma breve y clar
 | `herramientas/actualizar_municipal.py` | Programa que pone al día la liga municipal (Gayolas y Otros grupos) desde deportesweb.madrid.es. |
 | `.github/workflows/municipal.yml` | Lo lanza: todos los días, cada hora, de 6:00 a 23:59 (hora de Madrid). |
 | `herramientas/muestras/` | Páginas «Consultar encuentros» de deportesweb guardadas desde el navegador (las usan las pruebas). |
-| `manifest.webmanifest`, `sw.js`, `iconos/` | Lo que hace falta para instalarla como app (PWA). `sw.js`: primero red y, sin conexión, lo guardado. |
+| `manifest.webmanifest`, `sw.js`, `iconos/` | Lo que hace falta para instalarla como app (PWA). `sw.js`: primero red y, sin conexión, lo guardado; además enseña los avisos (push). |
+| `avisos/` | Buzón de avisos al móvil: Cloudflare Worker (`worker.js`, `wrangler.toml`, `vapid.mjs`). Ver §4 ter. |
+| `.github/workflows/avisos.yml` | Despliega el buzón en Cloudflare y escribe `avisos.json` (dirección y clave pública). |
+| `avisos.json` | Dirección del buzón y su clave pública VAPID (lo escribe GitHub). Sin él, la app no ofrece avisos. |
+| `herramientas/avisos.py`, `herramientas/enviar_avisos.py` | Qué avisos salen de una actualización (antes/después) y su envío al buzón. |
 
 ## 2. Cómo se cambia el código
 
@@ -129,11 +133,37 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   abierto con todos los partidos (datos.madrid.es, «211549-0-juegos-deportivos-actual», CC BY 4.0). Llega con días
   de retraso.
 
+## 4 ter. Avisos al móvil (notificaciones push)
+- **App** (`06i_avisos.js`): Ajustes › Avisos, solo si existe `avisos.json`. Cada móvil elige tipos (`res_gay`,
+  `cambio_gay`, `res_cha`, `horario_cha`, `res_fed`; por defecto todos menos `res_fed`), se suscribe con Web Push y se
+  apunta en el buzón. Los tipos se guardan en localStorage (`gayolas-avisos`) y una copia en la caché `gayolas-avisos`
+  para `sw.js` (`pushsubscriptionchange`). Cada 7 días se le recuerda al buzón. En iPhone, solo con la app en la
+  pantalla de inicio. Al tocar un aviso se abre `app.html?ctx=fed|mun` (Inicio de esa liga).
+- **Buzón** (`avisos/worker.js`, Cloudflare Workers, plan gratuito): `GET /clave`, `POST /suscribir`, `/baja`, `/prueba`
+  (solo desde `ORIGENES`) y `POST /enviar` (solo el robot de GitHub, con su **token OIDC**: firma de GitHub, audiencia
+  `gayolas-avisos` y `repository` = `REPO`; no hay contraseña compartida). Guarda los móviles en KV (`s:<huella>`, tipos
+  en metadata), cifra cada aviso (aes128gcm) y lo firma con VAPID (secreto `VAPID_JWK`, solo en Cloudflare). Envía de 40
+  en 40 (cursor) y no repite un aviso (`h:<id>`, 30 días). Borra los móviles que ya no existen (404/410).
+- **Despliegue** (`avisos.yml`): con los secretos `CLOUDFLARE_API_TOKEN` (plantilla «Edit Cloudflare Workers») y
+  `CLOUDFLARE_ACCOUNT_ID`. Crea el KV `gayolas-avisos` la primera vez, despliega, crea la clave VAPID **solo si no
+  existe** (si cambiara, cada móvil tendría que volver a activar los avisos; la app lo hace sola al abrirse) y escribe
+  `avisos.json`. Se lanza al cambiar `avisos/` o a mano.
+- **Qué se avisa** (`herramientas/avisos.py`, compara el `app.html` de antes y el de después de cada actualización
+  automática; en la Federación también las actas): resultados nuevos de una jornada de Gayolas (un aviso por jornada,
+  el de Gayolas primero); cambios de día, hora, campo o aplazamiento del próximo partido de Gayolas; resultados de la
+  Federación por partido (`res_cha` además si es del Chamberí; no antes de 70 min desde el inicio, o al cerrarse el
+  acta); día, hora o pabellón publicados o cambiados de un partido del Chamberí de las próximas 6 semanas.
+- Los workflows `municipal.yml` y `federacion.yml` (con `id-token: write`) calculan y envían los avisos después de
+  publicar, esperando a que Pages tenga la versión nueva. Nunca hacen fallar la actualización. Los cambios hechos a
+  mano desde la app no avisan.
+
 ## 5. Reglas que no hay que saltarse
 - El token de GitHub de la app se guarda **solo en el móvil**: nunca en `app.html` ni en datos exportados.
 - El modo edición pide una contraseña. En el código solo está su hash: no la escribas en mensajes, textos para
   WhatsApp ni en el repositorio.
 - No cambies ni subas nada al repositorio sin que Eduardo lo pida.
+- Nada de claves privadas en el repositorio ni en mensajes: la VAPID se crea y se queda en Cloudflare, y los tokens de
+  Cloudflare van solo en los secretos de GitHub.
 - Parte siempre del `app.html` más reciente de GitHub, para no perder lo que se guarda desde los móviles.
 - Si hay una copia de la app como artefacto en claude.ai, al hablar con Eduardo di que la has «actualizado», no que
   la has «publicado».
@@ -160,7 +190,9 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 `fuente/pruebas/t*.py` (Playwright para Python con Chrome en `/usr/bin/google-chrome`). `t38.py` y `t39.py` prueban el
 actualizador de la liga municipal (`t39.py` imita la web y no necesita el servidor). `t40.py` prueba cómo se juntan
 los datos nuevos con los cambios propios del móvil, `t41.py` el aviso de resultados pendientes y `t42.py`, la ficha de un
-partido jugado de Gayolas (marcador y lista de goles). Las demás (y `t38.py`) esperan:
+partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzón (en local, con KV en memoria; con
+`WRANGLER=<carpeta con wrangler instalado>` corre en el entorno real de Workers; necesita `pip install http-ece`),
+`t44.py` qué avisos salen de cada cambio y `t45.py` Ajustes › Avisos y `sw.js`. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

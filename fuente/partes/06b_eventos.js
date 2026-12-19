@@ -527,6 +527,7 @@ const ACCIONES = {
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
+  "avisos": () => abrirAvisos(),
   "elegir-liga": () => abrirElegirLiga(),
   "elegir-contexto": () => abrirElegirContexto(),
   // Barra de arriba: Chamartín | Federación, un toque cambia de liga
@@ -689,7 +690,11 @@ window.addEventListener("pagehide", () => { if (temporizadorGuardado) guardar(tr
    11. ARRANQUE
    ===================================================================== */
 (function iniciar() {
-  try { history.replaceState({ n: 0 }, ""); } catch (e) { historialOk = false; }
+  // Abierta desde un aviso (?ctx=fed o ?ctx=mun): en Inicio de esa liga; y se quita de la dirección
+  let deAviso = null;
+  try { deAviso = new URLSearchParams(location.search).get("ctx"); } catch (e) { /* sin parámetros */ }
+  if (deAviso === LIGA_FED || deAviso === "mun") { ui.ctx = deAviso === LIGA_FED && grupoPorId(LIGA_FED) ? LIGA_FED : "mun"; ui.tab = "inicio"; }
+  try { history.replaceState({ n: 0 }, "", deAviso ? location.pathname + location.hash : undefined); } catch (e) { historialOk = false; }
   // El desplazamiento lo controla la app: al cerrar una hoja con «atrás» el navegador no debe devolver la vista a donde estaba
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) { /* sin efecto */ }
   try {

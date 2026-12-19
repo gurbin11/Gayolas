@@ -1,0 +1,15 @@
+# Buzón de avisos de la app de Gayolas (Cloudflare Worker). Lo despliega GitHub
+# (.github/workflows/avisos.yml) con la cuenta de Cloudflare de los secretos del repositorio.
+name = "gayolas-avisos"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+REPO = "gurbin11/Gayolas"
+ORIGENES = "https://gurbin11.github.io"
+
+# Las suscripciones de los móviles. El id lo pone el despliegue (crea el espacio la primera vez).
+[[kv_namespaces]]
+binding = "SUS"
+id = "@@KV_ID@@"
