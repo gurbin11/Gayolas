@@ -52,7 +52,7 @@ with sync_playwright() as p:
     pg.click('[data-action="filtro-liga-reset"]'); W(300)
     ok(ev("ui.filtroGrupo.e.length")==0, 'restablecer filtro')
     # Modo edición: editar un resultado de un grupo
-    ev("activarModoEdicion('Elcapi'); render()"); W(300)
+    ev("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()"); W(300)
     ok(pg.locator('[data-action="liga-edicion"]').count()>0, 'botón editar en Partidos del grupo')
     pg.locator('[data-action="liga-edicion"]').first.click(); W(300)
     pg.locator('.liga-jor[data-j="7"] .match--editable [data-action="editar"]').first.click(); W(400)

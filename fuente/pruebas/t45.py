@@ -11,7 +11,7 @@ import base64, datetime, json, os, shutil
 
 SITIO = '/tmp/site/Gayolas'
 URL = 'http://127.0.0.1:8765/Gayolas/app.html'
-BUZON = 'https://gayolas-avisos.prueba.workers.dev'
+BUZON = 'https://gayolas-avisos.egurbindo92.workers.dev'   # el de verdad (la CSP solo deja conectar con él); las peticiones se interceptan
 res = {'ok': 0, 'fail': 0}
 def ok(c, m):
     res['ok' if c else 'fail'] += 1; print(('OK  ' if c else 'FAIL'), m)

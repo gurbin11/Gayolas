@@ -28,12 +28,23 @@ class KV {
   }
 }
 
+/** Límite de peticiones como el de Cloudflare: «limit» por clave en una ventana de 60 s. */
+class Limite {
+  constructor(limit) { this.limit_ = limit; this.m = new Map(); }
+  async limit({ key }) {
+    const ahora = Date.now(), x = this.m.get(key);
+    if (!x || ahora - x.desde > 60000) { this.m.set(key, { desde: ahora, n: 1 }); return { success: true }; }
+    x.n++;
+    return { success: x.n <= this.limit_ };
+  }
+}
+
 const par = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]);
 const { x, y, d } = await crypto.subtle.exportKey("jwk", par.privateKey);
 const env = {
   SUS: new KV(), VAPID_JWK: JSON.stringify({ x, y, d }), REPO: "gurbin11/Gayolas",
   ORIGENES: "https://gurbin11.github.io,http://127.0.0.1:8765", OIDC_JWKS: jwks, PRUEBAS: "1",
-  GH_DISPATCH: "token-de-prueba", GITHUB_API: jwks.replace(/\/jwks$/, "/gh"),
+  GH_DISPATCH: "token-de-prueba", LIMITE: new Limite(12), GITHUB_API: jwks.replace(/\/jwks$/, "/gh"),
 };
 
 http.createServer(async (req, res) => {

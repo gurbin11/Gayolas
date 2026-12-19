@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: errs.append((m.type,m.text)) if m.type in ('error','warning') else None)
     pg.on('pageerror', lambda e: errs.append(('pageerror',str(e))))
     pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-08T12:00:00+01:00'))
-    pg.goto(URL); pg.wait_for_timeout(400); pg.evaluate("activarModoEdicion('Elcapi'); render()")
+    pg.goto(URL); pg.wait_for_timeout(400); pg.evaluate("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()")
     W=lambda t=250: pg.wait_for_timeout(t)
     ev=pg.evaluate
     sn=lambda: ev('(window.__sn||[]).concat(colaAvisos).concat([document.getElementById("snackbar").textContent])')
@@ -258,7 +258,7 @@ with sync_playwright() as p:
     pg.reload(); W(500)
     ok(ev('datos.campos.map(c=>c.abrev).join()').startswith('POLI,IBM,ROSA') and sorted(ev('datos.campos.map(c=>c.abrev)'))==sorted('POLI,IBM,ROSA,MARC,SRSA,CLAR,MORA'.split(',')), 'datos antiguos sin lista: abreviaturas del archivo')
     # --- Expulsiones, Sanción, aviso de jornada por actualizar y partido del día
-    pg.evaluate("localStorage.clear()"); pg.reload(); W(500); pg.evaluate("activarModoEdicion('Elcapi'); render()")
+    pg.evaluate("localStorage.clear()"); pg.reload(); W(500); pg.evaluate("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()")
     gid5=gid(5)
     ev(f"(()=>{{const d=detalle('{gid5}'); d.participantes=['p01','p02','p03']; guardar();}})()")
     ev(f"abrirDetalleGay('{gid5}')"); W(400); pg.click('.ov [data-action="det-editar"]'); W(300)
@@ -288,7 +288,7 @@ with sync_playwright() as p:
     ctx2=b.new_context(viewport={'width':360,'height':700}, is_mobile=True, has_touch=True, locale='es-ES', timezone_id='Europe/Madrid')
     import datetime
     for iso, esperado, aviso in [('2026-12-13T08:00:00+01:00','HOY · J7',False), ('2026-12-13T21:00:00+01:00','HOY · J7',False), ('2026-12-14T09:00:00+01:00','PRÓXIMO · J8',True)]:
-        p2=ctx2.new_page(); p2.clock.install(time=datetime.datetime.fromisoformat(iso)); p2.goto(URL); p2.wait_for_timeout(400); p2.evaluate("activarModoEdicion('Elcapi'); render()"); p2.wait_for_timeout(200)
+        p2=ctx2.new_page(); p2.clock.install(time=datetime.datetime.fromisoformat(iso)); p2.goto(URL); p2.wait_for_timeout(400); p2.evaluate("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()"); p2.wait_for_timeout(200)
         top=p2.inner_text('.home-prox__top').upper()
         ok(esperado in top and (p2.locator('.home-alerta').count()==1)==aviso and p2.evaluate('document.documentElement.scrollHeight')<=700, f'{iso}: {top!r}, aviso={aviso}')
         p2.close()

@@ -289,7 +289,7 @@ def main(ruta, modo="cada-10"):
     print("Partidos con cambios:", cambios)
     if cambios:
         g["actualizado"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        nuevo = bloque[:i] + json.dumps(datos, ensure_ascii=False, indent=2) + bloque[j + 1:]
+        nuevo = bloque[:i] + json.dumps(datos, ensure_ascii=False, indent=2).replace("<", "\\u003c") + bloque[j + 1:]
         open(ruta, "w", encoding="utf-8").write(s[:a] + nuevo + s[b:])
     # Actas de los partidos jugados (en un archivo aparte, que la app lee al abrir un partido)
     actualizar_actas(g, os.path.join(os.path.dirname(os.path.abspath(ruta)), ARCHIVO_ACTAS), bajar_una_vez)

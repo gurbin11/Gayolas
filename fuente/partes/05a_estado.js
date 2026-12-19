@@ -139,7 +139,9 @@ function abrevCampoAuto(nombre) {
  * Es por dispositivo (no viaja en los datos compartidos) y se mantiene hasta salir de él.
  * En el archivo solo está la huella SHA-256 de la contraseña (sin distinguir mayúsculas), no la contraseña.
  * Ojo: es una protección para evitar cambios por error, no una seguridad fuerte. */
-const HUELLA_EDICION = "7e17d49a20d4b57c0c185e749d1f0c8b344a2a924968c1e8de00c127850ba731";
+// Huella (SHA-256) de la contraseña de edición. Las pruebas ponen la de una contraseña suya (window.__HUELLA_PRUEBAS):
+// la de verdad no se escribe nunca en el repositorio.
+const HUELLA_EDICION = (typeof window !== "undefined" && window.__HUELLA_PRUEBAS) || "7e17d49a20d4b57c0c185e749d1f0c8b344a2a924968c1e8de00c127850ba731";
 const CLAVE_EDICION = "ligaChamartin.gayolas.edicion";
 const CLAVE_RECORDAR = "ligaChamartin.gayolas.edicion.recordar";   // contraseña recordada en este dispositivo (se guarda su huella)
 let modoEdicion = (() => { try { return localStorage.getItem(CLAVE_EDICION) === HUELLA_EDICION; } catch (e) { return false; } })();

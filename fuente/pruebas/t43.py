@@ -54,7 +54,8 @@ if WRANGLER:
     tmp = tempfile.mkdtemp()
     shutil.copy(os.path.join(AQUI, '../../avisos/worker.js'), tmp)
     open(os.path.join(tmp, 'wrangler.toml'), 'w').write(open(os.path.join(AQUI, '../../avisos/wrangler.toml')).read()
-        .replace('@@KV_ID@@', 'local').replace('ORIGENES = "https://gurbin11.github.io"', 'ORIGENES = "https://gurbin11.github.io,http://127.0.0.1:8765"'))
+        .replace('@@KV_ID@@', 'local').replace('ORIGENES = "https://gurbin11.github.io"', 'ORIGENES = "https://gurbin11.github.io,http://127.0.0.1:8765"')
+        .replace('limit = 12', 'limit = 1000'))   # en local todas las peticiones llegan desde la misma IP
     jwk = subprocess.run(['node', os.path.join(AQUI, '../../avisos/vapid.mjs')], capture_output=True, text=True).stdout
     open(os.path.join(tmp, '.dev.vars'), 'w').write(f"VAPID_JWK='{jwk}'\nPRUEBAS=1\nOIDC_JWKS=http://127.0.0.1:{FALSO}/jwks\n"
                                                  f"GH_DISPATCH=token-de-prueba\nGITHUB_API=http://127.0.0.1:{FALSO}/gh\n")
@@ -71,8 +72,9 @@ def kv():
     if WRANGLER: return None
     return json.loads(urllib.request.urlopen(f'http://127.0.0.1:{BUZON}/_kv').read())
 
-def pedir(ruta, datos=None, origen='http://127.0.0.1:8765', token=None, metodo=None):
-    h = {'Content-Type': 'application/json'}
+ips = iter(f'10.0.{i // 250}.{i % 250 + 1}' for i in range(100000))
+def pedir(ruta, datos=None, origen='http://127.0.0.1:8765', token=None, metodo=None, ip=None):
+    h = {'Content-Type': 'application/json', 'CF-Connecting-IP': ip or next(ips)}   # cada petición, de un móvil distinto
     if origen: h['Origin'] = origen
     if token: h['Authorization'] = 'Bearer ' + token
     r = urllib.request.Request(f'http://127.0.0.1:{BUZON}{ruta}', data=None if datos is None else json.dumps(datos).encode(),
@@ -184,6 +186,14 @@ try:
     pedir('/suscribir', {"sub": movil('b2'), "tipos": []})
     k = kv()
     if k is not None: ok(sorted(m['t'] for x, m in k if x.startswith('s:')) == [["res_cha", "horario_cha"]], "Solo queda B (suscribir sin tipos no guarda nada)")
+
+    # Límite: como mucho 12 peticiones por minuto desde una misma IP (en wrangler dev todas llegan desde 127.0.0.1)
+    if not WRANGLER:
+        sts = [pedir('/suscribir', {"sub": movil(f'r{i}'), "tipos": ["res_gay"]}, ip='10.9.9.9')[0] for i in range(13)]
+        st, d, h = pedir('/prueba', {"endpoint": f"http://127.0.0.1:{FALSO}/push/r0"}, ip='10.9.9.9')
+        ok(sts[:12] == [200] * 12 and sts[12] == 429 and st == 429 and h.get('Retry-After') == '60', f"13.ª petición en un minuto desde la misma IP: 429 {sts[-2:]}, {st}")
+        ok(pedir('/suscribir', {"sub": movil('r99'), "tipos": ["res_gay"]}, ip='10.9.9.10')[0] == 200, "Desde otra IP, sí")
+        for i in list(range(12)) + [99]: pedir('/baja', {"endpoint": f"http://127.0.0.1:{FALSO}/push/r{i}"})
 
     # De 40 en 40: 45 móviles más con res_gay
     for i in range(45): pedir('/suscribir', {"sub": movil(f'm{i}'), "tipos": ["res_gay"]})

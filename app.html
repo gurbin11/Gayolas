@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uNxCuD33s5Wt8mvUX96AqTCZSU/nK5DApBCx31wFOt8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -1571,40 +1572,9 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 <input type="file" id="input-importar" accept=".json,application/json" hidden>
 <input type="file" id="input-web" hidden>
 
-<script id="app-script">
-"use strict";
-/* Copia de la propia página tal como llega (antes de pintar nada), para poder generar
-   un app.html nuevo con los datos actualizados (Ajustes › Compartir app actualizada). */
-const PLANTILLA = (() => {
-  try {
-    const html = id => { const el = document.getElementById(id); return el ? el.outerHTML : ""; };
-    return {
-      estilos: document.getElementById("app-estilos").textContent,
-      cuerpo: ["app-iconos", "app-barra", "vista", "app-nav", "snackbar", "input-importar", "input-web"].map(html),
-      script: document.getElementById("app-script").textContent,
-    };
-  } catch (e) { return null; }
-})();
-/* =====================================================================
-   1. DATOS INICIALES — se pueden editar a mano, pero lo cómodo es
-   Ajustes › Compartir app actualizada, que genera un app.html nuevo
-   con los datos del móvil escritos aquí.
-   - actualizado: fecha de estos datos. Si un móvil abre un archivo con
-     datos más nuevos que los suyos, los carga (y pregunta antes si tenía
-     cambios propios).
-   - equipos: id, nombre (tal cual en el calendario) y abreviatura.
-   - partidos: fecha y hora de Madrid "AAAA-MM-DDTHH:MM"; estado programado |
-     jugado | aplazado | incomparecencia; noPresentado = id del equipo que no
-     se presentó; fechaReprogramada = nueva fecha y hora.
-   - jugadores: id, nombre, activo.
-   - detalleGayolas: por id de partido → participantes, goles (equipo "gay" |
-     "rival", parte, minuto, goleador, asistente), descanso, arbitro y
-     convocatoria (por jugador: estado convocado | baja | sin, motivo, nota).
-   - ajustesPuntos: sanciones { equipo, puntos, motivo }.
-   Las marcas @@DATOS_INICIALES_…@@ delimitan el bloque: no las borres.
-   ===================================================================== */
+<script type="application/json" id="app-datos">
 /* @@DATOS_INICIALES_INICIO@@ */
-const DATOS_INICIALES = {
+{
   "version": 1,
   "actualizado": "2026-12-16T14:23:03.000Z",
   "equipos": [
@@ -12517,8 +12487,38 @@ const DATOS_INICIALES = {
       "actualizado": "2026-12-19T18:15:54.000Z"
     }
   ]
-};
+}
 /* @@DATOS_INICIALES_FIN@@ */
+</script>
+<script id="app-script">
+"use strict";
+/* Copia de la propia página tal como llega (antes de pintar nada), para poder generar
+   un app.html nuevo con los datos actualizados (Ajustes › Compartir app actualizada). */
+const PLANTILLA = (() => {
+  try {
+    const html = id => { const el = document.getElementById(id); return el ? el.outerHTML : ""; };
+    return {
+      estilos: document.getElementById("app-estilos").textContent,
+      cuerpo: ["app-iconos", "app-barra", "vista", "app-nav", "snackbar", "input-importar", "input-web"].map(html),
+      script: document.getElementById("app-script").textContent,
+      csp: (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || "",
+    };
+  } catch (e) { return null; }
+})();
+/* =====================================================================
+   1. DATOS INICIALES. Van aparte, en <script type="application/json" id="app-datos"> (justo antes de este
+   script), entre las marcas @@DATOS_INICIALES_…@@: así este script no cambia cuando cambian los datos y la
+   política de seguridad (CSP) puede llevar su huella. Los escriben construir.sh (con los de app.html),
+   las actualizaciones automáticas y Ajustes › Compartir app / Publicar en GitHub. Siempre con «<» escrito
+   como \u003c, para que ningún texto pueda cerrar el script.
+   - actualizado: fecha de estos datos. Si un móvil abre un archivo con datos más nuevos que los suyos, los carga.
+   - equipos, campos, partidos, jugadores, detalleGayolas, grupos, ajustesPuntos: ver CLAUDE.md §3.
+   (Los datos con los que empezó la temporada, comentados, están en fuente/datos_de_partida.js.)
+   ===================================================================== */
+const DATOS_INICIALES = (() => {
+  const el = document.getElementById("app-datos"), t = el ? el.textContent : "";
+  return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+})();
 
 /* =====================================================================
    2. CONSTANTES
@@ -12528,7 +12528,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T13:26Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T19:35Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13026,7 +13026,9 @@ function abrevCampoAuto(nombre) {
  * Es por dispositivo (no viaja en los datos compartidos) y se mantiene hasta salir de él.
  * En el archivo solo está la huella SHA-256 de la contraseña (sin distinguir mayúsculas), no la contraseña.
  * Ojo: es una protección para evitar cambios por error, no una seguridad fuerte. */
-const HUELLA_EDICION = "7e17d49a20d4b57c0c185e749d1f0c8b344a2a924968c1e8de00c127850ba731";
+// Huella (SHA-256) de la contraseña de edición. Las pruebas ponen la de una contraseña suya (window.__HUELLA_PRUEBAS):
+// la de verdad no se escribe nunca en el repositorio.
+const HUELLA_EDICION = (typeof window !== "undefined" && window.__HUELLA_PRUEBAS) || "7e17d49a20d4b57c0c185e749d1f0c8b344a2a924968c1e8de00c127850ba731";
 const CLAVE_EDICION = "ligaChamartin.gayolas.edicion";
 const CLAVE_RECORDAR = "ligaChamartin.gayolas.edicion.recordar";   // contraseña recordada en este dispositivo (se guarda su huella)
 let modoEdicion = (() => { try { return localStorage.getItem(CLAVE_EDICION) === HUELLA_EDICION; } catch (e) { return false; } })();
@@ -14787,16 +14789,14 @@ function fmtInstante(iso) {
 function generarHtml(fecha) {
   if (!PLANTILLA || !PLANTILLA.script || !PLANTILLA.estilos) throw new Error("no se ha podido leer la página");
   const ini = "/* @@DATOS_INICIALES_" + "INICIO@@ */", fin = "/* @@DATOS_INICIALES_" + "FIN@@ */";
-  const a = PLANTILLA.script.indexOf(ini), b = PLANTILLA.script.indexOf(fin);
-  if (a < 0 || b < a) throw new Error("no se encuentra el bloque de datos");
+  // «<» como \u003c: ningún texto de los datos puede cerrar su <script>
   const json = JSON.stringify({ ...datos, actualizado: fecha }, null, 2)
     .replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
-  const script = PLANTILLA.script.slice(0, a + ini.length) + "\nconst DATOS_INICIALES = " + json + ";\n" + PLANTILLA.script.slice(b);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${PLANTILLA.csp ? `<meta http-equiv="Content-Security${"-"}Policy" content="${esc(PLANTILLA.csp)}">\n` : ""}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
 <title>Liga Municipal Chamartín</title>
@@ -14805,7 +14805,12 @@ function generarHtml(fecha) {
 <body>
 ${PLANTILLA.cuerpo.join("\n\n")}
 
-<script id="app-script">${script}<\/script>
+<script type="application/json" id="app-datos">
+${ini}
+${json}
+${fin}
+<\/script>
+<script id="app-script">${PLANTILLA.script}<\/script>
 </body>
 </html>
 `;
@@ -15582,7 +15587,7 @@ function datosDeHtml(texto) {
 
 /** Fecha de los datos y versión de la app que hay ahora en GitHub (para no pisar nada más nuevo). */
 function infoDeHtml(texto) {
-  const i = texto.indexOf("const DATOS_INICIALES");
+  const i = texto.indexOf("/* @@DATOS_INICIALES_" + "INICIO@@ */");
   const act = i >= 0 ? /actualizado"?\s*:\s*"([^"]+)"/.exec(texto.slice(i, i + 4000)) : null;
   const ver = /const VERSION_APP = "([^"]*)"/.exec(texto);
   return { actualizado: act ? act[1] : null, version: ver && !ver[1].startsWith("@@") ? ver[1] : "" };

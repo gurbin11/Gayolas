@@ -18,6 +18,8 @@
 //
 // Variables (wrangler.toml): REPO (dueño/repositorio de GitHub), ORIGENES (webs desde las que se puede suscribir,
 // separadas por comas). KV: SUS (las suscripciones, «s:<huella>», y los avisos ya enviados, «h:<id>»).
+// LIMITE (límite de peticiones de Cloudflare): /suscribir, /baja y /prueba, como mucho 12 por minuto desde una misma
+// dirección IP, para que nadie llene el buzón de móviles falsos ni gaste su cupo diario.
 
 export const TIPOS = ["res_gay", "cambio_gay", "res_cha", "horario_cha", "res_fed"];
 const AUDIENCIA = "gayolas-avisos";
@@ -158,6 +160,14 @@ function validarSub(sub, env) {
 }
 const claveSub = endpoint => huella(endpoint).then(h => "s:" + h);
 
+/** ¿Ha hecho demasiadas peticiones esta dirección IP en el último minuto? (sin el límite configurado, nunca) */
+async function frenar(req, env) {
+  if (!env.LIMITE) return false;
+  const ip = req.headers.get("CF-Connecting-IP") || "desconocida";
+  try { return !(await env.LIMITE.limit({ key: "movil:" + ip })).success; }
+  catch (e) { return false; }   // si el límite falla, se deja pasar: el buzón sigue funcionando
+}
+
 /* ---------- Respuestas ---------- */
 function cors(req, env) {
   const origen = req.headers.get("Origin") || "";
@@ -238,6 +248,7 @@ export default {
 
       // Lo demás lo pide la app desde el móvil: solo desde sus webs
       if (!c["Access-Control-Allow-Origin"]) return json({ error: "origen no permitido" }, 403);
+      if (await frenar(req, env)) return json({ error: "demasiadas peticiones: espera un minuto" }, 429, { ...c, "Retry-After": "60" });
       const datos = await leerJson(req);
       if (url.pathname === "/suscribir") {
         const mal = validarSub(datos.sub, env);

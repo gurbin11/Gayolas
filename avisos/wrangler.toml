@@ -14,6 +14,15 @@ crons = ["*/10 7-22 * * *"]
 REPO = "gurbin11/Gayolas"
 ORIGENES = "https://gurbin11.github.io"
 
+# Límite de peticiones de los móviles (/suscribir, /baja, /prueba): 12 por minuto desde una misma IP.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "4711"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60
+
 # Las suscripciones de los móviles. El id lo pone el despliegue (crea el espacio la primera vez).
 [[kv_namespaces]]
 binding = "SUS"

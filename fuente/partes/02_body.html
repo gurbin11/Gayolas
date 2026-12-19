@@ -103,6 +103,11 @@
 <input type="file" id="input-importar" accept=".json,application/json" hidden>
 <input type="file" id="input-web" hidden>
 
+<script type="application/json" id="app-datos">
+/* @@DATOS_INICIALES_INICIO@@ */
+{}
+/* @@DATOS_INICIALES_FIN@@ */
+</script>
 <script id="app-script">
 "use strict";
 /* Copia de la propia página tal como llega (antes de pintar nada), para poder generar
@@ -114,25 +119,7 @@ const PLANTILLA = (() => {
       estilos: document.getElementById("app-estilos").textContent,
       cuerpo: ["app-iconos", "app-barra", "vista", "app-nav", "snackbar", "input-importar", "input-web"].map(html),
       script: document.getElementById("app-script").textContent,
+      csp: (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || "",
     };
   } catch (e) { return null; }
 })();
-/* =====================================================================
-   1. DATOS INICIALES — se pueden editar a mano, pero lo cómodo es
-   Ajustes › Compartir app actualizada, que genera un app.html nuevo
-   con los datos del móvil escritos aquí.
-   - actualizado: fecha de estos datos. Si un móvil abre un archivo con
-     datos más nuevos que los suyos, los carga (y pregunta antes si tenía
-     cambios propios).
-   - equipos: id, nombre (tal cual en el calendario) y abreviatura.
-   - partidos: fecha y hora de Madrid "AAAA-MM-DDTHH:MM"; estado programado |
-     jugado | aplazado | incomparecencia; noPresentado = id del equipo que no
-     se presentó; fechaReprogramada = nueva fecha y hora.
-   - jugadores: id, nombre, activo.
-   - detalleGayolas: por id de partido → participantes, goles (equipo "gay" |
-     "rival", parte, minuto, goleador, asistente), descanso, arbitro y
-     convocatoria (por jugador: estado convocado | baja | sin, motivo, nota).
-   - ajustesPuntos: sanciones { equipo, puntos, motivo }.
-   Las marcas @@DATOS_INICIALES_…@@ delimitan el bloque: no las borres.
-   ===================================================================== */
-/* @@DATOS_INICIALES_INICIO@@ */

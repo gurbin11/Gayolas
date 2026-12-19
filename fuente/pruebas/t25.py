@@ -32,7 +32,7 @@ with sync_playwright() as p:
     ok('Día y hora por confirmar' in j14 and 'dom 10 ene' in j14, 'J14: domingo 10 ene, día y hora por confirmar')
     ev("document.querySelector('.liga-jor[data-j=\"14\"]').scrollIntoView()"); W(200); pg.screenshot(path='shots/444_fed4_j14.png')
     # 3) Poner a mano día y hora a un partido sin confirmar
-    ev("activarModoEdicion('Elcapi'); render()"); W()
+    ev("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()"); W()
     ev("abrirEditar('fed_j14p1')"); W(400)
     ok(pg.locator('.ov input[data-k="fh"]').count()==1, 'editor: Día y hora del partido')
     pg.fill('.ov input[data-k="fh"]', '2027-01-09T18:30'); pg.click('.ov [data-action="guardar"]'); W(500)

@@ -14,7 +14,7 @@ with sync_playwright() as p:
     sh=lambda n: pg.screenshot(path=f'shots/{n}.png')
     ev("datos.jugadores.forEach(j=>j.dorsal=null); render()")   # (los datos reales ya traen dorsales: se parte de cero)
     ok(all(j['dorsal'] is None for j in ev("datos.jugadores")), 'datos sin dorsal: null')
-    ev("activarModoEdicion('Elcapi'); render()")
+    ev("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()")
     pg.click('.nav-btn[data-tab="equipo"]'); W(); pg.click('[data-action="sub-equipo"][data-v="jugadores"]'); W()
     ok(pg.locator('.ptable tbody .dorsal--sin').count()==ev("datos.jugadores.length"), 'sin dorsal: camiseta vacía')
     # Poner dorsales

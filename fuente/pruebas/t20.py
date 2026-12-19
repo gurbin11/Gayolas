@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.click('.icon-btn[data-action="ajustes"]'); W(400)
     ok(pg.locator('.ov [data-action="publicar-github"]').count()==0, 'sin modo edición no aparece')
     ev('cerrarTodo()'); W(300)
-    ev("activarModoEdicion('Elcapi'); render()"); W(200)
+    ev("modoEdicion = true, localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); render()"); W(200)
     pg.click('.icon-btn[data-action="ajustes"]'); W(400)
     ok(pg.locator('.ov [data-action="publicar-github"]').count()==1, 'en modo edición aparece Publicar en GitHub')
     pg.click('.ov [data-action="publicar-github"]'); W(400); sh('350_gh_config')

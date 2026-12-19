@@ -271,7 +271,7 @@ def leer(ruta):
 
 
 def escribir(ruta, s, a, b, bloque, i, j, datos):
-    nuevo = bloque[:i] + json.dumps(datos, ensure_ascii=False, indent=2) + bloque[j + 1:]
+    nuevo = bloque[:i] + json.dumps(datos, ensure_ascii=False, indent=2).replace("<", "\\u003c") + bloque[j + 1:]
     open(ruta, "w", encoding="utf-8").write(s[:a] + nuevo + s[b:])
 
 

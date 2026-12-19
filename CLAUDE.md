@@ -14,10 +14,12 @@ El dueño es Eduardo. **Respóndele siempre en español**, de forma breve y clar
 
 | Ruta | Qué es |
 |---|---|
-| `app.html` | La app entera, con los datos dentro (entre `/* @@DATOS_INICIALES_INICIO@@ */` y `/* @@DATOS_INICIALES_FIN@@ */`). Es lo que se publica. |
+| `app.html` | La app entera. Los datos van en su propio `<script type="application/json" id="app-datos">`, entre `/* @@DATOS_INICIALES_INICIO@@ */` y `/* @@DATOS_INICIALES_FIN@@ */`, antes del script de la app. Es lo que se publica. |
 | `fuente/partes/` | El código de la app, en partes, para editarlo cómodo (ver §2). |
 | `fuente/construir.sh` | Monta `app.html` desde las partes **conservando los datos del `app.html` actual**. |
-| `fuente/con_datos.py` | Pone en una app recién montada el bloque de datos de otro `app.html`. |
+| `fuente/con_datos.py` | Pone en una app recién montada el bloque de datos de otro `app.html` (lee el formato de antes y el de ahora; escribe «<» como `\u003c`). |
+| `fuente/csp.py` | Pone la política de seguridad (CSP) en `app.html`: huella del script de la app y webs con las que puede conectarse. |
+| `fuente/datos_de_partida.js` | Los datos con los que empezó la temporada (de referencia; no se montan). |
 | `fuente/pruebas/` | Pruebas con Playwright (ver §7). |
 | `federacion_actas.json` | Actas de los partidos de la Federación (goles, tarjetas, alineaciones). Las baja GitHub. |
 | `herramientas/actualizar_federacion.py` | Programa que pone al día la Federación desde rffm.es. |
@@ -37,8 +39,9 @@ El dueño es Eduardo. **Respóndele siempre en español**, de forma breve y clar
    de `06b_eventos.js`, así que las partes nuevas van antes de esa. El orden de montaje está en `construir.sh`.
 2. Antes de tocar nada, trae lo último de GitHub (`git fetch` + `git reset --hard origin/main`). El `app.html` de
    GitHub cambia solo: lo cambian las actualizaciones automáticas y los móviles, al subir datos desde la app.
-3. `sh fuente/construir.sh` monta `app.html` con el código nuevo y **los datos que ya tenía**. No uses nunca los
-   datos de `03_data.js` para publicar: son solo los de partida y machacarían lo que se ha ido guardando.
+3. `sh fuente/construir.sh` monta `app.html` con el código nuevo y **los datos que ya tenía**, y al final le pone la CSP
+   (`csp.py`). No uses nunca `fuente/datos_de_partida.js` para publicar: son solo los de partida y machacarían lo que se
+   ha ido guardando.
 4. Comprueba la sintaxis del script (por ejemplo, con `node` y `new Function(código)`) y pasa las pruebas (§7).
 5. Sube solo cuando Eduardo lo pida, en commits pequeños con mensaje en español.
 
@@ -53,6 +56,10 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   con el selector «Chamartín | Federación» para cambiar de liga con un toque.
 
 ## 3. Datos (bloque `DATOS_INICIALES` de `app.html`)
+
+Van como JSON en `<script type="application/json" id="app-datos">`, y `03_data.js` los lee de ahí. **Todo el que los
+escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), para que ningún texto pueda cerrar el
+`<script>`: los actualizadores de Python, `con_datos.py` y la app al publicar (`generarHtml`).
 
 - `equipos` (liga de Gayolas): `{ id, nombre, abrev, aliasWeb[] }`. `gay` es Gayolas. `aliasWeb` son los nombres
   con que aparece en la web del Ayuntamiento.
@@ -148,7 +155,8 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   (solo desde `ORIGENES`) y `POST /enviar` (solo el robot de GitHub, con su **token OIDC**: firma de GitHub, audiencia
   `gayolas-avisos` y `repository` = `REPO`; no hay contraseña compartida). Guarda los móviles en KV (`s:<huella>`, tipos
   en metadata), cifra cada aviso (aes128gcm) y lo firma con VAPID (secreto `VAPID_JWK`, solo en Cloudflare). Envía de 40
-  en 40 (cursor) y no repite un aviso (`h:<id>`, 30 días). Borra los móviles que ya no existen (404/410).
+  en 40 (cursor) y no repite un aviso (`h:<id>`, 30 días). Borra los móviles que ya no existen (404/410). `/suscribir`,
+  `/baja` y `/prueba` admiten como mucho 12 peticiones por minuto desde una misma IP (límite `LIMITE` de Cloudflare).
 - **Cada 10 minutos** (cron del Worker, `*/10 7-22 * * *` UTC) el buzón lanza `federacion.yml` por `workflow_dispatch` con
   `modo: cada-10` (el programa decide si toca). Usa el secreto `GH_DISPATCH` (token de grano fino de GitHub, solo este
   repositorio, «Actions: Read and write»), que el despliegue copia del secreto de GitHub `GH_DISPATCH_TOKEN`. Sin él, solo
@@ -175,7 +183,15 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   Cloudflare van solo en los secretos de GitHub.
 - Parte siempre del `app.html` más reciente de GitHub, para no perder lo que se guarda desde los móviles.
 - Si hay una copia de la app como artefacto en claude.ai, al hablar con Eduardo di que la has «actualizado», no que
-  la has «publicado».
+  la has «publicado». A esa copia se le quita la `<meta>` de la CSP (el visor de claude.ai mete sus propios scripts).
+- **Política de seguridad (CSP):** solo se ejecuta el script de la app (por su huella) y solo se conecta con la propia
+  web, `api.github.com`, `api.open-meteo.com` y el buzón de `avisos.json`. Nada de `onclick=` ni `<script>` nuevos en el
+  HTML (la app usa `data-action`); si la app tiene que hablar con otra web, añádela en `csp.py`. Si cambia la dirección
+  del buzón, vuelve a montar la app. La app copia la CSP al generar un `app.html` nuevo (`PLANTILLA.csp`).
+- **La contraseña de edición no va en ningún archivo, tampoco en las pruebas:** usan `modoEdicion = true` o una
+  contraseña suya con `window.__HUELLA_PRUEBAS` (`t14.py`).
+- Las acciones de GitHub van fijadas por su commit (y wrangler y Playwright, por versión): al actualizarlas, cambia el
+  SHA y el comentario de la versión.
 
 ## 6. Funciones principales (para orientarse en el código)
 - Inicio, Clasificación, Partidos (Calendario / Liga / Vista cruzada) y Equipo, para la liga municipal y para la
@@ -201,8 +217,9 @@ actualizador de la liga municipal (`t39.py` imita la web y no necesita el servid
 los datos nuevos con los cambios propios del móvil, `t41.py` el aviso de resultados pendientes y `t42.py`, la ficha de un
 partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzón (en local, con KV en memoria; con
 `WRANGLER=<carpeta con wrangler instalado>` corre en el entorno real de Workers; necesita `pip install http-ece`),
-`t44.py` qué avisos salen de cada cambio (`t43.py` también prueba el cron que lanza la Federación) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación
-sacados del acta (sin red). Las demás (y `t38.py`) esperan:
+`t44.py` qué avisos salen de cada cambio (`t43.py` también prueba el cron que lanza la Federación y el límite de
+peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación sacados del acta (sin red).
+`t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

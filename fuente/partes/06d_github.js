@@ -70,7 +70,7 @@ function datosDeHtml(texto) {
 
 /** Fecha de los datos y versión de la app que hay ahora en GitHub (para no pisar nada más nuevo). */
 function infoDeHtml(texto) {
-  const i = texto.indexOf("const DATOS_INICIALES");
+  const i = texto.indexOf("/* @@DATOS_INICIALES_" + "INICIO@@ */");
   const act = i >= 0 ? /actualizado"?\s*:\s*"([^"]+)"/.exec(texto.slice(i, i + 4000)) : null;
   const ver = /const VERSION_APP = "([^"]*)"/.exec(texto);
   return { actualizado: act ? act[1] : null, version: ver && !ver[1].startsWith("@@") ? ver[1] : "" };

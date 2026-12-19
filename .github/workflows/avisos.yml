@@ -36,13 +36,13 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 (fijada por su commit)
       - name: ¿Está la cuenta de Cloudflare?
         id: cuenta
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "lista=si" >> "$GITHUB_OUTPUT"
           else echo "::notice::Faltan los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID: los avisos siguen sin activar."; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0 (fijada por su commit)
         if: steps.cuenta.outputs.lista == 'si'
         with:
           node-version: "22"
@@ -51,7 +51,7 @@ jobs:
         run: |
           set -e
           DIR="$RUNNER_TEMP/buzon"; mkdir -p "$DIR/vacio"
-          ( cd "$DIR" && npm install -s --no-audit --no-fund wrangler@4 >/dev/null )
+          ( cd "$DIR" && npm install -s --no-audit --no-fund wrangler@4.176.0 >/dev/null )
           W="$DIR/node_modules/.bin/wrangler"
           # La primera lista JSON de la salida de wrangler (antes puede haber avisos como «▲ [WARNING] …»)
           primer_json() { python3 -c '

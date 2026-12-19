@@ -243,16 +243,14 @@ function fmtInstante(iso) {
 function generarHtml(fecha) {
   if (!PLANTILLA || !PLANTILLA.script || !PLANTILLA.estilos) throw new Error("no se ha podido leer la página");
   const ini = "/* @@DATOS_INICIALES_" + "INICIO@@ */", fin = "/* @@DATOS_INICIALES_" + "FIN@@ */";
-  const a = PLANTILLA.script.indexOf(ini), b = PLANTILLA.script.indexOf(fin);
-  if (a < 0 || b < a) throw new Error("no se encuentra el bloque de datos");
+  // «<» como \u003c: ningún texto de los datos puede cerrar su <script>
   const json = JSON.stringify({ ...datos, actualizado: fecha }, null, 2)
     .replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
-  const script = PLANTILLA.script.slice(0, a + ini.length) + "\nconst DATOS_INICIALES = " + json + ";\n" + PLANTILLA.script.slice(b);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${PLANTILLA.csp ? `<meta http-equiv="Content-Security${"-"}Policy" content="${esc(PLANTILLA.csp)}">\n` : ""}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
 <title>Liga Municipal Chamartín</title>
@@ -261,7 +259,12 @@ function generarHtml(fecha) {
 <body>
 ${PLANTILLA.cuerpo.join("\n\n")}
 
-<script id="app-script">${script}<\/script>
+<script type="application/json" id="app-datos">
+${ini}
+${json}
+${fin}
+<\/script>
+<script id="app-script">${PLANTILLA.script}<\/script>
 </body>
 </html>
 `;
