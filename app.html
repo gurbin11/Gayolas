@@ -844,20 +844,44 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .md-eq.es-propio { color: var(--color-brand); }
 .md-score { font-size: 2rem; font-weight: 800; line-height: 1.05; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .md-score small { display: block; font-size: 14px; font-weight: 700; color: var(--grey-ink); margin-top: 4px; }
-.md-chips { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 0; }
-.md-chips:empty { display: none; }
-.tl { position: relative; padding: 4px 0; }
-.tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-border-strong); }
-.tl-fila { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; width: 50%; padding: 5px 12px; font-size: 15px; line-height: 1.3; }
-.tl--l { justify-content: flex-end; text-align: right; }
-.tl--v { margin-left: 50%; }
-.tl-fila::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--grey); }
-.tl--l::after { right: -5px; } .tl--v::after { left: -5px; }
-.tl--gay::after { background: var(--color-brand); }
-.tl-marc { font-weight: 800; font-variant-numeric: tabular-nums; }
-.tl--gay .tl-txt { color: var(--color-brand); font-weight: 700; }
-.tl-min { font-size: 14px; color: var(--color-muted); }
-.tl-sep { position: relative; z-index: 1; width: max-content; margin: 4px auto; padding: 2px 10px; border-radius: 999px; background: var(--color-surface); font-size: 14px; font-weight: 800; color: var(--color-brand); }
+/* Marcador del partido de Gayolas: escudos, resultado grande, etiqueta V/E/D y descanso */
+.md--gay { align-items: start; padding: 16px 8px 14px; }
+.md-eq--esc { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; }
+.md-eq--esc .eq-link { color: var(--color-text); }
+.md-eq--esc.es-propio .eq-link { color: var(--color-brand); }
+.md-esc { display: grid; place-items: center; width: 52px; height: 52px; }
+.md-esc .ic.ic--escudo { width: 46px; height: 52px; }
+.md-esc--txt { width: 48px; height: 48px; margin: 2px 0; border-radius: 50%; background: #fff; border: 2px solid var(--color-border-strong); color: var(--grey-ink); font-size: 14px; font-weight: 800; }
+.md-centro { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.md-score--res { display: flex; align-items: center; gap: 8px; font-size: 2.75rem; line-height: 1; }
+.md-score--txt { padding-top: 6px; font-size: 1.75rem; }
+.md-guion { font-size: 1.75rem; font-weight: 600; color: var(--grey-ink); }
+.md-menos { color: #667085; }
+.md-res { padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; color: #fff; }
+.md-res--V { background: var(--win); }
+.md-res--D { background: var(--loss); }
+.md-res--E { background: var(--draw); color: var(--draw-on); }
+.md-desc { font-size: 14px; font-weight: 700; color: var(--grey-ink); }
+/* Goles del partido de Gayolas: lista por partes */
+.gl { margin-top: 12px; }
+.gl-lista { list-style: none; margin: 0; padding: 0; }
+.gl-parte { margin: 12px 0 2px; font-size: 13px; font-weight: 800; color: var(--grey-ink); text-transform: uppercase; letter-spacing: .04em; }
+.gl-parte:first-child { margin-top: 2px; }
+.gl-nada { padding: 6px 0; font-size: 14px; color: var(--grey-ink); font-style: italic; }
+.gl-fila { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 15px; }
+.gl-fila:has(+ .gl-parte), .gl-fila:last-child { border-bottom: 0; }
+.gl-marc { flex: none; min-width: 50px; padding: 3px 6px; border-radius: 8px; background: var(--grey-tint); color: var(--grey-ink); text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gl-marc b { font-weight: 800; color: var(--color-text); }
+.gl--gay .gl-marc { background: var(--gay-tint); color: var(--color-brand); }
+.gl--gay .gl-marc b { color: var(--color-brand); }
+.gl-ic.ic { width: 18px; height: 18px; color: #98a2b3; }
+.gl--gay .gl-ic.ic { color: var(--color-brand); }
+.gl-ic.ic.ic--pp { color: var(--loss); }
+.gl-txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.gl-q { font-weight: 600; color: var(--grey-ink); }
+.gl--gay .gl-q { font-weight: 800; color: var(--color-brand); }
+.gl-txt small { display: block; margin-top: 1px; font-size: 14px; color: var(--grey-ink); }
+.gl-min { flex: none; font-size: 14px; color: var(--grey-ink); }
 .det-info { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--color-bg); border: 1px solid var(--color-border); }
 .det-info > div { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
 .det-info .ic { color: var(--color-brand); width: 20px; height: 20px; margin-top: 1px; }
@@ -12483,7 +12507,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T09:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T10:09Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13708,24 +13732,38 @@ function textoGol(g) {
   if (g.goleador === "pp") return "En propia";
   return "";
 }
-/** Goles en orden cronológico, cada uno bajo el equipo que lo marcó, con el marcador tras el gol. */
+/** Goles del partido de Gayolas en una lista, por partes, con el marcador tras cada gol (en negrita, el número que sube),
+ *  el goleador y, debajo, la asistencia. Los del rival, en gris; los goles en propia puerta, con el balón rojo. */
 function lineaGoles(p, d) {
   const goles = ordenarGoles(d.goles);
   if (!goles.length) return "";
-  const localGay = p.local === EQUIPO_PROPIO;
-  let gl = 0, gv = 0, sep = false;
+  const localGay = p.local === EQUIPO_PROPIO, rival = localGay ? p.visitante : p.local;
+  const conPartes = goles.every(g => g.parte === 1 || g.parte === 2);
+  const cab = n => `<li class="gl-parte">${n}ª parte</li>`, sinGoles = `<li class="gl-nada">Sin goles</li>`;
+  let gl = 0, gv = 0, parte = 0;
   const filas = [];
-  const separador = () => `<div class="tl-sep">Descanso · ${gl}-${gv}</div>`;
-  goles.forEach((g, i) => {
-    if (!sep && g.parte === 2 && goles.slice(0, i).every(x => x.parte === 1)) { filas.push(separador()); sep = true; }
-    const paraLocal = (g.equipo === "gay") === localGay;
+  goles.forEach(g => {
+    if (conPartes && g.parte !== parte) {
+      if (g.parte === 2 && parte === 0) filas.push(cab(1), sinGoles);
+      filas.push(cab(g.parte)); parte = g.parte;
+    }
+    const gay = g.equipo === "gay", paraLocal = gay === localGay;
     if (paraLocal) gl++; else gv++;
-    const t = textoGol(g);
-    filas.push(`<div class="tl-fila ${paraLocal ? "tl--l" : "tl--v"} ${g.equipo === "gay" ? "tl--gay" : ""}">
-      <span class="tl-marc">${gl}-${gv}</span>${t ? `<span class="tl-txt">${esc(t)}</span>` : ""}${Number.isInteger(g.minuto) ? `<span class="tl-min">${g.minuto}'</span>` : ""}</div>`);
+    const gol = String(g.goleador || "");
+    let quien, extra = "", pp = false;
+    if (gay) {
+      if (jugadorPorId(gol)) quien = nombreJug(gol);
+      else if (gol === "pp") { quien = "En propia de " + nombreCorto(rival); pp = true; }
+      else quien = "Gol de " + nombreEq(EQUIPO_PROPIO);
+      if (jugadorPorId(g.asistente)) extra = "Asistencia de " + nombreJug(g.asistente);
+    } else if (gol.startsWith("pp:")) { quien = jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?"; extra = "En propia puerta"; pp = true; }
+    else if (gol === "pp") { quien = "En propia de " + nombreEq(EQUIPO_PROPIO); pp = true; }
+    else quien = "Gol de " + nombreCorto(rival);
+    const marc = paraLocal ? `<b>${gl}</b>-${gv}` : `${gl}-<b>${gv}</b>`;
+    filas.push(`<li class="gl-fila ${gay ? "gl--gay" : "gl--riv"}"><span class="gl-marc">${marc}</span>${ic("ball", "gl-ic" + (pp ? " ic--pp" : ""))}<span class="gl-txt"><span class="gl-q">${esc(quien)}</span>${extra ? `<small>${esc(extra)}</small>` : ""}</span>${Number.isInteger(g.minuto) ? `<span class="gl-min">${g.minuto}'</span>` : ""}</li>`);
   });
-  if (!sep && goles.every(g => g.parte === 1)) filas.push(separador());
-  return `<div class="tl">${filas.join("")}</div>`;
+  if (conPartes && parte === 1) filas.push(cab(2), sinGoles);
+  return `<section class="card sec gl" aria-label="Goles"><h3 class="sec__title">${ic("ball")} Goles</h3><ol class="gl-lista">${filas.join("")}</ol></section>`;
 }
 
 /* =====================================================================
@@ -15892,7 +15930,7 @@ const MANUAL = [
       <li>Calendario: guarda el partido en el calendario del móvil, con la hora, el pabellón y su dirección, y un aviso dos horas antes. En el iPhone se abre para añadirlo; en Android se descarga y, al abrirlo, se elige el calendario. Si el partido cambia, se puede volver a añadir y se actualiza el mismo evento (en la mayoría de calendarios). Solo sale en partidos por jugar con la hora ya fijada.</li>
       <li>Ver jornada: todos los partidos de esa jornada.</li></ul>
     <p><b>Detalle (partidos jugados)</b></p>
-    <ul><li>Marcador y goles, con goleador, asistente y parte. Si los goles apuntados no cuadran con el resultado, sale un aviso.</li>
+    <ul><li>Marcador, con el resultado (Victoria, Empate o Derrota) y el descanso. Debajo, los goles por partes: cómo iba el marcador tras cada uno, quién lo marcó y, debajo, la asistencia. Los del rival salen en gris y los goles en propia puerta, con el balón rojo. Si los goles apuntados no cuadran con el resultado, sale un aviso.</li>
       <li>Árbitro, quién pagó las cañas, expulsiones y quiénes jugaron.</li>
       <li>Destacados del partido: El crack, El dandy, Vaya día y El duro.</li>
       <li>Crónica, si se ha escrito.</li></ul>
@@ -16173,16 +16211,22 @@ function metaPartido(p) {
     ${p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (fecha original: ${esc(fmtDia(p.fecha))})</p>` : ""}
     ${esGay(p) ? bloqueTiempo(p, "tiempo--det", "det") : ""}`;
 }
+/** Marcador del partido de Gayolas: escudos (el rival, con su abreviatura), resultado grande, etiqueta V/E/D y descanso. */
 function marcadorGrande(p, d) {
-  const s = situacion(p), local = p.local === EQUIPO_PROPIO;
+  const s = situacion(p);
   const res = tieneResultado(s) && !s.anulado ? resultadoPara(p, EQUIPO_PROPIO) : null;
   const desc = d ? (descansoCalculado(p, d) || (d.descanso && d.descanso.local != null && d.descanso.visitante != null ? d.descanso : null)) : null;
-  const centro = s.tipo === "jugado" ? `${p.golesLocal} - ${p.golesVisitante}` : s.tipo === "inc" ? "INC" : s.tipo === "pendiente" ? "? - ?" : (fmtHora(s.fecha) || "vs");
-  return `<div class="md ${res ? "md--" + res : ""} ${s.anulado ? "md--anul" : ""}">
-    <div class="md-eq ${local ? "es-propio" : ""}">${btnEq(p.local)}<small>Local</small></div>
-    <div class="md-score">${esc(centro)}${desc && tieneResultado(s) ? `<small>Descanso ${desc.local}-${desc.visitante}</small>` : ""}</div>
-    <div class="md-eq ${!local ? "es-propio" : ""}">${btnEq(p.visitante)}<small>Visitante</small></div></div>
-    <div class="md-chips">${res ? `${circulo(res)} <b>${RES_TXT[res]}</b>` : ""}${s.anulado ? `<span class="chip">Anulado</span>` : ""}${s.tipo === "pendiente" ? `<span class="chip chip--outline">Falta el resultado</span>` : ""}</div>`;
+  const escudo = id => id === EQUIPO_PROPIO ? `<span class="md-esc">${ic("escudo", "ic--escudo")}</span>`
+    : `<span class="md-esc md-esc--txt" aria-hidden="true">${esc(abrevEq(id))}</span>`;
+  const eq = (id, lado) => `<div class="md-eq md-eq--esc ${id === EQUIPO_PROPIO ? "es-propio" : ""}">${escudo(id)}${btnEq(id, "", nombreCorto(id))}<span class="sr-only">(${lado})</span></div>`;
+  let centro;
+  if (s.tipo === "jugado") {
+    const gl = p.golesLocal, gv = p.golesVisitante;
+    centro = `<span class="md-score md-score--res" aria-label="${gl} a ${gv}"><span class="${gl < gv ? "md-menos" : ""}">${gl}</span><span class="md-guion">–</span><span class="${gv < gl ? "md-menos" : ""}">${gv}</span></span>`;
+  } else centro = `<span class="md-score md-score--txt">${esc(s.tipo === "inc" ? "INC" : s.tipo === "pendiente" ? "? – ?" : (fmtHora(s.fecha) || "vs"))}</span>`;
+  return `<div class="md md--gay ${res ? "md--" + res : ""} ${s.anulado ? "md--anul" : ""}">${eq(p.local, "local")}
+    <div class="md-centro">${centro}${res ? `<span class="md-res md-res--${res}">${RES_TXT[res]}</span>` : ""}${s.anulado ? `<span class="chip">Anulado</span>` : ""}${s.tipo === "pendiente" ? `<span class="chip chip--outline">Falta el resultado</span>` : ""}${desc && tieneResultado(s) ? `<small class="md-desc">Descanso ${desc.local}-${desc.visitante}</small>` : ""}</div>
+    ${eq(p.visitante, "visitante")}</div>`;
 }
 
 /* ----- Detalle de un partido jugado: lectura y, tras pulsar Editar, edición ----- */

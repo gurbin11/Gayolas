@@ -193,24 +193,38 @@ function textoGol(g) {
   if (g.goleador === "pp") return "En propia";
   return "";
 }
-/** Goles en orden cronológico, cada uno bajo el equipo que lo marcó, con el marcador tras el gol. */
+/** Goles del partido de Gayolas en una lista, por partes, con el marcador tras cada gol (en negrita, el número que sube),
+ *  el goleador y, debajo, la asistencia. Los del rival, en gris; los goles en propia puerta, con el balón rojo. */
 function lineaGoles(p, d) {
   const goles = ordenarGoles(d.goles);
   if (!goles.length) return "";
-  const localGay = p.local === EQUIPO_PROPIO;
-  let gl = 0, gv = 0, sep = false;
+  const localGay = p.local === EQUIPO_PROPIO, rival = localGay ? p.visitante : p.local;
+  const conPartes = goles.every(g => g.parte === 1 || g.parte === 2);
+  const cab = n => `<li class="gl-parte">${n}ª parte</li>`, sinGoles = `<li class="gl-nada">Sin goles</li>`;
+  let gl = 0, gv = 0, parte = 0;
   const filas = [];
-  const separador = () => `<div class="tl-sep">Descanso · ${gl}-${gv}</div>`;
-  goles.forEach((g, i) => {
-    if (!sep && g.parte === 2 && goles.slice(0, i).every(x => x.parte === 1)) { filas.push(separador()); sep = true; }
-    const paraLocal = (g.equipo === "gay") === localGay;
+  goles.forEach(g => {
+    if (conPartes && g.parte !== parte) {
+      if (g.parte === 2 && parte === 0) filas.push(cab(1), sinGoles);
+      filas.push(cab(g.parte)); parte = g.parte;
+    }
+    const gay = g.equipo === "gay", paraLocal = gay === localGay;
     if (paraLocal) gl++; else gv++;
-    const t = textoGol(g);
-    filas.push(`<div class="tl-fila ${paraLocal ? "tl--l" : "tl--v"} ${g.equipo === "gay" ? "tl--gay" : ""}">
-      <span class="tl-marc">${gl}-${gv}</span>${t ? `<span class="tl-txt">${esc(t)}</span>` : ""}${Number.isInteger(g.minuto) ? `<span class="tl-min">${g.minuto}'</span>` : ""}</div>`);
+    const gol = String(g.goleador || "");
+    let quien, extra = "", pp = false;
+    if (gay) {
+      if (jugadorPorId(gol)) quien = nombreJug(gol);
+      else if (gol === "pp") { quien = "En propia de " + nombreCorto(rival); pp = true; }
+      else quien = "Gol de " + nombreEq(EQUIPO_PROPIO);
+      if (jugadorPorId(g.asistente)) extra = "Asistencia de " + nombreJug(g.asistente);
+    } else if (gol.startsWith("pp:")) { quien = jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?"; extra = "En propia puerta"; pp = true; }
+    else if (gol === "pp") { quien = "En propia de " + nombreEq(EQUIPO_PROPIO); pp = true; }
+    else quien = "Gol de " + nombreCorto(rival);
+    const marc = paraLocal ? `<b>${gl}</b>-${gv}` : `${gl}-<b>${gv}</b>`;
+    filas.push(`<li class="gl-fila ${gay ? "gl--gay" : "gl--riv"}"><span class="gl-marc">${marc}</span>${ic("ball", "gl-ic" + (pp ? " ic--pp" : ""))}<span class="gl-txt"><span class="gl-q">${esc(quien)}</span>${extra ? `<small>${esc(extra)}</small>` : ""}</span>${Number.isInteger(g.minuto) ? `<span class="gl-min">${g.minuto}'</span>` : ""}</li>`);
   });
-  if (!sep && goles.every(g => g.parte === 1)) filas.push(separador());
-  return `<div class="tl">${filas.join("")}</div>`;
+  if (conPartes && parte === 1) filas.push(cab(2), sinGoles);
+  return `<section class="card sec gl" aria-label="Goles"><h3 class="sec__title">${ic("ball")} Goles</h3><ol class="gl-lista">${filas.join("")}</ol></section>`;
 }
 
 /* =====================================================================

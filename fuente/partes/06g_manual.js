@@ -72,7 +72,7 @@ const MANUAL = [
       <li>Calendario: guarda el partido en el calendario del móvil, con la hora, el pabellón y su dirección, y un aviso dos horas antes. En el iPhone se abre para añadirlo; en Android se descarga y, al abrirlo, se elige el calendario. Si el partido cambia, se puede volver a añadir y se actualiza el mismo evento (en la mayoría de calendarios). Solo sale en partidos por jugar con la hora ya fijada.</li>
       <li>Ver jornada: todos los partidos de esa jornada.</li></ul>
     <p><b>Detalle (partidos jugados)</b></p>
-    <ul><li>Marcador y goles, con goleador, asistente y parte. Si los goles apuntados no cuadran con el resultado, sale un aviso.</li>
+    <ul><li>Marcador, con el resultado (Victoria, Empate o Derrota) y el descanso. Debajo, los goles por partes: cómo iba el marcador tras cada uno, quién lo marcó y, debajo, la asistencia. Los del rival salen en gris y los goles en propia puerta, con el balón rojo. Si los goles apuntados no cuadran con el resultado, sale un aviso.</li>
       <li>Árbitro, quién pagó las cañas, expulsiones y quiénes jugaron.</li>
       <li>Destacados del partido: El crack, El dandy, Vaya día y El duro.</li>
       <li>Crónica, si se ha escrito.</li></ul>

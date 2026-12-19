@@ -144,6 +144,8 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 - Partidos de un equipo «por vueltas», en dos pantallas sin scroll (`vistaVueltas`, `05b_vistas.js`).
 - Ficha de equipo: al tocar cualquier nombre de equipo se abre encima (`abrirFichaEquipo`, `06a_dialogos.js`). Su
   botón «Partidos» lleva a la liga filtrada (`abrirPartidosDeEquipo`, `06b_eventos.js`).
+- Detalle de un partido jugado de Gayolas: marcador con escudos, etiqueta V/E/D y descanso (`marcadorGrande`,
+  `06b_eventos.js`) y los goles en una lista por partes (`lineaGoles`, `05b_vistas.js`).
 - Convocatoria con texto para WhatsApp, evento de calendario (.ics) y «cómo llegar» (Google Maps,
   `DIRECCION_CAMPO`).
 - Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Actualizar desde la web, eligiendo la
@@ -157,7 +159,8 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 ## 7. Pruebas
 `fuente/pruebas/t*.py` (Playwright para Python con Chrome en `/usr/bin/google-chrome`). `t38.py` y `t39.py` prueban el
 actualizador de la liga municipal (`t39.py` imita la web y no necesita el servidor). `t40.py` prueba cómo se juntan
-los datos nuevos con los cambios propios del móvil y `t41.py`, el aviso de resultados pendientes. Las demás (y `t38.py`) esperan:
+los datos nuevos con los cambios propios del móvil, `t41.py` el aviso de resultados pendientes y `t42.py`, la ficha de un
+partido jugado de Gayolas (marcador y lista de goles). Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

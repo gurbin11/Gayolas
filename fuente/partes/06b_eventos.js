@@ -14,16 +14,22 @@ function metaPartido(p) {
     ${p.fechaReprogramada ? `<p class="txt-alerta" style="font-size:14px">Aplazado (fecha original: ${esc(fmtDia(p.fecha))})</p>` : ""}
     ${esGay(p) ? bloqueTiempo(p, "tiempo--det", "det") : ""}`;
 }
+/** Marcador del partido de Gayolas: escudos (el rival, con su abreviatura), resultado grande, etiqueta V/E/D y descanso. */
 function marcadorGrande(p, d) {
-  const s = situacion(p), local = p.local === EQUIPO_PROPIO;
+  const s = situacion(p);
   const res = tieneResultado(s) && !s.anulado ? resultadoPara(p, EQUIPO_PROPIO) : null;
   const desc = d ? (descansoCalculado(p, d) || (d.descanso && d.descanso.local != null && d.descanso.visitante != null ? d.descanso : null)) : null;
-  const centro = s.tipo === "jugado" ? `${p.golesLocal} - ${p.golesVisitante}` : s.tipo === "inc" ? "INC" : s.tipo === "pendiente" ? "? - ?" : (fmtHora(s.fecha) || "vs");
-  return `<div class="md ${res ? "md--" + res : ""} ${s.anulado ? "md--anul" : ""}">
-    <div class="md-eq ${local ? "es-propio" : ""}">${btnEq(p.local)}<small>Local</small></div>
-    <div class="md-score">${esc(centro)}${desc && tieneResultado(s) ? `<small>Descanso ${desc.local}-${desc.visitante}</small>` : ""}</div>
-    <div class="md-eq ${!local ? "es-propio" : ""}">${btnEq(p.visitante)}<small>Visitante</small></div></div>
-    <div class="md-chips">${res ? `${circulo(res)} <b>${RES_TXT[res]}</b>` : ""}${s.anulado ? `<span class="chip">Anulado</span>` : ""}${s.tipo === "pendiente" ? `<span class="chip chip--outline">Falta el resultado</span>` : ""}</div>`;
+  const escudo = id => id === EQUIPO_PROPIO ? `<span class="md-esc">${ic("escudo", "ic--escudo")}</span>`
+    : `<span class="md-esc md-esc--txt" aria-hidden="true">${esc(abrevEq(id))}</span>`;
+  const eq = (id, lado) => `<div class="md-eq md-eq--esc ${id === EQUIPO_PROPIO ? "es-propio" : ""}">${escudo(id)}${btnEq(id, "", nombreCorto(id))}<span class="sr-only">(${lado})</span></div>`;
+  let centro;
+  if (s.tipo === "jugado") {
+    const gl = p.golesLocal, gv = p.golesVisitante;
+    centro = `<span class="md-score md-score--res" aria-label="${gl} a ${gv}"><span class="${gl < gv ? "md-menos" : ""}">${gl}</span><span class="md-guion">–</span><span class="${gv < gl ? "md-menos" : ""}">${gv}</span></span>`;
+  } else centro = `<span class="md-score md-score--txt">${esc(s.tipo === "inc" ? "INC" : s.tipo === "pendiente" ? "? – ?" : (fmtHora(s.fecha) || "vs"))}</span>`;
+  return `<div class="md md--gay ${res ? "md--" + res : ""} ${s.anulado ? "md--anul" : ""}">${eq(p.local, "local")}
+    <div class="md-centro">${centro}${res ? `<span class="md-res md-res--${res}">${RES_TXT[res]}</span>` : ""}${s.anulado ? `<span class="chip">Anulado</span>` : ""}${s.tipo === "pendiente" ? `<span class="chip chip--outline">Falta el resultado</span>` : ""}${desc && tieneResultado(s) ? `<small class="md-desc">Descanso ${desc.local}-${desc.visitante}</small>` : ""}</div>
+    ${eq(p.visitante, "visitante")}</div>`;
 }
 
 /* ----- Detalle de un partido jugado: lectura y, tras pulsar Editar, edición ----- */

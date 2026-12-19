@@ -844,20 +844,44 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 15px; line-heig
 .md-eq.es-propio { color: var(--color-brand); }
 .md-score { font-size: 2rem; font-weight: 800; line-height: 1.05; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .md-score small { display: block; font-size: 14px; font-weight: 700; color: var(--grey-ink); margin-top: 4px; }
-.md-chips { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 0; }
-.md-chips:empty { display: none; }
-.tl { position: relative; padding: 4px 0; }
-.tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-border-strong); }
-.tl-fila { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; width: 50%; padding: 5px 12px; font-size: 15px; line-height: 1.3; }
-.tl--l { justify-content: flex-end; text-align: right; }
-.tl--v { margin-left: 50%; }
-.tl-fila::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--grey); }
-.tl--l::after { right: -5px; } .tl--v::after { left: -5px; }
-.tl--gay::after { background: var(--color-brand); }
-.tl-marc { font-weight: 800; font-variant-numeric: tabular-nums; }
-.tl--gay .tl-txt { color: var(--color-brand); font-weight: 700; }
-.tl-min { font-size: 14px; color: var(--color-muted); }
-.tl-sep { position: relative; z-index: 1; width: max-content; margin: 4px auto; padding: 2px 10px; border-radius: 999px; background: var(--color-surface); font-size: 14px; font-weight: 800; color: var(--color-brand); }
+/* Marcador del partido de Gayolas: escudos, resultado grande, etiqueta V/E/D y descanso */
+.md--gay { align-items: start; padding: 16px 8px 14px; }
+.md-eq--esc { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; }
+.md-eq--esc .eq-link { color: var(--color-text); }
+.md-eq--esc.es-propio .eq-link { color: var(--color-brand); }
+.md-esc { display: grid; place-items: center; width: 52px; height: 52px; }
+.md-esc .ic.ic--escudo { width: 46px; height: 52px; }
+.md-esc--txt { width: 48px; height: 48px; margin: 2px 0; border-radius: 50%; background: #fff; border: 2px solid var(--color-border-strong); color: var(--grey-ink); font-size: 14px; font-weight: 800; }
+.md-centro { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.md-score--res { display: flex; align-items: center; gap: 8px; font-size: 2.75rem; line-height: 1; }
+.md-score--txt { padding-top: 6px; font-size: 1.75rem; }
+.md-guion { font-size: 1.75rem; font-weight: 600; color: var(--grey-ink); }
+.md-menos { color: #667085; }
+.md-res { padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; color: #fff; }
+.md-res--V { background: var(--win); }
+.md-res--D { background: var(--loss); }
+.md-res--E { background: var(--draw); color: var(--draw-on); }
+.md-desc { font-size: 14px; font-weight: 700; color: var(--grey-ink); }
+/* Goles del partido de Gayolas: lista por partes */
+.gl { margin-top: 12px; }
+.gl-lista { list-style: none; margin: 0; padding: 0; }
+.gl-parte { margin: 12px 0 2px; font-size: 13px; font-weight: 800; color: var(--grey-ink); text-transform: uppercase; letter-spacing: .04em; }
+.gl-parte:first-child { margin-top: 2px; }
+.gl-nada { padding: 6px 0; font-size: 14px; color: var(--grey-ink); font-style: italic; }
+.gl-fila { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 15px; }
+.gl-fila:has(+ .gl-parte), .gl-fila:last-child { border-bottom: 0; }
+.gl-marc { flex: none; min-width: 50px; padding: 3px 6px; border-radius: 8px; background: var(--grey-tint); color: var(--grey-ink); text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gl-marc b { font-weight: 800; color: var(--color-text); }
+.gl--gay .gl-marc { background: var(--gay-tint); color: var(--color-brand); }
+.gl--gay .gl-marc b { color: var(--color-brand); }
+.gl-ic.ic { width: 18px; height: 18px; color: #98a2b3; }
+.gl--gay .gl-ic.ic { color: var(--color-brand); }
+.gl-ic.ic.ic--pp { color: var(--loss); }
+.gl-txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.gl-q { font-weight: 600; color: var(--grey-ink); }
+.gl--gay .gl-q { font-weight: 800; color: var(--color-brand); }
+.gl-txt small { display: block; margin-top: 1px; font-size: 14px; color: var(--grey-ink); }
+.gl-min { flex: none; font-size: 14px; color: var(--grey-ink); }
 .det-info { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--color-bg); border: 1px solid var(--color-border); }
 .det-info > div { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
 .det-info .ic { color: var(--color-brand); width: 20px; height: 20px; margin-top: 1px; }
