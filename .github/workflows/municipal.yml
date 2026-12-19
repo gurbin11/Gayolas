@@ -1,0 +1,73 @@
+# Mantiene al día la liga municipal (la de Gayolas y los Otros grupos) con la web de Deportes del Ayuntamiento
+# (deportesweb.madrid.es): resultados, fechas, horas, campos, aplazados, incomparecencias y descansos.
+# Compara los partidos de app.html con los de la web y, solo si hay algo distinto, lo guarda en app.html
+# y vuelve a publicar la web. Hora de Madrid:
+#  - sábados y domingos en que juega algún grupo: cada 20 minutos, de 9:00 a 23:59;
+#  - todos los días, un repaso por la mañana, a mediodía y por la noche (resultados que se apuntan tarde,
+#    partidos aplazados que se juegan entre semana…). Con la temporada terminada no hace nada.
+# (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
+#  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
+# La web solo se deja consultar con un navegador: se usa el Chrome que ya trae GitHub, con Playwright.
+# También se puede lanzar a mano: pestaña Actions › «Actualizar liga municipal» › Run workflow.
+name: Actualizar liga municipal
+
+on:
+  schedule:
+    - cron: "4-59/20 7-22 * * 0,6"   # cada 20 minutos, sábados y domingos (días de partido)
+    - cron: "23 7,13,19 * * *"       # repaso, tres veces al día
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # para guardar app.html
+  pages: write      # para volver a publicar la web (GitHub Pages)
+
+concurrency:
+  group: municipal
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Toca?
+        id: decidir
+        env:
+          MODO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || (github.event.schedule == '23 7,13,19 * * *' && '--resto' || '--cada-20') }}
+        run: python3 herramientas/actualizar_municipal.py app.html --decidir $MODO >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.decidir.outputs.toca == 'si'
+        with:
+          python-version: "3.12"
+      - name: Preparar el navegador
+        if: steps.decidir.outputs.toca == 'si'
+        run: |
+          python -m pip install -q playwright
+          # Se usa el Chrome que ya trae GitHub; si no estuviera, se baja el de Playwright
+          [ -x /opt/google/chrome/chrome ] || python -m playwright install --with-deps chromium
+      - name: Comparar con deportesweb y, si cambia algo, publicar
+        if: steps.decidir.outputs.toca == 'si'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 1. Bajar la web una sola vez (si un grupo falla, se avisa y se siguen los demás)
+          python herramientas/actualizar_municipal.py app.html --bajar "$RUNNER_TEMP/web.json"
+          git config user.name "Actualización automática"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 2. Aplicarla sobre el app.html más reciente y subirlo (si alguien publicó a la vez, se repite)
+          for intento in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python herramientas/actualizar_municipal.py app.html --aplicar "$RUNNER_TEMP/web.json"
+            git add app.html
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Liga municipal: datos de deportesweb ($(TZ=Europe/Madrid date '+%d/%m %H:%M'))"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              # Lo que se sube desde aquí no vuelve a publicar la web por sí solo: se pide a GitHub Pages
+              curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" || true
+              exit 0
+            fi
+            echo "Alguien publicó a la vez: se repite"; sleep $((intento * 10))
+          done
+          exit 1
