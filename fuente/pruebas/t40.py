@@ -77,7 +77,7 @@ with sync_playwright() as p:
     ok(st["base"] == "2026-12-21T08:37:00.000Z" and st["cambios"], "queda partiendo del archivo nuevo, con cambios propios")
     guardado = json.loads(ev("localStorage.getItem(CLAVE_STORAGE)"))
     ok(guardado["baseWeb"]["j07p1"]["resultado"] == json.dumps(["jugado", 6, 7, None], separators=(",", ":")), "guarda lo de la web del archivo nuevo")
-    print("   aviso:", avisos())
+    ok("al día" not in avisos(), "no avisa de que ha juntado los datos")
 
     # 2. El martes la web publica el resultado oficial (distinto): manda la web; lo del móvil sigue
     servir["html"] = nuevo_archivo("2026-12-22T08:37:00.000Z", {
@@ -133,7 +133,7 @@ with sync_playwright() as p:
         ok(subido["body"].get("sha") == "abc", "sobre la versión que había en GitHub")
     st = ev("({ cambios: almacen.cambios, web: !!almacen.baseWeb })")
     ok(not st["cambios"] and st["web"], "después, el móvil queda igual que lo publicado")
-    print("   aviso:", avisos())
+    ok("al día" not in avisos(), "al publicar tampoco avisa de lo juntado")
 
     print(errs); ok(not errs, 'sin errores de página')
     print(res)

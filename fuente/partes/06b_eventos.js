@@ -559,7 +559,7 @@ const ACCIONES = {
     d.expulsiones = d.expulsiones.includes(id) ? d.expulsiones.filter(x => x !== id) : [...d.expulsiones, id];
     trasEditar();
   },
-  "actualizar-jornada": el => abrirJornada(Number(el.dataset.j), { editar: true }),
+  "actualizar-jornada": el => abrirJornada(Number(el.dataset.j), { editar: true, grupo: el.dataset.g || null }),
   conv: el => {
     const d = detalle(el.dataset.p), id = el.dataset.j;
     const c = d.convocatoria[id] || { estado: "sin", motivo: null, nota: "" };

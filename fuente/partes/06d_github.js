@@ -103,7 +103,6 @@ function abrirPublicarGithub() {
         st.aviso = { tipo: "version" }; return;
       }
       const base = Date.parse(almacen.base || ""), remota = Date.parse((remoto && remoto.actualizado) || "");
-      let alDia = 0;
       if (!forzar && Number.isFinite(remota) && (!Number.isFinite(base) || remota > base + 1000)) {
         // En GitHub hay datos más nuevos (p. ej. de la actualización automática): se juntan con los de este móvil
         // (resultados, horarios y campos de GitHub; lo de Gayolas, de aquí) y se publica todo junto
@@ -112,7 +111,6 @@ function abrirPublicarGithub() {
         const j = juntarConNuevos(datos, nuevos, almacen.baseWeb);
         datos = j.datos;
         almacen = { base: remoto.actualizado, cambios: true, baseWeb: webDePartidos(nuevos.partidos) };
-        alDia = j.partidos;
         aplicarCambios("", true);
       }
       // 3. Subir el app.html nuevo
@@ -124,7 +122,7 @@ function abrirPublicarGithub() {
       if (!r.ok) throw new Error(await errorGithub(r));
       marcarPublicado(fecha);
       st.cerrado = true;
-      cerrarTodo(() => avisar(`Publicado en GitHub${alDia ? `, con ${alDia === 1 ? "1 partido puesto" : `${alDia} partidos puestos`} al día con la web` : ""}. La web se actualiza en 1 o 2 minutos`));
+      cerrarTodo(() => avisar("Publicado en GitHub. La web se actualiza en 1 o 2 minutos"));
     } catch (e) {
       st.error = e && e.message ? e.message : "No se ha podido publicar.";
     } finally {

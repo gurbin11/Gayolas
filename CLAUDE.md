@@ -148,11 +148,15 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   `DIRECCION_CAMPO`).
 - Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Actualizar desde la web, eligiendo la
   página «Consultar encuentros» guardada (.mht o .html).
+- Aviso de resultados de jornada pendientes de actualización (`partidosPorActualizar` y `ligasPorActualizar`,
+  `05a_estado.js`): en Inicio, una fila por liga municipal (Gayolas y Otros grupos), y arriba de cada Otro grupo. Sale
+  cuando acaba el último partido de la jornada de esa liga y sigue hasta que llegan los resultados.
+- Al juntar datos nuevos con los del móvil no se avisa de nada (lo pidió Eduardo).
 
 ## 7. Pruebas
 `fuente/pruebas/t*.py` (Playwright para Python con Chrome en `/usr/bin/google-chrome`). `t38.py` y `t39.py` prueban el
 actualizador de la liga municipal (`t39.py` imita la web y no necesita el servidor). `t40.py` prueba cómo se juntan
-los datos nuevos con los cambios propios del móvil. Las demás (y `t38.py`) esperan:
+los datos nuevos con los cambios propios del móvil y `t41.py`, el aviso de resultados pendientes. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

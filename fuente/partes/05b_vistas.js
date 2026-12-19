@@ -365,16 +365,18 @@ function vistaInicio() {
       ${js.some(j => j.reprogramados) ? `<div class="leyenda leyenda--mini leyenda--home"><span><i class="dot dot--apl"></i>Jornada con partido aplazado</span></div>` : ""}
     </section>`;
   const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Exportar datos antes de salir.</span></div>`;
-  // Aviso: hay partidos de días anteriores sin resultado (desde el día siguiente al partido)
-  const porAct = partidosPorActualizar();
-  const jsAct = [...new Set(porAct.map(p => p.jornada))].sort((a, b) => a - b);
-  const tituloAct = jsAct.length === 1 ? `Jornada ${jsAct[0]} aún sin actualizar` : `Jornadas ${jsAct.slice(0, -1).join(", ")} y ${jsAct[jsAct.length - 1]} sin actualizar`;
-  const faltan = porAct.length === 1 ? "Falta 1 resultado" : `Faltan ${porAct.length} resultados`;
-  // Lo ven todos; quien puede editar, además, lo toca para ir a actualizarla
-  const avisoAct = !porAct.length ? ""
-    : modoEdicion ? `<button class="home-alerta tap" data-action="actualizar-jornada" data-j="${jsAct[0]}" aria-label="${tituloAct}. ${faltan}. Actualizar">
-      ${ic("warn")}<span><b>${tituloAct}</b><small>${faltan} · Actualizar</small></span>${ic("chev-r", "ic--s")}</button>`
-    : `<div class="home-alerta" role="status">${ic("warn")}<span><b>${tituloAct}</b><small>${faltan}</small></span></div>`;
+  // Aviso: resultados de jornada pendientes de actualizar, en la liga de Gayolas y en cada uno de los otros grupos
+  // (desde que acaba el último partido de la jornada hasta que llegan sus resultados). Al tocar una liga se abre su
+  // jornada; en modo edición, para ponerlos a mano.
+  const filaAct = L => {
+    const js = jornadasDe(L.pend), n = L.pend.length;
+    return `<button class="home-alerta__l tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}"${L.id ? ` data-g="${L.id}"` : ""}
+      aria-label="${esc(`${L.nombre}: ${textoJornadas(js)}, ${textoFaltan(n)}. Abrir la jornada`)}">
+      <span>${esc(`${L.nombre} · ${jornadasCorto(js)} · ${n === 1 ? "falta 1" : `faltan ${n}`}`)}</span>${ic("chev-r", "ic--xs")}</button>`;
+  };
+  const porAct = ligasPorActualizar();
+  const avisoAct = !porAct.length ? "" : `<div class="home-alerta home-alerta--lista" role="status">
+      <div class="home-alerta__cab">${ic("warn")}<b>Resultados de jornada pendientes de actualización</b></div>${porAct.map(filaAct).join("")}</div>`;
   return `<div class="home ${avisoAct ? "home--alerta" : ""}">${avisoGuardado}${avisoAct}${prox}${clas}${temp}</div>`;
 }
 
@@ -457,7 +459,11 @@ function vistaGrupos() {
   // La liga se elige en la barra de arriba (su nombre, con ▾): aquí solo sus secciones, sin las demás ligas a la vista
   // Las secciones de la liga (Clasificación, Calendario… y, en la Federación, Equipo) están en la barra de abajo
   const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada, equipo: vistaEquipoFed };
-  return vistas[seccionLiga(g)](L);
+  // Aviso del grupo: resultados de jornada pendientes de actualizar (al tocarlo se abre la jornada)
+  const pend = g.id === LIGA_FED ? [] : partidosPorActualizar(g.partidos), js = jornadasDe(pend);
+  const aviso = !pend.length ? "" : `<button class="home-alerta home-alerta--grupo tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}" data-g="${g.id}">
+      ${ic("warn")}<span><b>Resultados pendientes de actualización</b><small>${textoJornadas(js).replace(/^j/, "J")} · ${textoFaltan(pend.length)}</small></span>${ic("chev-r", "ic--s")}</button>`;
+  return aviso + vistas[seccionLiga(g)](L);
 }
 
 /* 3.2 Liga: todos los partidos, con filtros */

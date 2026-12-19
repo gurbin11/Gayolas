@@ -254,7 +254,6 @@ function juntarConNuevos(locales, nuevos, baseWeb) {
   return { datos: r, partidos: n };
 }
 const sinFecha = d => JSON.stringify({ ...d, actualizado: null });
-const textoAlDia = n => `${n === 1 ? "1 partido puesto" : `${n} partidos puestos`} al día con la web; lo tuyo se mantiene`;
 
 /**
  * CARGA. En localStorage se guarda { base, cambios, baseWeb, datos }:
@@ -296,7 +295,6 @@ let datos = (function cargarDatos() {
     const archivo = datosDelArchivo();
     const j = juntarConNuevos(guardado, archivo, baseWeb);
     almacen = { base: FECHA_ARCHIVO, cambios: sinFecha(j.datos) !== sinFecha(archivo), baseWeb: webDePartidos(archivo.partidos) };
-    if (j.partidos) avisoInicial = textoAlDia(j.partidos);
     try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: j.datos })); } catch (e) { /* se reintenta al guardar */ }
     return j.datos;
   }
@@ -487,8 +485,30 @@ function situacion(p) {
   return s;
 }
 const tieneResultado = s => s.tipo === "jugado" || s.tipo === "inc";
-/** Partidos que ya deberían tener resultado: jugados antes de hoy (desde el día siguiente) y sin resultado. */
-const partidosPorActualizar = () => datos.partidos.filter(p => diaPartido(p) && diaPartido(p) < calc.hoy && situacion(p).tipo === "pendiente");
+/** Partidos de una liga con el resultado pendiente de actualizar: sin resultado (y no anulados) cuando ya ha
+ *  transcurrido su jornada, es decir, cuando ha acabado el último partido de esa liga de ese día (un aplazado, el día
+ *  en que se juega). El aviso dura hasta que llega el resultado (la web del Ayuntamiento, el lunes o el martes). */
+const DURACION_PARTIDO = 60 * 60000;
+function partidosPorActualizar(partidos = datos.partidos) {
+  const fin = {};   // día → cuándo acaba el último partido de esa liga ese día
+  partidos.forEach(p => {
+    const fe = fechaEfectiva(p);
+    if (!fe) return;
+    const d = fe.slice(0, 10), t = fe.length > 10 ? instante(fe) + DURACION_PARTIDO : instante(d + "T23:59");
+    if (Number.isFinite(t)) fin[d] = Math.max(fin[d] === undefined ? -Infinity : fin[d], t);
+  });
+  return partidos.filter(p => { const s = situacion(p); return s.tipo === "pendiente" && !s.anulado && fin[diaPartido(p)] <= calc.ahora; });
+}
+/** Ligas municipales (la de Gayolas y los otros grupos) con resultados de jornada pendientes de actualizar. */
+const ligasPorActualizar = () => [{ id: "", nombre: "Gayolas", partidos: datos.partidos }, ...gruposMunicipales()]
+  .map(L => ({ id: L.id, nombre: L.nombre, pend: partidosPorActualizar(L.partidos) })).filter(L => L.pend.length);
+/** Jornadas de una lista de partidos, ordenadas. */
+const jornadasDe = lista => [...new Set(lista.map(p => p.jornada))].sort((a, b) => a - b);
+/** «jornada 8» o «jornadas 7 y 8». */
+const textoJornadas = js => js.length === 1 ? `jornada ${js[0]}` : `jornadas ${js.slice(0, -1).join(", ")} y ${js[js.length - 1]}`;
+const textoFaltan = n => n === 1 ? "falta 1 resultado" : `faltan ${n} resultados`;
+/** «J8» o «J4 y J8» (para el aviso corto de Inicio). */
+const jornadasCorto = js => js.length === 1 ? `J${js[0]}` : `${js.slice(0, -1).map(j => "J" + j).join(", ")} y J${js[js.length - 1]}`;
 
 /** Día (AAAA-MM-DD) en que se juega un partido (la nueva fecha si se aplazó). */
 const diaPartido = p => (fechaEfectiva(p) || "").slice(0, 10);

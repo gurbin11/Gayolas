@@ -243,6 +243,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .home-alerta b { font-size: 15px; font-weight: 800; }
 .home-alerta small { font-size: 14px; font-weight: 600; }
 .home-alerta .ic { flex: none; }
+/* Resultados pendientes: el título y una fila por liga, que abre su jornada */
+.home-alerta.home-alerta--lista { flex-direction: column; align-items: stretch; gap: 0; padding: 8px 12px 0; }
+.home-alerta__cab { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; line-height: 1.2; }
+.home-alerta__l { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding-left: 34px; text-align: left;
+  font-size: 14px; font-weight: 600; line-height: 1.2; border-top: 1px solid rgba(0, 0, 0, .1); }
+.home-alerta__l > span { flex: 1; min-width: 0; }
+.home-alerta--grupo { margin-bottom: 12px; }
 /* Expulsiones */
 .det-exp b { color: var(--loss-ink); }
 /* Inicio con aviso: todo un poco más compacto para que siga cabiendo en una pantalla */
@@ -12472,7 +12479,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T08:33Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T08:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13085,7 +13092,6 @@ function juntarConNuevos(locales, nuevos, baseWeb) {
   return { datos: r, partidos: n };
 }
 const sinFecha = d => JSON.stringify({ ...d, actualizado: null });
-const textoAlDia = n => `${n === 1 ? "1 partido puesto" : `${n} partidos puestos`} al día con la web; lo tuyo se mantiene`;
 
 /**
  * CARGA. En localStorage se guarda { base, cambios, baseWeb, datos }:
@@ -13127,7 +13133,6 @@ let datos = (function cargarDatos() {
     const archivo = datosDelArchivo();
     const j = juntarConNuevos(guardado, archivo, baseWeb);
     almacen = { base: FECHA_ARCHIVO, cambios: sinFecha(j.datos) !== sinFecha(archivo), baseWeb: webDePartidos(archivo.partidos) };
-    if (j.partidos) avisoInicial = textoAlDia(j.partidos);
     try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ ...almacen, datos: j.datos })); } catch (e) { /* se reintenta al guardar */ }
     return j.datos;
   }
@@ -13318,8 +13323,30 @@ function situacion(p) {
   return s;
 }
 const tieneResultado = s => s.tipo === "jugado" || s.tipo === "inc";
-/** Partidos que ya deberían tener resultado: jugados antes de hoy (desde el día siguiente) y sin resultado. */
-const partidosPorActualizar = () => datos.partidos.filter(p => diaPartido(p) && diaPartido(p) < calc.hoy && situacion(p).tipo === "pendiente");
+/** Partidos de una liga con el resultado pendiente de actualizar: sin resultado (y no anulados) cuando ya ha
+ *  transcurrido su jornada, es decir, cuando ha acabado el último partido de esa liga de ese día (un aplazado, el día
+ *  en que se juega). El aviso dura hasta que llega el resultado (la web del Ayuntamiento, el lunes o el martes). */
+const DURACION_PARTIDO = 60 * 60000;
+function partidosPorActualizar(partidos = datos.partidos) {
+  const fin = {};   // día → cuándo acaba el último partido de esa liga ese día
+  partidos.forEach(p => {
+    const fe = fechaEfectiva(p);
+    if (!fe) return;
+    const d = fe.slice(0, 10), t = fe.length > 10 ? instante(fe) + DURACION_PARTIDO : instante(d + "T23:59");
+    if (Number.isFinite(t)) fin[d] = Math.max(fin[d] === undefined ? -Infinity : fin[d], t);
+  });
+  return partidos.filter(p => { const s = situacion(p); return s.tipo === "pendiente" && !s.anulado && fin[diaPartido(p)] <= calc.ahora; });
+}
+/** Ligas municipales (la de Gayolas y los otros grupos) con resultados de jornada pendientes de actualizar. */
+const ligasPorActualizar = () => [{ id: "", nombre: "Gayolas", partidos: datos.partidos }, ...gruposMunicipales()]
+  .map(L => ({ id: L.id, nombre: L.nombre, pend: partidosPorActualizar(L.partidos) })).filter(L => L.pend.length);
+/** Jornadas de una lista de partidos, ordenadas. */
+const jornadasDe = lista => [...new Set(lista.map(p => p.jornada))].sort((a, b) => a - b);
+/** «jornada 8» o «jornadas 7 y 8». */
+const textoJornadas = js => js.length === 1 ? `jornada ${js[0]}` : `jornadas ${js.slice(0, -1).join(", ")} y ${js[js.length - 1]}`;
+const textoFaltan = n => n === 1 ? "falta 1 resultado" : `faltan ${n} resultados`;
+/** «J8» o «J4 y J8» (para el aviso corto de Inicio). */
+const jornadasCorto = js => js.length === 1 ? `J${js[0]}` : `${js.slice(0, -1).map(j => "J" + j).join(", ")} y J${js[js.length - 1]}`;
 
 /** Día (AAAA-MM-DD) en que se juega un partido (la nueva fecha si se aplazó). */
 const diaPartido = p => (fechaEfectiva(p) || "").slice(0, 10);
@@ -13849,16 +13876,18 @@ function vistaInicio() {
       ${js.some(j => j.reprogramados) ? `<div class="leyenda leyenda--mini leyenda--home"><span><i class="dot dot--apl"></i>Jornada con partido aplazado</span></div>` : ""}
     </section>`;
   const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Exportar datos antes de salir.</span></div>`;
-  // Aviso: hay partidos de días anteriores sin resultado (desde el día siguiente al partido)
-  const porAct = partidosPorActualizar();
-  const jsAct = [...new Set(porAct.map(p => p.jornada))].sort((a, b) => a - b);
-  const tituloAct = jsAct.length === 1 ? `Jornada ${jsAct[0]} aún sin actualizar` : `Jornadas ${jsAct.slice(0, -1).join(", ")} y ${jsAct[jsAct.length - 1]} sin actualizar`;
-  const faltan = porAct.length === 1 ? "Falta 1 resultado" : `Faltan ${porAct.length} resultados`;
-  // Lo ven todos; quien puede editar, además, lo toca para ir a actualizarla
-  const avisoAct = !porAct.length ? ""
-    : modoEdicion ? `<button class="home-alerta tap" data-action="actualizar-jornada" data-j="${jsAct[0]}" aria-label="${tituloAct}. ${faltan}. Actualizar">
-      ${ic("warn")}<span><b>${tituloAct}</b><small>${faltan} · Actualizar</small></span>${ic("chev-r", "ic--s")}</button>`
-    : `<div class="home-alerta" role="status">${ic("warn")}<span><b>${tituloAct}</b><small>${faltan}</small></span></div>`;
+  // Aviso: resultados de jornada pendientes de actualizar, en la liga de Gayolas y en cada uno de los otros grupos
+  // (desde que acaba el último partido de la jornada hasta que llegan sus resultados). Al tocar una liga se abre su
+  // jornada; en modo edición, para ponerlos a mano.
+  const filaAct = L => {
+    const js = jornadasDe(L.pend), n = L.pend.length;
+    return `<button class="home-alerta__l tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}"${L.id ? ` data-g="${L.id}"` : ""}
+      aria-label="${esc(`${L.nombre}: ${textoJornadas(js)}, ${textoFaltan(n)}. Abrir la jornada`)}">
+      <span>${esc(`${L.nombre} · ${jornadasCorto(js)} · ${n === 1 ? "falta 1" : `faltan ${n}`}`)}</span>${ic("chev-r", "ic--xs")}</button>`;
+  };
+  const porAct = ligasPorActualizar();
+  const avisoAct = !porAct.length ? "" : `<div class="home-alerta home-alerta--lista" role="status">
+      <div class="home-alerta__cab">${ic("warn")}<b>Resultados de jornada pendientes de actualización</b></div>${porAct.map(filaAct).join("")}</div>`;
   return `<div class="home ${avisoAct ? "home--alerta" : ""}">${avisoGuardado}${avisoAct}${prox}${clas}${temp}</div>`;
 }
 
@@ -13941,7 +13970,11 @@ function vistaGrupos() {
   // La liga se elige en la barra de arriba (su nombre, con ▾): aquí solo sus secciones, sin las demás ligas a la vista
   // Las secciones de la liga (Clasificación, Calendario… y, en la Federación, Equipo) están en la barra de abajo
   const vistas = { clasificacion: vistaClasificacion, calendario: vistaCalendario, partidos: vistaLiga, cruzada: vistaCruzada, equipo: vistaEquipoFed };
-  return vistas[seccionLiga(g)](L);
+  // Aviso del grupo: resultados de jornada pendientes de actualizar (al tocarlo se abre la jornada)
+  const pend = g.id === LIGA_FED ? [] : partidosPorActualizar(g.partidos), js = jornadasDe(pend);
+  const aviso = !pend.length ? "" : `<button class="home-alerta home-alerta--grupo tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}" data-g="${g.id}">
+      ${ic("warn")}<span><b>Resultados pendientes de actualización</b><small>${textoJornadas(js).replace(/^j/, "J")} · ${textoFaltan(pend.length)}</small></span>${ic("chev-r", "ic--s")}</button>`;
+  return aviso + vistas[seccionLiga(g)](L);
 }
 
 /* 3.2 Liga: todos los partidos, con filtros */
@@ -15518,7 +15551,6 @@ function abrirPublicarGithub() {
         st.aviso = { tipo: "version" }; return;
       }
       const base = Date.parse(almacen.base || ""), remota = Date.parse((remoto && remoto.actualizado) || "");
-      let alDia = 0;
       if (!forzar && Number.isFinite(remota) && (!Number.isFinite(base) || remota > base + 1000)) {
         // En GitHub hay datos más nuevos (p. ej. de la actualización automática): se juntan con los de este móvil
         // (resultados, horarios y campos de GitHub; lo de Gayolas, de aquí) y se publica todo junto
@@ -15527,7 +15559,6 @@ function abrirPublicarGithub() {
         const j = juntarConNuevos(datos, nuevos, almacen.baseWeb);
         datos = j.datos;
         almacen = { base: remoto.actualizado, cambios: true, baseWeb: webDePartidos(nuevos.partidos) };
-        alDia = j.partidos;
         aplicarCambios("", true);
       }
       // 3. Subir el app.html nuevo
@@ -15539,7 +15570,7 @@ function abrirPublicarGithub() {
       if (!r.ok) throw new Error(await errorGithub(r));
       marcarPublicado(fecha);
       st.cerrado = true;
-      cerrarTodo(() => avisar(`Publicado en GitHub${alDia ? `, con ${alDia === 1 ? "1 partido puesto" : `${alDia} partidos puestos`} al día con la web` : ""}. La web se actualiza en 1 o 2 minutos`));
+      cerrarTodo(() => avisar("Publicado en GitHub. La web se actualiza en 1 o 2 minutos"));
     } catch (e) {
       st.error = e && e.message ? e.message : "No se ha podido publicar.";
     } finally {
@@ -15818,7 +15849,7 @@ const MANUAL = [
       <tr><td><span class="man-etq"><span class="man-color man-color--amarillo"></span>Amarillo</span></td><td>Son el mismo día</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--rojo"></span>Rojo</span></td><td>Son el mismo día y las horas se pisan: Chamberí empieza hasta 2 horas después que Gayolas, o Gayolas hasta 3 horas después que Chamberí</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--gris"></span>Gris</span></td><td>La federación aún no ha publicado el día y la hora del partido de Chamberí</td></tr></tbody></table>
-    <p><b>Aviso de jornadas sin actualizar.</b> Si falta el resultado de algún partido ya jugado, aparece un aviso arriba. En modo edición, al tocarlo se va a esa jornada para ponerlo.</p>
+    <p><b>Resultados de jornada pendientes de actualización.</b> Cuando acaba el último partido de una jornada (en la liga de Gayolas o en cualquiera de los otros grupos) y falta algún resultado, aparece arriba un aviso con cada liga, su jornada y cuántos resultados faltan. Sigue ahí hasta que llegan (la web del Ayuntamiento suele publicarlos el lunes o el martes). Al tocar una liga se abre esa jornada; en modo edición, para ponerlos a mano.</p>
     <p><b>Clasificación resumida.</b> Los dos primeros y Gayolas, con partidos jugados y puntos. Ver toda abre la clasificación completa.</p>
     <p><b>Temporada.</b> Una tira con todas las jornadas, por vueltas, coloreada con el resultado de Gayolas: verde victoria, amarillo empate, rojo derrota y azul la próxima. Un punto marca una jornada con algún partido aplazado. Al tocar una jornada se ven todos sus partidos.</p>`],
   ["Clasificación", `
@@ -15884,7 +15915,7 @@ const MANUAL = [
     <p>Los datos se actualizan solos desde la web de la federación (ver Cómo se actualizan los datos).</p>`],
   ["Otros grupos", `
     <p>Otros grupos tiene los demás grupos de la Liga Municipal Chamartín: Sábado Mañana 1, Sábado Mañana 2, Sábado Tarde y Domingo Mañana 2. Para cambiar de grupo, toca su nombre en la barra de arriba (el que lleva ▾).</p>
-    <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
+    <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Si una jornada ya transcurrida tiene resultados sin actualizar, arriba aparece un aviso que lleva a esa jornada. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
   ["Modo edición y Ajustes", `
     <p>Cualquiera puede consultar la app. Para cambiar datos hay que entrar en modo edición con la contraseña de edición, que da el capitán.</p>
     <p><b>Modo edición.</b> Se entra desde Ajustes › Modo edición. La contraseña se puede recordar en el móvil para entrar con un toque. Mientras está activo, arriba aparece la etiqueta Edición; al tocarla se abren los Ajustes, donde también se sale.</p>
@@ -16683,7 +16714,7 @@ const ACCIONES = {
     d.expulsiones = d.expulsiones.includes(id) ? d.expulsiones.filter(x => x !== id) : [...d.expulsiones, id];
     trasEditar();
   },
-  "actualizar-jornada": el => abrirJornada(Number(el.dataset.j), { editar: true }),
+  "actualizar-jornada": el => abrirJornada(Number(el.dataset.j), { editar: true, grupo: el.dataset.g || null }),
   conv: el => {
     const d = detalle(el.dataset.p), id = el.dataset.j;
     const c = d.convocatoria[id] || { estado: "sin", motivo: null, nota: "" };

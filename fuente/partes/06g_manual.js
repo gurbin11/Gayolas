@@ -33,7 +33,7 @@ const MANUAL = [
       <tr><td><span class="man-etq"><span class="man-color man-color--amarillo"></span>Amarillo</span></td><td>Son el mismo día</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--rojo"></span>Rojo</span></td><td>Son el mismo día y las horas se pisan: Chamberí empieza hasta 2 horas después que Gayolas, o Gayolas hasta 3 horas después que Chamberí</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--gris"></span>Gris</span></td><td>La federación aún no ha publicado el día y la hora del partido de Chamberí</td></tr></tbody></table>
-    <p><b>Aviso de jornadas sin actualizar.</b> Si falta el resultado de algún partido ya jugado, aparece un aviso arriba. En modo edición, al tocarlo se va a esa jornada para ponerlo.</p>
+    <p><b>Resultados de jornada pendientes de actualización.</b> Cuando acaba el último partido de una jornada (en la liga de Gayolas o en cualquiera de los otros grupos) y falta algún resultado, aparece arriba un aviso con cada liga, su jornada y cuántos resultados faltan. Sigue ahí hasta que llegan (la web del Ayuntamiento suele publicarlos el lunes o el martes). Al tocar una liga se abre esa jornada; en modo edición, para ponerlos a mano.</p>
     <p><b>Clasificación resumida.</b> Los dos primeros y Gayolas, con partidos jugados y puntos. Ver toda abre la clasificación completa.</p>
     <p><b>Temporada.</b> Una tira con todas las jornadas, por vueltas, coloreada con el resultado de Gayolas: verde victoria, amarillo empate, rojo derrota y azul la próxima. Un punto marca una jornada con algún partido aplazado. Al tocar una jornada se ven todos sus partidos.</p>`],
   ["Clasificación", `
@@ -99,7 +99,7 @@ const MANUAL = [
     <p>Los datos se actualizan solos desde la web de la federación (ver Cómo se actualizan los datos).</p>`],
   ["Otros grupos", `
     <p>Otros grupos tiene los demás grupos de la Liga Municipal Chamartín: Sábado Mañana 1, Sábado Mañana 2, Sábado Tarde y Domingo Mañana 2. Para cambiar de grupo, toca su nombre en la barra de arriba (el que lleva ▾).</p>
-    <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
+    <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Si una jornada ya transcurrida tiene resultados sin actualizar, arriba aparece un aviso que lleva a esa jornada. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
   ["Modo edición y Ajustes", `
     <p>Cualquiera puede consultar la app. Para cambiar datos hay que entrar en modo edición con la contraseña de edición, que da el capitán.</p>
     <p><b>Modo edición.</b> Se entra desde Ajustes › Modo edición. La contraseña se puede recordar en el móvil para entrar con un toque. Mientras está activo, arriba aparece la etiqueta Edición; al tocarla se abren los Ajustes, donde también se sale.</p>
