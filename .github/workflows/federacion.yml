@@ -5,7 +5,10 @@
 #  - días de partido de la Federación: cada 10 minutos, de 9:00 a 23:59;
 #  - resto de días: cada hora, de 7 a 23.
 # (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
-#  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
+#  el programa decide si toca. GitHub puede retrasar cada ejecución bastantes minutos.)
+# Para que sea de verdad cada 10 minutos, el buzón de avisos de Cloudflare (avisos/worker.js, que sí cumple su horario)
+# lo lanza también cada 10 minutos con modo «cada-10» (si tiene el secreto GH_DISPATCH_TOKEN). Los horarios de GitHub
+# se quedan de reserva: si coinciden dos ejecuciones, la segunda no encuentra nada nuevo.
 # Después avisa a los móviles que lo pidieron (Ajustes › Avisos): resultados y horarios (herramientas/avisos.py).
 # También se puede lanzar a mano: pestaña Actions › «Actualizar Federación» › Run workflow.
 name: Actualizar Federación
@@ -14,7 +17,13 @@ on:
   schedule:
     - cron: "2-52/10 7-22 * * *"   # cada 10 minutos (días de partido)
     - cron: "7 5-22 * * *"         # cada hora (resto de días)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "siempre (a mano), cada-10 o cada-hora (lo usa el buzón de Cloudflare)"
+        type: choice
+        options: [siempre, cada-10, cada-hora]
+        default: siempre
 
 permissions:
   contents: write   # para guardar app.html
@@ -34,7 +43,7 @@ jobs:
       - name: Comparar con la RFFM y, si cambia algo, publicar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || (github.event.schedule == '7 5-22 * * *' && '--cada-hora' || '--cada-10') }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && format('--{0}', inputs.modo || 'siempre') || (github.event.schedule == '7 5-22 * * *' && '--cada-hora' || '--cada-10') }}
         run: |
           git config user.name "Actualización automática"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

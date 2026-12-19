@@ -6,6 +6,8 @@
 #  4. Guarda en avisos.json la dirección del buzón y su clave pública, para que la app sepa dónde apuntarse.
 # Necesita dos secretos del repositorio (Settings › Secrets and variables › Actions): CLOUDFLARE_API_TOKEN (token con
 # la plantilla «Edit Cloudflare Workers») y CLOUDFLARE_ACCOUNT_ID. Sin ellos no hace nada.
+# Opcional: GH_DISPATCH_TOKEN (token de GitHub de grano fino, solo este repositorio, «Actions: Read and write»), para que
+# el buzón lance la comprobación de la Federación cada 10 minutos. Se pasa al buzón como secreto GH_DISPATCH.
 # Se lanza solo al cambiar avisos/ y también a mano: pestaña Actions › «Avisos: preparar el buzón» › Run workflow.
 name: "Avisos: preparar el buzón"
 
@@ -30,6 +32,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
     steps:
@@ -85,6 +88,13 @@ jobs:
           # 3. Clave VAPID (solo la primera vez: si cambiara, habría que volver a activar los avisos en cada móvil)
           if ! ( cd "$DIR" && "$W" secret list ) 2>/dev/null | grep -q "VAPID_JWK"; then
             node avisos/vapid.mjs | ( cd "$DIR" && "$W" secret put VAPID_JWK )
+          fi
+
+          # 3 bis. Token para lanzar la comprobación de la Federación cada 10 minutos (si está el secreto)
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then
+            printf '%s' "$GH_DISPATCH_TOKEN" | ( cd "$DIR" && "$W" secret put GH_DISPATCH ) && echo "Federación: el buzón la lanzará cada 10 minutos"
+          else
+            echo "::notice::Sin el secreto GH_DISPATCH_TOKEN, la Federación sigue solo con los horarios de GitHub"
           fi
 
           # 4. Dirección y clave pública para la app

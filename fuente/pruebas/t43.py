@@ -39,6 +39,8 @@ class Falso(BaseHTTPRequestHandler):
         else: self.send_response(404); self.end_headers()
     def do_POST(self):
         n = self.path.rsplit('/', 1)[-1]
+        if self.path.startswith('/gh/') and self.path != '/gh/repos/gurbin11/Gayolas/actions/workflows/federacion.yml/dispatches':
+            n = 'gh-mal'
         cuerpo = self.rfile.read(int(self.headers.get('Content-Length', 0)))
         recibidos.append((n, dict(self.headers), cuerpo))
         self.send_response(codigo.get(n, 201)); self.send_header('Content-Length', '0'); self.end_headers()
@@ -54,8 +56,9 @@ if WRANGLER:
     open(os.path.join(tmp, 'wrangler.toml'), 'w').write(open(os.path.join(AQUI, '../../avisos/wrangler.toml')).read()
         .replace('@@KV_ID@@', 'local').replace('ORIGENES = "https://gurbin11.github.io"', 'ORIGENES = "https://gurbin11.github.io,http://127.0.0.1:8765"'))
     jwk = subprocess.run(['node', os.path.join(AQUI, '../../avisos/vapid.mjs')], capture_output=True, text=True).stdout
-    open(os.path.join(tmp, '.dev.vars'), 'w').write(f"VAPID_JWK='{jwk}'\nPRUEBAS=1\nOIDC_JWKS=http://127.0.0.1:{FALSO}/jwks\n")
-    buzon = subprocess.Popen([os.path.join(WRANGLER, 'node_modules/.bin/wrangler'), 'dev', '--port', str(BUZON), '--ip', '127.0.0.1'],
+    open(os.path.join(tmp, '.dev.vars'), 'w').write(f"VAPID_JWK='{jwk}'\nPRUEBAS=1\nOIDC_JWKS=http://127.0.0.1:{FALSO}/jwks\n"
+                                                 f"GH_DISPATCH=token-de-prueba\nGITHUB_API=http://127.0.0.1:{FALSO}/gh\n")
+    buzon = subprocess.Popen([os.path.join(WRANGLER, 'node_modules/.bin/wrangler'), 'dev', '--port', str(BUZON), '--ip', '127.0.0.1', '--test-scheduled'],
                              cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for linea in buzon.stdout:
         if 'Ready on' in linea: break
@@ -210,6 +213,16 @@ try:
                        env={**os.environ, "ACTIONS_ID_TOKEN_REQUEST_URL": f"http://127.0.0.1:{FALSO}/oidc?api-version=2.0", "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "pide-token"})
     ok("ya se había enviado" in r.stdout, "enviar_avisos.py otra vez: ya se habían enviado")
     os.unlink(cfg.name); os.unlink(lista.name)
+
+    # Cada 10 minutos: pide a GitHub la comprobación de la Federación (workflow_dispatch, modo «cada-10»)
+    recibidos.clear(); codigo['dispatches'] = 204
+    if WRANGLER:
+        urllib.request.urlopen(f'http://127.0.0.1:{BUZON}/__scheduled?cron=*/10+7-22+*+*+*').read(); time.sleep(1.5)
+    else:
+        print("  ", urllib.request.urlopen(f'http://127.0.0.1:{BUZON}/_cron').read().decode())
+    gh = [(c, json.loads(b)) for n, c, b in recibidos if n == 'dispatches']
+    ok(len(gh) == 1 and gh[0][1] == {"ref": "main", "inputs": {"modo": "cada-10"}}, f"Cron: lanza federacion.yml en modo cada-10 {gh}")
+    ok(bool(gh) and gh[0][0].get('Authorization') == 'Bearer token-de-prueba' and gh[0][0].get('User-Agent') == 'gayolas-avisos', "Con el token del secreto y User-Agent")
 finally:
     buzon.terminate(); srv.shutdown()
 print("RESULTADO", res)

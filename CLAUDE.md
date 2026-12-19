@@ -21,7 +21,7 @@ El dueño es Eduardo. **Respóndele siempre en español**, de forma breve y clar
 | `fuente/pruebas/` | Pruebas con Playwright (ver §7). |
 | `federacion_actas.json` | Actas de los partidos de la Federación (goles, tarjetas, alineaciones). Las baja GitHub. |
 | `herramientas/actualizar_federacion.py` | Programa que pone al día la Federación desde rffm.es. |
-| `.github/workflows/federacion.yml` | Lo lanza: cada 10 min los días de partido de la Federación y cada hora el resto. |
+| `.github/workflows/federacion.yml` | Lo lanza: cada 10 min los días de partido de la Federación y cada hora el resto. Los 10 min los marca el buzón de Cloudflare (§4 ter): los horarios de GitHub se retrasan y quedan de reserva. |
 | `herramientas/actualizar_municipal.py` | Programa que pone al día la liga municipal (Gayolas y Otros grupos) desde deportesweb.madrid.es. |
 | `.github/workflows/municipal.yml` | Lo lanza: todos los días, cada hora, de 6:00 a 23:59 (hora de Madrid). |
 | `herramientas/muestras/` | Páginas «Consultar encuentros» de deportesweb guardadas desde el navegador (las usan las pruebas). |
@@ -149,6 +149,10 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
   `gayolas-avisos` y `repository` = `REPO`; no hay contraseña compartida). Guarda los móviles en KV (`s:<huella>`, tipos
   en metadata), cifra cada aviso (aes128gcm) y lo firma con VAPID (secreto `VAPID_JWK`, solo en Cloudflare). Envía de 40
   en 40 (cursor) y no repite un aviso (`h:<id>`, 30 días). Borra los móviles que ya no existen (404/410).
+- **Cada 10 minutos** (cron del Worker, `*/10 7-22 * * *` UTC) el buzón lanza `federacion.yml` por `workflow_dispatch` con
+  `modo: cada-10` (el programa decide si toca). Usa el secreto `GH_DISPATCH` (token de grano fino de GitHub, solo este
+  repositorio, «Actions: Read and write»), que el despliegue copia del secreto de GitHub `GH_DISPATCH_TOKEN`. Sin él, solo
+  quedan los horarios de GitHub, que se retrasan 10-30 min.
 - **Despliegue** (`avisos.yml`): con los secretos `CLOUDFLARE_API_TOKEN` (plantilla «Edit Cloudflare Workers») y
   `CLOUDFLARE_ACCOUNT_ID`. Crea el KV `gayolas-avisos` la primera vez, despliega, crea la clave VAPID **solo si no
   existe** (si cambiara, cada móvil tendría que volver a activar los avisos; la app lo hace sola al abrirse) y escribe
@@ -197,7 +201,7 @@ actualizador de la liga municipal (`t39.py` imita la web y no necesita el servid
 los datos nuevos con los cambios propios del móvil, `t41.py` el aviso de resultados pendientes y `t42.py`, la ficha de un
 partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzón (en local, con KV en memoria; con
 `WRANGLER=<carpeta con wrangler instalado>` corre en el entorno real de Workers; necesita `pip install http-ece`),
-`t44.py` qué avisos salen de cada cambio y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación
+`t44.py` qué avisos salen de cada cambio (`t43.py` también prueba el cron que lanza la Federación) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación
 sacados del acta (sin red). Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza

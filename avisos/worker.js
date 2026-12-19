@@ -12,6 +12,9 @@
 //   POST /prueba      { endpoint }     → manda un aviso de prueba a ese móvil (si está guardado)
 //   POST /enviar      { aviso, cursor } (solo el robot de GitHub) → manda un aviso a los móviles que lo quieren,
 //                     de 40 en 40: si devuelve «cursor», hay que volver a llamar con él.
+// Además, cada 10 minutos (cron de wrangler.toml) pide a GitHub que compruebe la Federación (workflow
+// federacion.yml, modo «cada-10»): los horarios propios de GitHub se retrasan mucho. Necesita el secreto GH_DISPATCH
+// (token de GitHub con permiso «Actions: escribir» solo en este repositorio); sin él no hace nada.
 //
 // Variables (wrangler.toml): REPO (dueño/repositorio de GitHub), ORIGENES (webs desde las que se puede suscribir,
 // separadas por comas). KV: SUS (las suscripciones, «s:<huella>», y los avisos ya enviados, «h:<id>»).
@@ -199,8 +202,24 @@ async function enviarAviso(env, aviso, cursor) {
   return { repetido: false, enviados, fallidos, borrados, cursor: siguiente };
 }
 
+/* ---------- Cada 10 minutos: comprobar la Federación ---------- */
+export async function lanzarFederacion(env) {
+  if (!env.GH_DISPATCH) return "sin token";
+  const r = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${env.REPO}/actions/workflows/federacion.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_DISPATCH}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "gayolas-avisos", "Content-Type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs: { modo: "cada-10" } }),
+  });
+  if (r.status !== 204) console.log("GitHub no lanzó la Federación:", r.status, (await r.text()).slice(0, 300));
+  return r.status;
+}
+
 /* ---------- Peticiones ---------- */
 export default {
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(lanzarFederacion(env));
+  },
   async fetch(req, env) {
     const url = new URL(req.url), c = cors(req, env);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: c });

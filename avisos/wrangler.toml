@@ -5,6 +5,11 @@ main = "worker.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
 
+# Cada 10 minutos (hora UTC: de 8:00 a 23:59 de Madrid en invierno, de 9:00 a 0:59 en verano) pide a GitHub
+# que compruebe la Federación; el programa decide si toca (días de partido, de 9:00 a 23:59).
+[triggers]
+crons = ["*/10 7-22 * * *"]
+
 [vars]
 REPO = "gurbin11/Gayolas"
 ORIGENES = "https://gurbin11.github.io"

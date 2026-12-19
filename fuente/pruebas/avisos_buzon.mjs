@@ -33,9 +33,17 @@ const { x, y, d } = await crypto.subtle.exportKey("jwk", par.privateKey);
 const env = {
   SUS: new KV(), VAPID_JWK: JSON.stringify({ x, y, d }), REPO: "gurbin11/Gayolas",
   ORIGENES: "https://gurbin11.github.io,http://127.0.0.1:8765", OIDC_JWKS: jwks, PRUEBAS: "1",
+  GH_DISPATCH: "token-de-prueba", GITHUB_API: jwks.replace(/\/jwks$/, "/gh"),
 };
 
 http.createServer(async (req, res) => {
+  if (req.url === "/_cron") {  // solo para las pruebas: lo que hace el buzón cada 10 minutos
+    const espera = [];
+    await worker.scheduled({ cron: "*/10 7-22 * * *" }, env, { waitUntil: p => espera.push(p) });
+    const r = await Promise.all(espera);
+    res.setHeader("Content-Type", "application/json");
+    return res.end(JSON.stringify(r));
+  }
   if (req.url === "/_kv") {   // solo para las pruebas: lo que hay guardado
     res.setHeader("Content-Type", "application/json");
     return res.end(JSON.stringify([...env.SUS.m].map(([k, v]) => [k, v.meta])));
