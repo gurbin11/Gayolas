@@ -1,10 +1,8 @@
 # Mantiene al día la liga municipal (la de Gayolas y los Otros grupos) con la web de Deportes del Ayuntamiento
 # (deportesweb.madrid.es): resultados, fechas, horas, campos, aplazados, incomparecencias y descansos.
 # Compara los partidos de app.html con los de la web y, solo si hay algo distinto, lo guarda en app.html
-# y vuelve a publicar la web. Hora de Madrid:
-#  - sábados y domingos en que juega algún grupo: cada 20 minutos, de 9:00 a 23:59;
-#  - todos los días, un repaso por la mañana, a mediodía y por la noche (resultados que se apuntan tarde,
-#    partidos aplazados que se juegan entre semana…). Con la temporada terminada no hace nada.
+# y vuelve a publicar la web. Hora de Madrid: todos los días, cada hora, de 6:00 a 23:59.
+# Con la temporada terminada no hace nada.
 # (Los horarios de GitHub van en hora UTC y algo más amplios, para cubrir el horario de verano;
 #  el programa decide si toca. GitHub puede retrasar cada ejecución unos minutos.)
 # La web solo se deja consultar con un navegador: se usa el Chrome que ya trae GitHub, con Playwright.
@@ -13,8 +11,7 @@ name: Actualizar liga municipal
 
 on:
   schedule:
-    - cron: "4-59/20 7-22 * * 0,6"   # cada 20 minutos, sábados y domingos (días de partido)
-    - cron: "23 7,13,19 * * *"       # repaso, tres veces al día
+    - cron: "37 4-22 * * *"   # cada hora (de 6:00 a 23:59 en Madrid, en invierno y en verano)
   workflow_dispatch: {}
 
 permissions:
@@ -34,7 +31,7 @@ jobs:
       - name: ¿Toca?
         id: decidir
         env:
-          MODO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || (github.event.schedule == '23 7,13,19 * * *' && '--resto' || '--cada-20') }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && '--siempre' || '--cada-hora' }}
         run: python3 herramientas/actualizar_municipal.py app.html --decidir $MODO >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.decidir.outputs.toca == 'si'

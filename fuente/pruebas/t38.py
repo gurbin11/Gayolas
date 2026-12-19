@@ -113,16 +113,15 @@ with sync_playwright() as p:
 
     # Cuándo toca
     M = lambda t: datetime.datetime.fromisoformat(t)
-    ok(am.motivo_para_bajar(datos0, M("2026-12-19T10:00"), "cada-20") is not None, "sábado con partidos, 10:00: cada 20 minutos")
-    ok(am.motivo_para_bajar(datos0, M("2026-12-19T08:00"), "cada-20") is None, "sábado con partidos, 8:00: aún no")
-    ok(am.motivo_para_bajar(datos0, M("2026-12-26T12:00"), "cada-20") is None, "sábado sin partidos (Navidad): no")
-    ok(am.motivo_para_bajar(datos0, M("2026-12-19T15:00"), "resto") is None, "repaso en día de partido: ya lo cubre el de 20 minutos")
-    ok(am.motivo_para_bajar(datos0, M("2026-12-21T09:00"), "resto") is not None, "lunes: repaso")
-    ok(am.motivo_para_bajar(datos0, M("2027-07-01T09:00"), "resto") is not None, "con partidos sin jugar no se da por terminada")
+    ok(am.motivo_para_bajar(datos0, M("2026-12-21T06:00"), "cada-hora") is not None, "lunes 6:00: toca")
+    ok(am.motivo_para_bajar(datos0, M("2026-12-19T23:37"), "cada-hora") is not None, "sábado 23:37: toca")
+    ok(am.motivo_para_bajar(datos0, M("2026-12-20T05:37"), "cada-hora") is None, "domingo 5:37: aún no")
+    ok(am.motivo_para_bajar(datos0, M("2026-12-26T12:00"), "cada-hora") is not None, "también sin partidos ese día (Navidad)")
+    ok(am.motivo_para_bajar(datos0, M("2027-07-01T09:00"), "cada-hora") is not None, "con partidos sin jugar no se da por terminada")
     fin = json.loads(json.dumps(datos0))
     for q in am.partidos_municipales(fin):
         q["estado"] = "jugado"
-    ok(am.motivo_para_bajar(fin, M("2027-07-01T09:00"), "resto") is None, "temporada terminada: no se baja nada")
+    ok(am.motivo_para_bajar(fin, M("2027-07-01T09:00"), "cada-hora") is None, "temporada terminada: no se baja nada")
     ok(am.motivo_para_bajar(fin, M("2027-07-01T09:00"), "siempre") is not None, "a mano, siempre")
 
     print(errs); ok(not errs, 'sin errores de página')

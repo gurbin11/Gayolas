@@ -122,8 +122,7 @@ const MANUAL = [
     <p>Cada móvil guarda sus datos, y la versión común está publicada en GitHub: al abrir la app, si la publicada es más nueva, se carga sola. Si el móvil tiene cambios propios sin publicar, la app pregunta antes de sustituirlos.</p>
     <p><b>Liga municipal (Gayolas y los otros grupos).</b> Se actualiza sola desde la web de Deportes del Ayuntamiento, con otra tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la web del Ayuntamiento</th></tr></thead><tbody>
-      <tr><td>Sábados y domingos en que juega algún grupo</td><td>Cada 20 minutos, de 9:00 a 23:59</td></tr>
-      <tr><td>Todos los días</td><td>Por la mañana, a mediodía y por la noche</td></tr></tbody></table>
+      <tr><td>Todos los días</td><td>Cada hora, de 6:00 a 23:59</td></tr></tbody></table>
     <p>Cada vez compara resultados, fechas y horas, campos, aplazados, incomparecencias y descansos, y solo guarda algo si ha cambiado. Lo propio de Gayolas (goles, asistencias, convocatorias, cañas, crónicas…) no lo toca. Si cambia la liga de Gayolas, los móviles la cogen al abrir la app; el que tenga cambios propios sin publicar pregunta antes. Los otros grupos se cogen siempre. Si hace falta, se puede seguir haciendo a mano en modo edición: Ajustes › Actualizar desde la web con la página de encuentros guardada, o los resultados en Partidos › Liga, y después Ajustes › Publicar en GitHub.</p>
     <p><b>Federación.</b> Se actualiza sola desde la web de la Real Federación de Fútbol de Madrid, con una tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la federación</th></tr></thead><tbody>

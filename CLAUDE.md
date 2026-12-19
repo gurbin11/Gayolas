@@ -23,7 +23,7 @@ El dueño es Eduardo. **Respóndele siempre en español**, de forma breve y clar
 | `herramientas/actualizar_federacion.py` | Programa que pone al día la Federación desde rffm.es. |
 | `.github/workflows/federacion.yml` | Lo lanza: cada 10 min los días de partido de la Federación y cada hora el resto. |
 | `herramientas/actualizar_municipal.py` | Programa que pone al día la liga municipal (Gayolas y Otros grupos) desde deportesweb.madrid.es. |
-| `.github/workflows/municipal.yml` | Lo lanza: cada 20 min los sábados y domingos con partido y tres veces al día el resto. |
+| `.github/workflows/municipal.yml` | Lo lanza: todos los días, cada hora, de 6:00 a 23:59 (hora de Madrid). |
 | `herramientas/muestras/` | Páginas «Consultar encuentros» de deportesweb guardadas desde el navegador (las usan las pruebas). |
 | `manifest.webmanifest`, `sw.js`, `iconos/` | Lo que hace falta para instalarla como app (PWA). `sw.js`: primero red y, sin conexión, lo guardado. |
 

@@ -3,8 +3,7 @@ del Ayuntamiento (deportesweb.madrid.es, «Consulta de partidos»): resultados, 
 aplazados, incomparecencias y descansos.
 
 Lo ejecuta GitHub (.github/workflows/municipal.yml) y decide aquí si toca (hora de Madrid):
- - --cada-20 (cada 20 minutos, sábados y domingos): solo si ese día juega algún grupo, de 9:00 a 23:59;
- - --resto (tres veces al día): siempre, salvo si ya lo cubre el anterior o la temporada ha terminado;
+ - --cada-hora (cada hora, todos los días): de 6:00 a 23:59, salvo si la temporada ha terminado;
  - --siempre (lanzado a mano): siempre.
 
 La web no deja consultar sin navegador (ASP.NET con postbacks): se entra como «No identificado», se elige el
@@ -20,7 +19,7 @@ con el nombre que propone la app (lo que va antes de los «:»).
 
 Uso:
   python3 herramientas/actualizar_municipal.py app.html                 baja la web y aplica (a mano)
-  python3 herramientas/actualizar_municipal.py app.html --decidir --cada-20 | --resto | --siempre
+  python3 herramientas/actualizar_municipal.py app.html --decidir --cada-hora | --siempre
                                                                         escribe «toca=si» o «toca=no»
   python3 herramientas/actualizar_municipal.py app.html --bajar web.json    solo baja (necesita Playwright)
   python3 herramientas/actualizar_municipal.py app.html --aplicar web.json  solo aplica (sin red)
@@ -53,7 +52,7 @@ IDS = {"grupo": _P + "ddlGrupos", "desde": _P + "ddlJornadaDesde", "hasta": _P +
        "buscar": _P + "btnBuscar", "res": _P + "divEncuentros"}
 
 # Cuándo toca (hora de Madrid)
-HORAS_DIA_DE_PARTIDO = (9, 23)   # --cada-20: de 9:00 a 23:59 los días en que juega algún grupo
+HORAS = (6, 23)                  # --cada-hora: todos los días, de 6:00 a 23:59
 FIN_DE_TEMPORADA = 14            # días sin partidos pendientes tras el último para darla por terminada
 
 CAMPO_NUEVO = "__nuevo__"
@@ -419,19 +418,12 @@ def motivo_para_bajar(datos, ahora, modo):
     if modo == "siempre":
         return "lanzado a mano"
     partidos = list(partidos_municipales(datos))
-    hoy = ahora.date().isoformat()
     pendientes = [p for p in partidos if p.get("estado") in ("programado", "aplazado")]
     ultimo = max((dia_efectivo(p) for p in partidos), default="")
     if not pendientes and ultimo and ultimo < (ahora.date() - datetime.timedelta(days=FIN_DE_TEMPORADA)).isoformat():
         return None   # temporada terminada
-    dia_de_partido = any(dia_efectivo(p) == hoy for p in partidos)
-    en_horario = HORAS_DIA_DE_PARTIDO[0] <= ahora.hour <= HORAS_DIA_DE_PARTIDO[1]
-    if modo == "cada-20":
-        return "día de partido: cada 20 minutos de 9:00 a 23:59" if dia_de_partido and en_horario else None
-    if modo == "resto":
-        if dia_de_partido and en_horario and ahora.weekday() >= 5:
-            return None   # ya lo cubre el de cada 20 minutos
-        return "repaso de tres veces al día"
+    if HORAS[0] <= ahora.hour <= HORAS[1]:
+        return "cada hora, de 6:00 a 23:59"
     return None
 
 
@@ -556,7 +548,7 @@ def main(argv):
     simular = "--simular" in argv
 
     if "--decidir" in argv:
-        modo = next((x[2:] for x in argv if x in ("--cada-20", "--resto", "--siempre")), "siempre")
+        modo = next((x[2:] for x in argv if x in ("--cada-hora", "--siempre")), "siempre")
         datos = leer(ruta)[-1]
         ahora = datetime.datetime.now(MADRID).replace(tzinfo=None, second=0, microsecond=0)
         motivo = motivo_para_bajar(datos, ahora, modo)
