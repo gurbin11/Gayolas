@@ -365,16 +365,16 @@ function vistaInicio() {
       ${js.some(j => j.reprogramados) ? `<div class="leyenda leyenda--mini leyenda--home"><span><i class="dot dot--apl"></i>Jornada con partido aplazado</span></div>` : ""}
     </section>`;
   const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Exportar datos antes de salir.</span></div>`;
-  // Aviso: resultados de jornada pendientes de actualizar, en la liga de Gayolas y en cada uno de los otros grupos
-  // (desde que acaba el último partido de la jornada hasta que llegan sus resultados). Al tocar una liga se abre su
-  // jornada; en modo edición, para ponerlos a mano.
+  // Aviso: resultados de jornada pendientes de actualizar, solo de la liga de Gayolas (desde que acaba el último partido
+  // de la jornada hasta que llegan sus resultados). Los Otros grupos llevan el suyo arriba de cada grupo. Al tocarlo se
+  // abre la jornada; en modo edición, para ponerlos a mano.
   const filaAct = L => {
     const js = jornadasDe(L.pend), n = L.pend.length;
     return `<button class="home-alerta__l tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}"${L.id ? ` data-g="${L.id}"` : ""}
       aria-label="${esc(`${L.nombre}: ${textoJornadas(js)}, ${textoFaltan(n)}. Abrir la jornada`)}">
       <span>${esc(`${L.nombre} · ${jornadasCorto(js)} · ${n === 1 ? "falta 1" : `faltan ${n}`}`)}</span>${ic("chev-r", "ic--xs")}</button>`;
   };
-  const porAct = ligasPorActualizar();
+  const porAct = ligasPorActualizar().filter(L => !L.id);
   const avisoAct = !porAct.length ? "" : `<div class="home-alerta home-alerta--lista" role="status">
       <div class="home-alerta__cab">${ic("warn")}<b>Resultados de jornada pendientes de actualización</b></div>${porAct.map(filaAct).join("")}</div>`;
   return `<div class="home ${avisoAct ? "home--alerta" : ""}">${avisoGuardado}${avisoAct}${prox}${clas}${temp}</div>`;

@@ -12483,7 +12483,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-19T08:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-19T09:53Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -13880,16 +13880,16 @@ function vistaInicio() {
       ${js.some(j => j.reprogramados) ? `<div class="leyenda leyenda--mini leyenda--home"><span><i class="dot dot--apl"></i>Jornada con partido aplazado</span></div>` : ""}
     </section>`;
   const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Exportar datos antes de salir.</span></div>`;
-  // Aviso: resultados de jornada pendientes de actualizar, en la liga de Gayolas y en cada uno de los otros grupos
-  // (desde que acaba el último partido de la jornada hasta que llegan sus resultados). Al tocar una liga se abre su
-  // jornada; en modo edición, para ponerlos a mano.
+  // Aviso: resultados de jornada pendientes de actualizar, solo de la liga de Gayolas (desde que acaba el último partido
+  // de la jornada hasta que llegan sus resultados). Los Otros grupos llevan el suyo arriba de cada grupo. Al tocarlo se
+  // abre la jornada; en modo edición, para ponerlos a mano.
   const filaAct = L => {
     const js = jornadasDe(L.pend), n = L.pend.length;
     return `<button class="home-alerta__l tap" data-action="${modoEdicion ? "actualizar-jornada" : "jornada"}" data-j="${js[0]}"${L.id ? ` data-g="${L.id}"` : ""}
       aria-label="${esc(`${L.nombre}: ${textoJornadas(js)}, ${textoFaltan(n)}. Abrir la jornada`)}">
       <span>${esc(`${L.nombre} · ${jornadasCorto(js)} · ${n === 1 ? "falta 1" : `faltan ${n}`}`)}</span>${ic("chev-r", "ic--xs")}</button>`;
   };
-  const porAct = ligasPorActualizar();
+  const porAct = ligasPorActualizar().filter(L => !L.id);
   const avisoAct = !porAct.length ? "" : `<div class="home-alerta home-alerta--lista" role="status">
       <div class="home-alerta__cab">${ic("warn")}<b>Resultados de jornada pendientes de actualización</b></div>${porAct.map(filaAct).join("")}</div>`;
   return `<div class="home ${avisoAct ? "home--alerta" : ""}">${avisoGuardado}${avisoAct}${prox}${clas}${temp}</div>`;
@@ -15853,7 +15853,7 @@ const MANUAL = [
       <tr><td><span class="man-etq"><span class="man-color man-color--amarillo"></span>Amarillo</span></td><td>Son el mismo día</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--rojo"></span>Rojo</span></td><td>Son el mismo día y las horas se pisan: Chamberí empieza hasta 2 horas después que Gayolas, o Gayolas hasta 3 horas después que Chamberí</td></tr>
       <tr><td><span class="man-etq"><span class="man-color man-color--gris"></span>Gris</span></td><td>La federación aún no ha publicado el día y la hora del partido de Chamberí</td></tr></tbody></table>
-    <p><b>Resultados de jornada pendientes de actualización.</b> Cuando acaba el último partido de una jornada (en la liga de Gayolas o en cualquiera de los otros grupos) y falta algún resultado, aparece arriba un aviso con cada liga, su jornada y cuántos resultados faltan. Sigue ahí hasta que llegan (la web del Ayuntamiento suele publicarlos el lunes o el martes). Al tocar una liga se abre esa jornada; en modo edición, para ponerlos a mano.</p>
+    <p><b>Resultados de jornada pendientes de actualización.</b> Cuando acaba el último partido de una jornada de Gayolas y falta algún resultado, aparece arriba en Inicio un aviso con la jornada y cuántos resultados faltan. Sigue ahí hasta que llegan (la web del Ayuntamiento suele publicarlos el lunes o el martes). Al tocarlo se abre esa jornada; en modo edición, para ponerlos a mano. Los otros grupos no salen en Inicio: cada uno muestra su propio aviso arriba, al entrar en él desde Otros grupos.</p>
     <p><b>Clasificación resumida.</b> Los dos primeros y Gayolas, con partidos jugados y puntos. Ver toda abre la clasificación completa.</p>
     <p><b>Temporada.</b> Una tira con todas las jornadas, por vueltas, coloreada con el resultado de Gayolas: verde victoria, amarillo empate, rojo derrota y azul la próxima. Un punto marca una jornada con algún partido aplazado. Al tocar una jornada se ven todos sus partidos.</p>`],
   ["Clasificación", `

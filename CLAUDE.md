@@ -149,8 +149,9 @@ Si cambias algo de `fuente/partes/`, sube también esas partes, para que el cód
 - Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Actualizar desde la web, eligiendo la
   página «Consultar encuentros» guardada (.mht o .html).
 - Aviso de resultados de jornada pendientes de actualización (`partidosPorActualizar` y `ligasPorActualizar`,
-  `05a_estado.js`): en Inicio, una fila por liga municipal (Gayolas y Otros grupos), y arriba de cada Otro grupo. Sale
-  cuando acaba el último partido de la jornada de esa liga y sigue hasta que llegan los resultados.
+  `05a_estado.js`): en Inicio de la liga municipal, **solo el de Gayolas**; cada Otro grupo lleva el suyo arriba, al
+  entrar en él (lo pidió Eduardo). Sale cuando acaba el último partido de la jornada de esa liga y sigue hasta que
+  llegan los resultados.
 - Al juntar datos nuevos con los del móvil no se avisa de nada (lo pidió Eduardo).
 
 ## 7. Pruebas

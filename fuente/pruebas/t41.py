@@ -1,7 +1,8 @@
-# Aviso de resultados de jornada pendientes de actualización: en Inicio, una fila por liga municipal (Gayolas y
-# Otros grupos) desde que acaba el último partido de su jornada hasta que llegan los resultados; arriba de cada
-# Otro grupo, el suyo. Depende de los datos de diciembre de 2026 (J8: sábado 19 los grupos de sábado, domingo 20
-# Gayolas y Domingo Mañana 2; sin resultado aún el aplazado de Sábado Mañana 1 del 11/12 ni el de Sábado Mañana 2 del 12/12).
+# Aviso de resultados de jornada pendientes de actualización. En Inicio de la liga municipal, solo el de Gayolas, desde
+# que acaba el último partido de su jornada hasta que llegan los resultados. Cada Otro grupo lleva el suyo arriba, al
+# entrar en él. Depende de los datos de diciembre de 2026 (19/12, 10:41): J8 el sábado 19 los grupos de sábado
+# (Sábado Mañana 1 hasta las 14:00, Sábado Tarde de 15:00 a 20:00) y el domingo 20 Gayolas (último a las 13:00) y
+# Domingo Mañana 2 (último a las 12:00); el aplazado de la J5 de Sábado Mañana 2 (12/12) sigue sin resultado.
 from playwright.sync_api import sync_playwright
 import datetime
 
@@ -19,47 +20,48 @@ with sync_playwright() as p:
         pg.clock.install(time=datetime.datetime.fromisoformat(t))
         pg.goto('http://127.0.0.1:8765/Gayolas/app.html'); pg.wait_for_timeout(900)
         return pg
-    filas = lambda pg: [x.strip() for x in pg.eval_on_selector_all('.home-alerta__l', "es => es.map(e => e.textContent.replace(/\\s+/g, ' '))")]
-    fila = lambda fs, liga: next((f for f in fs if f.startswith(liga + " ·")), "")
+    filas = lambda pg: [x.strip() for x in pg.eval_on_selector_all('#vista .home-alerta__l', "es => es.map(e => e.textContent.replace(/\\s+/g, ' '))")]
+    def aviso_grupo(pg, g):
+        pg.evaluate(f"ui.tab = 'grupos'; ui.grupo = '{g}'; render()"); pg.wait_for_timeout(300)
+        av = pg.locator('#vista .home-alerta--grupo')
+        return av.inner_text().replace('\n', ' ') if av.count() else ""
+    def inicio(pg):
+        pg.evaluate("ui.tab = 'inicio'; render()"); pg.wait_for_timeout(300)
 
-    # Sábado a mediodía: Sábado Mañana 1 aún juega su J8; solo los aplazados ya jugados sin resultado
+    # Sábado a mediodía: hay pendientes en otros grupos (el aplazado de Sábado Mañana 2), pero Inicio no los enseña
     pg = abrir('2026-12-19T12:00:00+01:00'); fs = filas(pg); print("  ", fs)
-    ok(pg.locator('.home-alerta--lista b').first.inner_text().strip() == "Resultados de jornada pendientes de actualización", "título del aviso")
-    ok(pg.locator('.home-alerta__l').first.get_attribute('aria-label').startswith("Sábado Mañana 1: jornada 4, falta 1 resultado"), "lectores de pantalla: texto completo")
-    ok(fila(fs, "Sábado Mañana 1").startswith("Sábado Mañana 1 · J4 ·"), "Sábado Mañana 1: su J8 aún se juega; solo el aplazado de la J4")
-    ok(fila(fs, "Sábado Mañana 2") == "Sábado Mañana 2 · J5 · falta 1", "Sábado Mañana 2: el aplazado de la J5")
-    ok(not fila(fs, "Gayolas") and not fila(fs, "Sábado Tarde") and not fila(fs, "Domingo Mañana 2"), "las ligas que aún no han jugado no salen")
-    # Al tocar una liga se abre su jornada
-    pg.locator('.home-alerta__l', has_text="Sábado Mañana 1").click(); pg.wait_for_timeout(600)
-    t = pg.locator('.ov').last.inner_text()
-    ok("Jornada 4" in t and ("Euskolegas" in t or "ALBATROS" in t or "JP FC" in t or "SANRA" in t), "abre la J4 de Sábado Mañana 1")
+    ok(fs == [] and pg.locator('#vista .home-alerta--lista').count() == 0, "Inicio: sin avisos de otros grupos")
+    t = aviso_grupo(pg, 'sm2'); print("   sm2:", t)
+    ok("5" in t, "Sábado Mañana 2 › su aviso arriba (el aplazado de la J5)")
     pg.context.close()
 
-    # Sábado por la tarde: acabada la J8 de los grupos de mañana; Sábado Tarde está jugando
+    # Sábado por la tarde: acabada la J8 de Sábado Mañana 1; Sábado Tarde aún juega
     pg = abrir('2026-12-19T15:30:00+01:00'); fs = filas(pg); print("  ", fs)
-    ok(fila(fs, "Sábado Mañana 1").startswith("Sábado Mañana 1 · J4 y J8 ·"), "Sábado Mañana 1: J4 y J8")
-    ok(fila(fs, "Sábado Mañana 2").startswith("Sábado Mañana 2 · J5 y J8 ·"), "Sábado Mañana 2: J5 y J8")
-    ok(not fila(fs, "Sábado Tarde"), "Sábado Tarde aún juega: sin aviso")
-    # Arriba del Otro grupo, su aviso; en la Federación, ninguno
-    pg.evaluate("ui.tab = 'grupos'; ui.grupo = 'sm1'; render()"); pg.wait_for_timeout(400)
-    av = pg.locator('#vista .home-alerta--grupo')
-    ok(av.count() == 1 and "Jornadas 4 y 8" in av.inner_text(), "Sábado Mañana 1 › aviso arriba con sus jornadas")
-    pg.evaluate("ui.grupo = 'st'; render()"); pg.wait_for_timeout(300)
-    ok(pg.locator('#vista .home-alerta--grupo').count() == 0, "Sábado Tarde › sin aviso")
+    ok(fs == [], "Inicio: tampoco ahora (Gayolas no ha jugado)")
+    t = aviso_grupo(pg, 'sm1'); print("   sm1:", t)
+    ok("8" in t, "Sábado Mañana 1 › aviso arriba con la J8")
+    ok(aviso_grupo(pg, 'st') == "", "Sábado Tarde aún juega › sin aviso")
+    inicio(pg); ok(filas(pg) == [], "al volver a Inicio, sigue sin avisos de otros grupos")
     pg.context.close()
 
-    # Domingo: Gayolas sale cuando acaba su último partido (13:00 → 14:00)
+    # Domingo: Domingo Mañana 2 ya acabó (último a las 12:00) y Gayolas aún juega
     pg = abrir('2026-12-20T13:30:00+01:00'); fs = filas(pg); print("  ", fs)
-    ok(not fila(fs, "Gayolas"), "13:30: Gayolas aún juega su J8")
-    ok(fila(fs, "Domingo Mañana 2").startswith("Domingo Mañana 2 · J8 ·") and fila(fs, "Sábado Tarde").startswith("Sábado Tarde · J8 ·"),
-       "Domingo Mañana 2 (acabó a las 13:00) y Sábado Tarde (ayer) sí")
+    ok(fs == [], "13:30: Gayolas aún juega su J8 y Domingo Mañana 2 no sale en Inicio")
+    ok("8" in aviso_grupo(pg, 'dm2'), "Domingo Mañana 2 › su aviso arriba con la J8")
     pg.context.close()
-    pg = abrir('2026-12-20T14:30:00+01:00'); fs = filas(pg)
-    ok(fila(fs, "Gayolas") == "Gayolas · J8 · faltan 5", f"14:30: Gayolas, J8 sin resultados ({fila(fs, 'Gayolas')})")
+
+    # Domingo 14:30: Gayolas acabó; solo su fila en Inicio
+    pg = abrir('2026-12-20T14:30:00+01:00'); fs = filas(pg); print("  ", fs)
+    ok(pg.locator('#vista .home-alerta--lista b').first.inner_text().strip() == "Resultados de jornada pendientes de actualización", "título del aviso")
+    ok(fs == ["Gayolas · J8 · faltan 5"], f"14:30: solo Gayolas, J8 sin resultados ({fs})")
+    ok(pg.locator('#vista .home-alerta__l').first.get_attribute('aria-label').startswith("Gayolas: jornada 8, faltan 5 resultados"), "lectores de pantalla: texto completo")
+    pg.locator('#vista .home-alerta__l').first.click(); pg.wait_for_timeout(600)
+    ok("Jornada 8" in pg.locator('.ov').last.inner_text(), "al tocarlo se abre la J8")
+    pg.evaluate("cerrarTodo()"); pg.wait_for_timeout(500)
     # Con los resultados puestos, desaparece
     pg.evaluate("""() => { datos.partidos.filter(p => p.jornada === 8).forEach(p => Object.assign(p, { estado: 'jugado', golesLocal: 2, golesVisitante: 1 }));
                           recalcular(); render(); }"""); pg.wait_for_timeout(300)
-    ok(not fila(filas(pg), "Gayolas"), "con los resultados de la J8, Gayolas deja de salir")
+    ok(filas(pg) == [], "con los resultados de la J8, el aviso desaparece")
     pg.context.close()
 
     print(errs); ok(not errs, 'sin errores de página')
