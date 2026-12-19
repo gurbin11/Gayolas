@@ -40,16 +40,19 @@ const enviar = cuerpo => fetch(location.href, {{ method: "POST", body: cuerpo }}
 function elegir() {{ document.getElementById("centros").style.display = "none"; document.getElementById("filtros").style.display = ""; }}
 q("ddlGrupos").onchange = async () => {{
   const n = await (await enviar("grupo=" + q("ddlGrupos").value)).json();
-  setTimeout(() => {{   // como el postback: llegan las jornadas y se borran los resultados (y «hasta» no viene en la última)
+  setTimeout(() => {{   // como el postback de la web: listas de jornadas nuevas (otros elementos, y «hasta» no viene en la
+    // última) y los resultados de antes ocultos, pero sin borrar
     const ops = Array.from({{ length: n }}, (_, i) => `<option value="${{i + 1}}">${{i + 1}}</option>`).join("");
-    q("ddlJornadaDesde").innerHTML = ops; q("ddlJornadaHasta").innerHTML = ops; q("ddlJornadaHasta").value = "3";
-    q("divEncuentros").innerHTML = ""; }}, 300);
+    q("ddlJornadaDesde").outerHTML = `<select id="{P}ddlJornadaDesde">${{ops}}</select>`;
+    q("ddlJornadaHasta").outerHTML = `<select id="{P}ddlJornadaHasta">${{ops}}</select>`;
+    q("ddlJornadaHasta").value = "3";
+    q("divEncuentros").style.display = "none"; }}, 300);
 }};
-q("ddlJornadaHasta").onchange = () => enviar("hasta=" + q("ddlJornadaHasta").value);
+document.addEventListener("change", e => {{ if (e.target.id === "{P}ddlJornadaHasta") enviar("hasta=" + e.target.value); }});
 q("btnBuscar").onclick = async () => {{
   q("btnBuscar").disabled = true;
   const html = await (await enviar("buscar=" + q("ddlGrupos").value + "&desde=" + q("ddlJornadaDesde").value + "&hasta=" + q("ddlJornadaHasta").value)).text();
-  setTimeout(() => {{ q("divEncuentros").innerHTML = html; q("btnBuscar").disabled = false; }}, 300);
+  setTimeout(() => {{ q("divEncuentros").innerHTML = html; q("divEncuentros").style.display = ""; q("btnBuscar").disabled = false; }}, 300);
 }};
 </script></body></html>'''
 peticiones = []

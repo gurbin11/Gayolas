@@ -503,15 +503,23 @@ def _buscar_grupo(page, G, con_postback):
         return o ? o.value : null; }""", [ids["grupo"], G["web"], G["nombre"]])
     if not valor:
         raise RuntimeError(f"el grupo {G['web']} no está en la lista de la web")
-    if page.input_value("#" + ids["grupo"]) != valor:
+    # Se marca lo que hay ahora en pantalla (jornadas y resultados del grupo anterior) para reconocer lo nuevo: al
+    # cambiar de grupo, la web pone otras listas de jornadas y oculta los resultados (no siempre los borra)
+    page.evaluate("""ids => { const h = document.getElementById(ids.hasta); if (h) h.dataset.gayolasViejo = '1';
+        const r = document.getElementById(ids.res); if (r) r.querySelectorAll('table').forEach(t => { t.dataset.gayolasViejo = '1'; }); }""", ids)
+    cambia = page.input_value("#" + ids["grupo"]) != valor
+    if cambia:
         con_postback(page, lambda: page.select_option("#" + ids["grupo"], value=valor))
-    # Listo para buscar: el grupo elegido, las jornadas cargadas y sin resultados de antes en pantalla
-    page.wait_for_function("""([ids, valor]) => {
-        if (""" + _EN_POSTBACK + """) return false;
-        const q = id => document.getElementById(id);
-        const g = q(ids.grupo), h = q(ids.hasta), b = q(ids.buscar), r = q(ids.res);
-        return !!(g && g.value === valor && h && h.options.length && b && !b.disabled && !(r && r.querySelector('table'))); }""",
-                           arg=[ids, valor])
+    # Listo para buscar: el grupo elegido y sus jornadas ya cargadas (si la web dejase la misma lista, se sigue igual)
+    try:
+        page.wait_for_function("""([ids, valor, cambia]) => {
+            if (""" + _EN_POSTBACK + """) return false;
+            const q = id => document.getElementById(id);
+            const g = q(ids.grupo), h = q(ids.hasta), b = q(ids.buscar);
+            return !!(g && g.value === valor && h && h.options.length && (!cambia || !h.dataset.gayolasViejo) && b && !b.disabled); }""",
+                               arg=[ids, valor, cambia], timeout=20000)
+    except Exception:
+        print("  (las jornadas no han cambiado de aspecto; se sigue)")
     # Todas las jornadas (de la primera a la última)
     for _ in range(3):
         rango = page.evaluate("""ids => { const d = document.getElementById(ids.desde), h = document.getElementById(ids.hasta);
@@ -524,12 +532,22 @@ def _buscar_grupo(page, G, con_postback):
             break
         page.wait_for_function("() => !" + _EN_POSTBACK)
     con_postback(page, lambda: page.click("#" + ids["buscar"]))
-    page.wait_for_function("""ids => {
+    # Resultados nuevos: tablas «Jornada N» que no son las marcadas de antes, con la zona de resultados a la vista
+    listo = """ids => {
         if (""" + _EN_POSTBACK + """) return false;
         const b = document.getElementById(ids.buscar), r = document.getElementById(ids.res);
-        return !!(b && !b.disabled && r && [...r.querySelectorAll('table th')].some(th => /jornada\\s+\\d+/i.test(th.textContent))); }""",
-                           arg=ids)
-    return page.inner_html("#" + ids["res"])
+        if (!b || b.disabled || !r || !r.getClientRects().length) return false;
+        return [...r.querySelectorAll('table')].some(t => !t.dataset.gayolasViejo && /jornada\\s+\\d+/i.test((t.querySelector('th') || {}).textContent || '')); }"""
+    try:
+        page.wait_for_function(listo, arg=ids)
+    except Exception as e:
+        estado = page.evaluate("""ids => { const q = id => document.getElementById(id), r = q(ids.res), b = q(ids.buscar), h = q(ids.hasta);
+            const ts = r ? [...r.querySelectorAll('table')] : [];
+            return `grupo=${(q(ids.grupo) || {}).value} jornadas=${h ? h.options.length : '-'} buscar=${b ? (b.disabled ? 'desactivado' : 'activo') : '-'}`
+              + ` resultados=${r ? (r.getClientRects().length ? 'visibles' : 'ocultos') : '-'} tablas=${ts.length} viejas=${ts.filter(t => t.dataset.gayolasViejo).length}`; }""", ids)
+        raise RuntimeError(f"no llegan los resultados ({estado})") from e
+    return page.evaluate("""ids => [...document.getElementById(ids.res).querySelectorAll('table')]
+        .filter(t => !t.dataset.gayolasViejo).map(t => t.outerHTML).join('')""", ids)
 
 
 # ---------------------------------------------------------------------------------------------------
