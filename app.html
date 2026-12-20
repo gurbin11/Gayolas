@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uNxCuD33s5Wt8mvUX96AqTCZSU/nK5DApBCx31wFOt8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;sha256-uNxCuD33s5Wt8mvUX96AqTCZSU/nK5DApBCx31wFOt8=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39; https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; frame-src &#39;none&#39;">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -1468,78 +1468,77 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 </style>
 </head>
 <body>
-<!-- Iconos SVG (sin recursos externos) -->
 <svg id="app-iconos" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"/></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"/></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"/><path d="M13.5 6.5l4 4"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
-  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-6.6"/><circle cx="8.5" cy="14.5" r="1.4"/><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></symbol>
-  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
-  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"/><path d="M10 7.25h4M10 16.75h4"/></symbol>
-<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"/></symbol>
-<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
-<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"/><rect x="10" y="9.8" width="4" height="4.4" rx="1"/></symbol>
-<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"/></symbol>
-<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"/><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"/></symbol>
-<symbol id="i-escudo-fed" viewBox="0 0 96 96"><image width="96" height="96" href="data:image/webp;base64,UklGRkQWAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSAkEAAABoINt2/G/uV/Etq2ptm1jim0nk9tutjHZtm3btts47/s89/DXh6cYI2ICULaPHgD6HbTg0gff/P4vklz//TuPXrXkyMEA4KJHrUMA0P/ki174jQX++eqV44YC8MHVxQUAg+Y8vI4NcxZRbURFclaS3PTM8tEAgqtFAHDYzX+RzEmUBaqkTHLz/Se1BqKrXABaTX6FZM7KEjUnku8v6gSEarkAN/ltUrKydM2Z/GxRO3hfoQAc+AKZhRWVTL57IhCq4gL6XklmYYUlkbeNRHCV8A7Hf0cRVlwy/5wOhAoEtDqHTKxhJq/pjFhaxJBnmYW11MT3tkcsKWK3b5lY28S/j0YsJeKIjUyscSanIJbQCpOFwlqLcAViYRGTKMKaa+ZKxIIiDqcoa6+J0xALCdhlswgN1MTjEAvwGPgdhSaqbNgBvkUuhBeYaWTm5129a0nEOdxKMxNvQ2xBwDFMNDRxHmKzvO/5k4glmjeNcb45AVcz09TMRxGaEbA3M41NHIvQlA+v2iP6TSfvGosYz0xzE9cgNuJ8qw9U7FH9tbtzDSImMNPgxLWIDbx/S00S/bGjc0DAgRSanDkVscFtTFa94jw8+q+j2kSVHREi5jDR6MQzED0e1WyV8KPo0Gc91SqqbgucxEyzE5cCFzPZlXkP3IsUu5Rftu/zB9WyvONBVBqeOX0+s23nXmrdQw/bpvzoHYptv39PtYzkX+b9/7/evB+oxr1PsUz512PWfXoVs2XCx5fYlnnxEVTb5g78m2qYyu7+dYpdyu864yomuzIfBsYz25W4Ehi0mWqWcFd4PE+xSvhVGxexnMmqxIsRPYZvVjVKuDcCPB7SZFPme8EBAccx25S4GBGAa/2pikWqf/RwDkDEAmaLEs9FBADnOnytYo/KugHON0DEAiZ7Es9FRKPOt/1YxRqV33o71xgCjmGyJnEhApoOuIvZlszXYnDN8G7IuqyWaNJdEdDcgKlMliSehojmR1zHZEfmUz64Fjjf8SNmK0R/HQSPlnpss07EBk16KAJaHnAUs5qwlbMQUWTEFCY1YCtXI6LYiBVMWrvESxBRdCuspEi9NPESRFcYIqaTuU4iXI3gUGLE8euZ6pOpsxAcSo3Y+RMmrUniT4cjouyIHjeTuQ5Z+fhQRJQfgAUbmaVqmqineQRU0Xls8wCZtEqayBf2gvOoaAAmfk4mrYom8qdFARHV9Q5d1vxIZqmCZPLPc/oDAZUOQO8135BMUo4kJX85eygQUHUXgS7TnyfJlKUYzUlJvrWkLxAcaugigF1Of48NJYtqU6qShQ0/u2h/DwSPmrrggLDD0ru/EBb5zUMrdm8LIDjUOUQA6LDTtPMe+uDXpv745LGL5u7eFQBicCgZAFZQOCAUEgAA0DsAnQEqYABgAD4xEIZDIiEO53gQAYJaQAV4B/APwg/SXx2/rX5AeZf4h8d/Wv6n+wv9o/9H+L9/L+A73Hj/6N/ePQj+JfWL7p/cf2O/tf7g/Bf+V8AffN/X+oF+Lfyn+zflL/dv3I+a307/H/lH4BWUf2b/e/lH8AXrv8v/vv9z/cb/Fehp/Afkd7gfV//L/kh9AH8o/l/97/MP/Cf//55/yf+z/pPki9+/3X7lfsA/k39M/3X+G/d3/VfSH+7f7z/F/u1/xfZl+U/2j/hf4P/Kf+P/J/YH/H/5v/m/7p/k/+t/gP///zPu59n/7AezB+v7lr+BREI6Hteq/3RlfYh7qEY5VyjTHTtXP5dPh8MgmeZql7f7EpzYBBhFpgrbt4M8WUOH/15KAlvLS3P3YyH/CaRiDnK6LUebstoCb1DSX2xpLf/eBJtqHeHgUqsajJcpJEgFIDTCcULSjyMBVth9UqcRLLLJwG+3OX0lbTkHQNmB5k2YfUoe+3ca5lntZ1bNV1Mer3Ov8fKzS68sx6tODDXzj9M8wRdm0rU9PUUjZpsYBqMiETINKUnqZtLcPbqnrb/v9cbAzmGOCDdedMQC8h4Wg6XrprdZrDeZV0j9MxdzmpiHKc6IFbhhA/8h4J9Hc8fcAAD+1rMi/bt+1g+78CKvIC5DoKD/wcDTfSdsFM65XyK+4+CeajTsGV7ZkJT21RC52E7UW1KaGLOAigaGLEatagP8Lp4Xl+/UefmHB1EmAkGHO9F8XGcP9j/bdAF7SrwgBtJpfVCnKQ1lnJmKqXZG5IkdX1M16N4608llAZF2TnBqWBZzLgXjGbO+mccdlJfZYePod4PZ9f/GStOQwHiZFZGsLJ5a6bBwKGHpyQkKx6S93FU8Rq5wesYbFbvpHKk1t943x59jxJgAcvkDY4RvOM+X/HfJCmUl3BF/MwuTFtfU0OP8dKgRQ/2lY+ietItNjy/4tRFOQuI4gUTatgOE6h0ZR/RShw0qHGeTINJCj5w6sBVmmsSx3gmA3zcx1cn0u4J7KnLHROTy86xk8ib9BGzj3FIkmf+TlwARMemex3ofXwtPNo8iaOtuzv3DnC+iEG2e13gGAzMBFQf5voIqhrGJxh8FnGbaf3pCIBNou2gZWvcI3mKphwoaZxTrtRLqI9ZZYKgN/UYV0PCrCAgkTOI47dJuOVm6jpILswlybCJc2xHQGYA5zyHqQOJ1qvomliaOAeYjdac8JFjUfZo2jQsvaXndmTjdR5rjdtNclEl6hn4rDPFVFtm5jd6fxXMiy0Djil5VuRFIj/eWWMJpg8gC8QGIfgzG3kQNqf9u7zbFc7cFSh4SCH0m7viORxLbh4/Xo6gAGLkCIg6Or7gTXgp2+BGDf5JJygad1nRMxk7kmrRFA3yH8kEsbUyRCFompm5U4TwkJRZvd919BCmomc+2RRFlT4R8V/85HPGRVE2T/Gsf1jH2wg4SZ8/bjPeBIlKKMNS/mvcD7xZvgivir6IOLXmJLB1dEdL7vY/EM7JVzm6eapKz4kMFH/i6Co/mxNSymbarh3mqhVDT6O9Vz2ZSMdvj5aT9TsFdddiE9Pu/xrWVfrqNpnQFhy7bSB2J5rQ2+AEPuyWVEmorypWkL/RLdE/hYA7nFUd3t4I2Oy1gU/aeLdH+Onohp/7ffispnx6x8cYVezFZF0xLXwbKA4EoCaVaNhgrRoKWn7qayW9jJbi1AuLSX303KmFKJ1qVzMLUG8CFmrMC/3YNYsi/eWZgUuK7kdz6fo4wAVnsA1U3ZNmcUrZOjC7UVWM0qV/4dfShE28lwqenOHQIKKTmkcJYhJNzJ889+eEzUDUHX/PO6jlito3jSqyJf+5im7uPufAtQfoQTVtYyuEy0t8QBZBxvQAo6R/fzVa6gaZGmbYnEZCOd2JwRdxhqvbYrfbi1qMHlvx4Ay7eC1ju3b0p5IPDvododjB1IjggvsgTLiju6E1J9r1nIyEPAlKDtQEWi/daJqetys9gpzkJbQtAXu6QKWjlejkMjpOwwhJH/kgJIc8isiKc2ZFyJbIg6Bv3dHMLepQjFi3phOMDCe5P0t5U1YGy66A2rTP5Ampd0/YpBDOD5Ij5aDpz9MxDMrA5+D8UPnrq2tFn4dS+zOxwlBQmPsl7Vrl7k2Op1GXVzsQLjnonUSbZwzR83Xvx6PwUP2+pOni4gMvgktgv518ES02BmyZM7+u5PuaA7CV5VdNEbNP31UaPqlEawkmhJu6qEs17mt7yCEDPpAqj9Sanzgkm4ydjZ2T2L73vnJuNYZbFa7eETkPg/MEH+3HSPY3tOMiT4wPuoOiBkZcEYjhvH6OGpnzicb1dSa4kwquA09cTv7Q+uIExhwO7sIEUOFnSBFzkGchUUzNe5J7sWsFFXuSDlKqGc7L6ltN1r7v/9aX+5DsClCvPxtInu+rsvv2MPySbmr2xfH+A/9gAb9dzrfhr3SSQrSKDypcGfTcZEgnLXdBW9UKHhjU0qbLad88CIaH1KWUsKikYNrKluRasIqP27xyjbHVEK5OATIVvE+gr2gMyYVp40ia3q4yrUAn4r+ZQk23jEfk3DFRubMXXDU4hQCfEAsp/CACWa3ges8QWcoxydEe2lwi4Aelj7J4NY9cT2+k7DW7cUQ3Lz61IjatKv0+hp3Qun7K6uJjcN12/EUHUvT+cO+xtF5g6AniBVqtjEU7HpM2/36u/G47hbG8qQTTa9Nbx5tTjnmXqWzGzhvrudKbuLUZ/OSUkOxmo9qLZ7Pc2ZfC8XQqW/5eNAgXh1Ab+DKhw8n6t02q096GJVCcX7wRJnH2wwMBSRMYp8rcnpsfnQomNTFUrV/hgHjZsGxsg/VBKNUErdVMim/TB/eGDXspddh6YKnl0BuBJkADvD6bjg6pucWJShgM/djnmgSsh2naGcBOx3cQK3628tBtk/arBYPd+LyhpYrite/qXkEgtnvBFpw5yNCSOWew/uRfP8fnx9Sq1ZDR85tFhE0JD9+toikhSdOAaDrQpFCmB5k/Ks5u1YElpEjvw95nGa7m4xOVct/OFNiLKbIjuuOKy/a5E791weo55HYaxgo4EPTeSy2T5qGV1Bc91wWW+JX+CTy+3DfVHhdIa5q645o/R7TbzSW6p5Y7sAqVVYjU2AZ0boINXCqm7/GFB03U/ahkTW9GEGW87uySml36qlJARCeuL/xKI57vH8l3P7BmJew+duhS8NdrOmxM4GLcss/zY+xeU6QGgN7i/8yBspaA6vDeCd1PvWbYYW01wKrWkcDCLccEdoL6L6n7qrlU9KlC3MT+jku0iXd0KN0ZACVsqnHLmvOb4xfWBdAOgF4pDj45oW1LEgylxWZaw+Ska9XSzZLNrd0Dj/GOalZiZ/lHpo1X3fl/6jbX69n+dNJyfR14RO7u1lz5TmoQsdJNmVf5+bfgN+xevqF9LXntZk4Kmh/CCCRz13XF2J+Mr+E1e5FrML5nC6dckkAFgYU+cXRtKz2xw2Fy3IG2MvDksKJopufz9LO2v6+MWM0XG2/pBY2FwfEUat3S3MbESoz5kZPU2ReHsqZdlPaB4/rzpNnoq5/XSJNVvMY2I61xeWiZk+8n+Ze9LW84fnobBCt10tOWx2FypILBSssdVLE86t0kkSb4TRO+6AMd2PXNf+9osS/eyH8/czSRloSfDBfqsIKIxCqG4oXGP80NOGpSnx6exOdGVHdMBEUn5Juzi0CO01yH/TuxP4DCvi9NqV9zjUd+/fBFpb30BZBmI94cnvcgGswNBHYgJxlLh9DEjNK97K6digpgRVegFUmMSXdB0KTbvuOj4ZCL/6Rs5hZPSQwdfCBd6jzptI3mP6pnZyqdoWT2E/gGmrvYhOBCK61ZMPzg2GxApUVVRk/3Q1LqPBPovhdnHs489U/ckpDJ9AmPOnnYwwyPAIXozX6SKPrUf5SEPIjVR8JaUc0gIp7iXxYWgPX02iDwXTyVlMiheYOo+cGh/NNsohoOHjka485gC1V8DQMZwz/41mMo+tzV+ibxITYoB5NqDAQvJq6DshTgGnMaMbWle25M7lCLQvHMVFbW+u3rj5dO1G2l1aHJD1kvNoDWlhbIdmWVx/CBHSf6bRsSQWkXiOOBO2yX7Ysk5QPi7TrSzZZ/X0CbQffQ87BS/QxxQWnFkjG4sQDnQwanWQJ5WgzVCQeQaOcXBHxFK/QapRL4qoXiu7W2rbSCeXbO84nFdcMxVYPgKrDHj8AXzZJe6mn4IdE5Po9087FNq4MWBDigbrMFG4hXRlcXjs8ukTnmh7kUodmaWfO1zhOHfX25MJKSTdgA2GvXYJEzzeTcqnuPl5ukhQ3hunT0SpIGyS46O/e2NUPKUZdUCUe5Iyhot8Vcb/gA8vGaZ4iJwPfTj2+b1uRtfa0VRs8FnDQK9f2Mz8NPNyz6HzIGpji2Fd9KQmkqgDHY/di3hjbS3wMcoAV+wod1j7GAOlxqXBezWbppJE0uW93blN0NR7n7ExpovaLvvEmA22Y0S+5iyhZA6Sop4A9BoUUjZ4h5dZsk26dFSG0Buim/j1Czh7RHaP2orKeO5JCNPjhHNnygHu502SnQPvc84gfqjA1Wlcc9MKirrOsCy94wpR//FwGe7a7+wAyPa1bE3NY9cSVlmGOLC8Z2CXEbS9ecK69ST6HA999u4QaoqyVcBC7K1V9GA4sdY1hwOlP8sv6iwuCGCMfZApZbW92R7Eff6fegwoNIqqDMftj8yM2+kK7kYIjDu4z9lRJggycBpt6ru5zcs87ievAgFnerRE9qYqv1qlq3yEBODgeQD7NBdXlLHXkDkd6Dg0km8ntmWvxK9djDPIKkj9TpARz+hU+uBb/mDE4qPTTZe4In5gMT3wiwahEXn/ltTs8YPhxwMXmEshxRn7AYa3hI14LrAYFBb38nF0V/6McjgDwv4zztpqDyNBjpOuZjd08HCAZofhDjfALX+e4y8F5dGulUTbmqVDIJrW0V7rgmM1LtPUfwAu/pAJWjzYqxhbBVNuJyGwNb9Pe2EEXIhDSrpmeHJs4ma4caqwKlw5ODz0iS7tRPEFg8yf5ZSi3jeQKNo3lz7HiSRk701RqJ8gNnTIUkWNRL8SFFM1eM03oW3lsWMWnebeBZA760u7rKH11orQRS+WlJ0LUvc6kV/PXCOkPWAJaGk55aq+oLtmvOTMPED5xmKypXTssaBXjvRVB90elN65LKIgTxzL2kPnJi6c8uHCfp12mo36UUni5PHyojl5TLbO+CzL2oUcyskJ5euPVYPcQMCka9VO1YsbTQl7XbUt46bwM76DisrJH2YaBlRRBDL2Wy3dz0kW+1Ka4xvGYGIMC+PqfKm6UsPJryV9iZoYK2tz2VdNC9oRSJ6zHdaihEAtVRz3dZ3QwSktAQhi2a5iGvr97/2s/2Ur6GK7XISZMYfyAxWUrnxphsEQefy7/8pNCIL8CgxBpBBnM1Vxd2+9s8pzzc46oyjJZ7XKS1PGIEV4CvVZUIDs0F2NeL+Otxh8YADXlavEFFNnuIfxB/7/wiSwbQXKJu0sZHIyPlPd1FXLQ+mOy/nh4g2hPOPK7Cf5mFr70dh3tBvQhUgY0WWmo/BM47Ef1gQGKOOAobOo7Ps8mUFgMAZs/KOmEHlper+byjjOLJvjFEgnri1KUiwCXnzveM4lO3iACF83lWqW4M4BL3qzzrsgrfpVOq2f6U5oNcWmTCqpgYdJxjb5Kfzz4t12ABzyk1v3pHYWGd3ihCy040k0STmhTY5lNavmjlHB/yclEgkSPallmel5ifZiYoYavku1OUvZNwU23JgyAXLSaiaj2PHiwgWUaeCn3237kEvgig+9tzVPqzZh8QtpseDNCRmLS1n36mfjOgXx+Qd2+YMFaSd/308N5F/jpLeb26GvSOa8Nz0bKTTZoPXbv8ZQJs4v67CDV1RW01Cq1uYWlH+Eauz+TyrljXe9c0naKBDCTocN2qC5DA4Utl5QEt6kaZIbaxsxp9s7yliCbEQkj/dWuKjI6Ml3J5rcSaqWExbOtw/ANfyfOaj/v8vHA5eO1/3BvgRx+QubPpcFcpHunVJqzg+I5k2NTCIICSx3m5Mday5bD9x2Pp9pBgsAu/iZy+hUH6qQ0fmoRxwNRNBTbBVUYKtNXGx09nJQJB0Ft46DmLrZNONNH9xPOEkBAA="/></symbol>
-<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"/><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"/><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"/><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"/><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"/><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"/><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"/><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"/><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"/><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"/><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"/><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"/><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"/></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"/><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"/></symbol>
-<symbol id="i-camiseta" viewBox="0 0 32 32"><path d="M11.2 3.2L4.6 6.2 1.4 12.4l4.5 2.3L6.8 13v16h18.4V13l.9 1.7 4.5-2.3-3.2-6.2-6.6-3c-.8 1.9-2.7 3.2-4.8 3.2s-4-1.3-4.8-3.2z"/></symbol>
-<symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"/></symbol>
-<symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"/></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"/><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
-<symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/></symbol>
-<symbol id="i-tc-lluvia" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#3b9cff;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M11.5 23l-1.4 3.6M16.5 23l-1.4 3.6M21.5 23l-1.4 3.6"/></g></symbol>
-<symbol id="i-tc-nieve" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="fill:#7cc4ff;stroke:none"><circle cx="11" cy="24.5" r="1.6"/><circle cx="16.5" cy="23.5" r="1.6"/><circle cx="22" cy="24.5" r="1.6"/><circle cx="13.5" cy="28.5" r="1.6"/><circle cx="19" cy="28.5" r="1.6"/></g></symbol>
-<symbol id="i-tc-tormenta" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><path d="M17.5 19.5l-4 6.2h4l-2.2 5" style="fill:none;stroke:#f5b800;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></symbol>
-<symbol id="i-tc-niebla" viewBox="0 0 32 32"><path d="M10 17h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 5.2 5.9 5.9 0 0 0 10 17z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"/><g style="stroke:#a9b7cc;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M5 21h22M7.5 25h17M10 29h12"/></g></symbol>
-<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
-<symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"/></symbol>
-<symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"/></symbol>
-<symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></symbol>
-<symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M8 19h.01M12 18h.01M16 19h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/></symbol>
-<symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/></symbol>
-<symbol id="i-niebla" viewBox="0 0 24 24"><path d="M7.5 12h10a4 4 0 0 0 .3-7.98A5.6 5.6 0 0 0 7.2 4.2"/><path d="M4 15.5h16M6 19h12M8 22h8"/></symbol>
-<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/></symbol>
-<symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"/></symbol>
-<symbol id="i-techo" viewBox="0 0 24 24"><path d="M3 11l9-6 9 6M5 10v10h14V10"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"/><circle cx="6.4" cy="16.4" r="3.4"/><circle cx="17.6" cy="16.4" r="3.4"/></symbol>
-<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
-  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8.5 17.5V20M15.5 17.5V20M8.5 14.3h.01M15.5 14.3h.01M9 6.5h6"/></symbol>
-  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"/><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"/><path d="M8.5 12.5v5M11.5 12.5v5"/></symbol>
-  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"/><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"/><path d="M15.5 4.8L19.5 8.5 15.6 12"/></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"></path></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4"></path><path d="M12 14v4M8.5 21h7M9.5 18h5v3h-5z"></path></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"></path><path d="M12 8.2V3.3M15.4 10.7l4.5-1.6M14.1 14.7l2.8 3.9M9.9 14.7l-2.8 3.9M8.6 10.7L4.1 9.1"></path></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.3 1.6-1.7 2.8-3.5 2.8s-3.2-1.2-3.5-2.8z"></path></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6-1.8v-4.6z"></path></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"></circle><path d="M8.5 9H21v4.5h-6.6"></path><circle cx="8.5" cy="14.5" r="1.4"></circle><path d="M14 4.5l1 2M18 4l-.6 2.2M10.5 5l1.6 1.6"></path></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.03 9.11 L21.76 9.82 L21.76 14.18 L19.03 14.89 L19.01 14.93 L20.44 17.36 L17.36 20.44 L14.93 19.01 L14.89 19.03 L14.18 21.76 L9.82 21.76 L9.11 19.03 L9.07 19.01 L6.64 20.44 L3.56 17.36 L4.99 14.93 L4.97 14.89 L2.24 14.18 L2.24 9.82 L4.97 9.11 L4.99 9.07 L3.56 6.64 L6.64 3.56 L9.07 4.99 L9.11 4.97 L9.82 2.24 L14.18 2.24 L14.89 4.97 L14.93 4.99 L17.36 3.56 L20.44 6.64 L19.01 9.07 Z"></path><circle cx="12" cy="12" r="3.2"></circle></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 18l-6-6 6-6"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"></path></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"></path><path d="M4.5 4.5V9H9"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"></path></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"></path></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"></path></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.7 3.5 5.7"></path></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="6.5" rx="2"></rect><rect x="2.5" y="13.5" width="19" height="6.5" rx="2"></rect><path d="M10 7.25h4M10 16.75h4"></path></symbol>
+<symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 11.5)" style="fill:#c62828;stroke:#c62828"></rect></symbol>
+<symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"></path></symbol>
+<symbol id="i-dandy" viewBox="0 0 24 24"><path d="M3 7.5v9l7-3.2v-2.6zM21 7.5v9l-7-3.2v-2.6z"></path><rect x="10" y="9.8" width="4" height="4.4" rx="1"></rect></symbol>
+<symbol id="i-vayadia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 8.5l2.5 2.5M10 8.5L7.5 11M14 8.5l2.5 2.5M16.5 8.5L14 11M8 16.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0"></path></symbol>
+<symbol id="i-duro" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.1-8 9-4.6-.9-8-4.4-8-9V6z"></path><path d="M12.8 7.5L9.5 12.6h3l-.8 4 3.3-5.1h-3z"></path></symbol>
+<symbol id="i-escudo-fed" viewBox="0 0 96 96"><image width="96" height="96" href="data:image/webp;base64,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"></image></symbol>
+<symbol id="i-escudo" viewBox="0 0 100 110"><path d="M6 9Q28 2 50 9Q72 2 94 9V68Q94 92 50 106Q6 92 6 68Z" style="fill:#1c1c1c;stroke:#d62b2b;stroke-width:5;stroke-linejoin:round"></path><path d="M9 74Q50 64 91 74Q88 90 50 102Q12 90 9 74Z" style="fill:#2f9e44;stroke:none"></path><path d="M8.5 80Q11 92 50 104Q89 92 91.5 80" style="fill:none;stroke:#f5c518;stroke-width:3.5"></path><circle cx="24" cy="30" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="76" cy="28" r="5" style="fill:#f5c518;stroke:none"></circle><circle cx="22" cy="52" r="4.5" style="fill:#f5c518;stroke:none"></circle><circle cx="78" cy="50" r="4.5" style="fill:#f5c518;stroke:none"></circle><ellipse cx="45" cy="13.5" rx="6" ry="2.6" style="fill:none;stroke:#f5c518;stroke-width:2.2"></ellipse><g transform="translate(14 14) scale(3.1)"><path d="M8.5 12V4.5a2 2 0 0 1 4 0v6.3a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0a1.05 1.05 0 0 1 2.1 0V16a3.4 3.4 0 0 1-3.4 3.4h-3.5A3.4 3.4 0 0 1 8.5 16v-.8H4.3a1.6 1.6 0 0 1 0-3.2z" style="fill:#f39a1e;stroke:#d62b2b;stroke-width:1;stroke-linejoin:round"></path><path d="M14.6 10.8v2.4M16.7 10.8v2.4" style="fill:none;stroke:#d62b2b;stroke-width:.8;stroke-linecap:round"></path><path d="M7.6 4.9h5.8" style="fill:none;stroke:#111;stroke-width:.6;stroke-linecap:round"></path><path d="M7.7 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0zM10.8 5.1h2.5v.6a1.25 1.25 0 0 1-2.5 0z" style="fill:#111;stroke:none"></path><path d="M11.4 19.4v1.2h-1.7a1.1 1.1 0 0 0 0 2.2h3v-3.4zM15.9 19.4v1.2h1.7a1.1 1.1 0 0 1 0 2.2h-3v-3.4z" style="fill:#111;stroke:#fff;stroke-width:.35;stroke-linejoin:round"></path></g><circle cx="22" cy="83" r="7" style="fill:#fff;stroke:#111;stroke-width:1"></circle><path d="M22 80l2.6 1.9-1 3h-3.2l-1-3z" style="fill:#111;stroke:none"></path></symbol>
+<symbol id="i-camiseta" viewBox="0 0 32 32"><path d="M11.2 3.2L4.6 6.2 1.4 12.4l4.5 2.3L6.8 13v16h18.4V13l.9 1.7 4.5-2.3-3.2-6.2-6.6-3c-.8 1.9-2.7 3.2-4.8 3.2s-4-1.3-4.8-3.2z"></path></symbol>
+<symbol id="i-tc-sol" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:2;stroke-linecap:round;fill:none"><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"></path></g><circle cx="16" cy="16" r="6.3" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.6"></circle></symbol>
+<symbol id="i-tc-solnube" viewBox="0 0 32 32"><g style="stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;fill:none"><path d="M12 2.5v2.4M3 11.5h2.4M5.6 5.1l1.7 1.7M18.4 5.1l-1.7 1.7"></path></g><circle cx="12" cy="11.5" r="5" style="fill:#ffc83d;stroke:#f59e0b;stroke-width:1.5"></circle><path d="M12.5 27h11.5a4.6 4.6 0 0 0 .55-9.17A6.4 6.4 0 0 0 12.7 16.1 5.45 5.45 0 0 0 12.5 27z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path></symbol>
+<symbol id="i-tc-nube" viewBox="0 0 32 32"><path d="M10 25h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 13.2 5.9 5.9 0 0 0 10 25z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path></symbol>
+<symbol id="i-tc-lluvia" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="stroke:#3b9cff;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M11.5 23l-1.4 3.6M16.5 23l-1.4 3.6M21.5 23l-1.4 3.6"></path></g></symbol>
+<symbol id="i-tc-nieve" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="fill:#7cc4ff;stroke:none"><circle cx="11" cy="24.5" r="1.6"></circle><circle cx="16.5" cy="23.5" r="1.6"></circle><circle cx="22" cy="24.5" r="1.6"></circle><circle cx="13.5" cy="28.5" r="1.6"></circle><circle cx="19" cy="28.5" r="1.6"></circle></g></symbol>
+<symbol id="i-tc-tormenta" viewBox="0 0 32 32"><path d="M10 20h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 8.2 5.9 5.9 0 0 0 10 20z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><path d="M17.5 19.5l-4 6.2h4l-2.2 5" style="fill:none;stroke:#f5b800;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></symbol>
+<symbol id="i-tc-niebla" viewBox="0 0 32 32"><path d="M10 17h12.5a5 5 0 0 0 .6-9.96A7 7 0 0 0 10.2 5.2 5.9 5.9 0 0 0 10 17z" style="fill:#e6edf7;stroke:#8fa3bf;stroke-width:1.6"></path><g style="stroke:#a9b7cc;stroke-width:2.2;stroke-linecap:round;fill:none"><path d="M5 21h22M7.5 25h17M10 29h12"></path></g></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></symbol>
+<symbol id="i-solnube" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"></circle><path d="M8.5 2.3v1.4M2.3 8.5h1.4M4.1 4.1l1 1M12.9 4.1l-1 1"></path><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.4 14 3 3 0 0 0 9 20z"></path></symbol>
+<symbol id="i-nube" viewBox="0 0 24 24"><path d="M7.5 19h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 10.5 4.25 4.25 0 0 0 7.5 19z"></path></symbol>
+<symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"></path></symbol>
+<symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M8 19h.01M12 18h.01M16 19h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"></path></symbol>
+<symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7.5 15h10a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.2 6.5 4.25 4.25 0 0 0 7.5 15z"></path><path d="M12.5 15.5l-2 3.5h3l-2 3.5"></path></symbol>
+<symbol id="i-niebla" viewBox="0 0 24 24"><path d="M7.5 12h10a4 4 0 0 0 .3-7.98A5.6 5.6 0 0 0 7.2 4.2"></path><path d="M4 15.5h16M6 19h12M8 22h8"></path></symbol>
+<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"></path></symbol>
+<symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"></path></symbol>
+<symbol id="i-techo" viewBox="0 0 24 24"><path d="M3 11l9-6 9 6M5 10v10h14V10"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></symbol>
+<symbol id="i-grupos" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.4"></circle><circle cx="6.4" cy="16.4" r="3.4"></circle><circle cx="17.6" cy="16.4" r="3.4"></circle></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"></path><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"></path><path d="M8 3.5v2.5M12 3.5v2.5"></path></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.1"></path></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h5v-6h4v6h5V9.5"></path></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"></rect><path d="M5 11h14M8.5 17.5V20M15.5 17.5V20M8.5 14.3h.01M15.5 14.3h.01M9 6.5h6"></path></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M5 9h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M15 11.5h2.3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15"></path><path d="M4.8 9a3 3 0 0 1 3.2-4.2 3.3 3.3 0 0 1 4.6-.6A3 3 0 0 1 15.2 9"></path><path d="M8.5 12.5v5M11.5 12.5v5"></path></symbol>
+  <symbol id="i-asist" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2"></circle><path d="M8 16.5c3.2-5.2 6.6-7.6 11-8"></path><path d="M15.5 4.8L19.5 8.5 15.6 12"></path></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"></path></symbol>
 </svg>
 
 <header class="appbar" id="app-barra">
   <div class="appbar__inner" id="appbar-inner">
-    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
     <button class="appbar__edicion tap" data-action="ajustes" aria-label="Modo edición activado. Abrir ajustes"><svg class="ic ic--xs" aria-hidden="true"><use href="#i-edit"></use></svg> Edición</button>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
@@ -1569,14 +1568,16 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 </nav>
 
 <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
-<input type="file" id="input-importar" accept=".json,application/json" hidden>
-<input type="file" id="input-web" hidden>
+
+<input type="file" id="input-importar" accept=".json,application/json" hidden="">
+
+<input type="file" id="input-web" hidden="">
 
 <script type="application/json" id="app-datos">
 /* @@DATOS_INICIALES_INICIO@@ */
 {
   "version": 1,
-  "actualizado": "2026-12-16T14:23:03.000Z",
+  "actualizado": "2026-12-20T16:42:54.968Z",
   "equipos": [
     {
       "id": "gay",
@@ -2225,9 +2226,9 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
       "visitante": "q107",
       "fecha": "2026-12-20T13:00",
       "campo": "IBM",
-      "golesLocal": null,
-      "golesVisitante": null,
-      "estado": "programado",
+      "golesLocal": 8,
+      "golesVisitante": 1,
+      "estado": "jugado",
       "noPresentado": null,
       "fechaReprogramada": null
     },
@@ -3181,13 +3182,99 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
       }
     },
     "j08p5": {
-      "participantes": null,
-      "goles": [],
+      "participantes": [
+        "p02",
+        "p03",
+        "p04",
+        "p06",
+        "p07",
+        "p10",
+        "pmxezf931x5ok"
+      ],
+      "goles": [
+        {
+          "id": "gmxw2jjldo53l",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p03",
+          "asistente": "p10"
+        },
+        {
+          "id": "gmxw2jytvh6rh",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p06",
+          "asistente": "p03"
+        },
+        {
+          "id": "gmxw2kcwhv6nv",
+          "equipo": "gay",
+          "parte": 1,
+          "minuto": null,
+          "goleador": "p06",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxw2lbb2t3l0",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p06",
+          "asistente": "p03"
+        },
+        {
+          "id": "gmxw2ljo2bj7d",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p04",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxw2lsjohnsr",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p06",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxw2m04q8z1j",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p03",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxw2mbvw0kdy",
+          "equipo": "gay",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "p10",
+          "asistente": "desconocido"
+        },
+        {
+          "id": "gmxw2od9y36ol",
+          "equipo": "rival",
+          "parte": 2,
+          "minuto": null,
+          "goleador": "desconocido",
+          "asistente": "desconocido"
+        }
+      ],
       "descanso": null,
-      "arbitro": "",
+      "arbitro": "Miguel ",
       "canas": [],
       "expulsiones": [],
-      "premios": {},
+      "premios": {
+        "crack": "p06",
+        "dandy": "p04",
+        "vayadia": "p03",
+        "duro": null
+      },
       "cronica": "",
       "convocatoria": {
         "p02": {
@@ -3203,6 +3290,8 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
     {
       "id": "sm1",
       "nombre": "Sábado Mañana 1",
+      "origen": "deportesweb:30691",
+      "actualizado": "2026-12-19T09:41:11.000Z",
       "dia": 6,
       "equipos": [
         {
@@ -5153,9 +5242,7 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
         }
       ],
       "descansos": {},
-      "ajustesPuntos": [],
-      "origen": "deportesweb:30691",
-      "actualizado": "2026-12-19T09:41:11.000Z"
+      "ajustesPuntos": []
     },
     {
       "id": "sm2",
@@ -6822,6 +6909,8 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
     {
       "id": "st",
       "nombre": "Sábado Tarde",
+      "origen": "deportesweb:30693",
+      "actualizado": "2026-12-19T09:41:11.000Z",
       "dia": 6,
       "equipos": [
         {
@@ -8772,9 +8861,7 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
         }
       ],
       "descansos": {},
-      "ajustesPuntos": [],
-      "origen": "deportesweb:30693",
-      "actualizado": "2026-12-19T09:41:11.000Z"
+      "ajustesPuntos": []
     },
     {
       "id": "dm2",
@@ -9891,8 +9978,10 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
       "nombre": "Federación",
       "subtitulo": "Tercera División FS · Grupo 4",
       "origen": "rffm:26771029",
-      "dia": 0,
       "diaJornada": 0,
+      "actualizado": "2026-12-20T14:50:36.000Z",
+      "destacado": "fed09",
+      "dia": 0,
       "equipos": [
         {
           "id": "fed01",
@@ -10031,9 +10120,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-09-19T17:50",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575275"
         },
         {
@@ -10043,9 +10135,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-09-19T18:00",
           "campo": "P.M. Navacerrada",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575281"
         },
         {
@@ -10055,9 +10150,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-09-19T19:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575274"
         },
         {
@@ -10067,9 +10165,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-09-19T19:20",
           "campo": "P.M. Margot Moles",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575277"
         },
         {
@@ -10079,9 +10180,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-09-19T19:45",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575276"
         },
         {
@@ -10091,9 +10195,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-09-20T18:45",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575280"
         },
         {
@@ -10103,9 +10210,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-09-20T19:00",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575278"
         },
         {
@@ -10115,9 +10225,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-09-20T19:30",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 11,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575279"
         },
         {
@@ -10127,9 +10240,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-09-26T17:00",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575286"
         },
         {
@@ -10139,9 +10255,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-09-26T17:45",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575287"
         },
         {
@@ -10151,9 +10270,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-09-26T18:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575289"
         },
         {
@@ -10163,9 +10285,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-09-26T21:00",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575282"
         },
         {
@@ -10175,9 +10300,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-09-27T12:00",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575288"
         },
         {
@@ -10187,9 +10315,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-09-27T13:22",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575285"
         },
         {
@@ -10199,9 +10330,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-09-27T17:45",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575283"
         },
         {
@@ -10211,9 +10345,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-09-27T18:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 0,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575284"
         },
         {
@@ -10223,9 +10360,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-10-03T17:40",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575292"
         },
         {
@@ -10235,9 +10375,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-10-03T19:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575291"
         },
         {
@@ -10247,9 +10390,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-10-03T19:20",
           "campo": "P.M. Margot Moles",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575294"
         },
         {
@@ -10259,9 +10405,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-10-03T19:45",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575293"
         },
         {
@@ -10271,9 +10420,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-10-03T21:00",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575290"
         },
         {
@@ -10283,9 +10435,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-10-04T13:00",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575296"
         },
         {
@@ -10295,9 +10450,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-10-04T17:00",
           "campo": "P.M. Navacerrada",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575297"
         },
         {
@@ -10307,9 +10465,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-10-04T20:15",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575295"
         },
         {
@@ -10319,9 +10480,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-10-07T21:15",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575302"
         },
         {
@@ -10331,9 +10495,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-10-10T17:00",
           "campo": "P.M. Majalastablas Los Molinos",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 7,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575298"
         },
         {
@@ -10343,9 +10510,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-10-10T17:00",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575305"
         },
         {
@@ -10355,9 +10525,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-10-10T18:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575299"
         },
         {
@@ -10367,9 +10540,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-10-10T18:00",
           "campo": "Torrejón de Ardoz - P.M. José Antonio Paraíso",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575303"
         },
         {
@@ -10379,9 +10555,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-10-10T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575304"
         },
         {
@@ -10391,9 +10570,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-10-11T13:00",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575300"
         },
         {
@@ -10403,9 +10585,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-10-11T17:00",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575301"
         },
         {
@@ -10415,9 +10600,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-10-17T17:00",
           "campo": "P.M. Majalastablas Los Molinos",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575306"
         },
         {
@@ -10427,9 +10615,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-10-17T17:00",
           "campo": "P.M. Navacerrada",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575313"
         },
         {
@@ -10439,9 +10630,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-10-17T17:40",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 8,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575309"
         },
         {
@@ -10451,9 +10645,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-10-17T18:03",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575312"
         },
         {
@@ -10463,9 +10660,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-10-17T19:20",
           "campo": "P.M. Margot Moles",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575311"
         },
         {
@@ -10475,9 +10675,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-10-17T19:45",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575310"
         },
         {
@@ -10487,9 +10690,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-10-17T20:04",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575308"
         },
         {
@@ -10499,9 +10705,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-10-17T21:00",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575307"
         },
         {
@@ -10511,9 +10720,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-10-24T18:45",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575320"
         },
         {
@@ -10523,9 +10735,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-10-24T19:00",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 9,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575321"
         },
         {
@@ -10535,9 +10750,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-10-24T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 0,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575319"
         },
         {
@@ -10547,9 +10765,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-10-24T19:45",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 9,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575317"
         },
         {
@@ -10559,9 +10780,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-10-25T12:30",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575316"
         },
         {
@@ -10571,9 +10795,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-10-25T12:50",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
-          "estado": "jugado",
           "golesLocal": 9,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575318"
         },
         {
@@ -10583,9 +10810,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-10-25T13:30",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "estado": "jugado",
           "golesLocal": 14,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575315"
         },
         {
@@ -10595,9 +10825,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-10-25T18:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575314"
         },
         {
@@ -10607,9 +10840,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-10-31T17:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 0,
           "golesVisitante": 7,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575322"
         },
         {
@@ -10619,9 +10855,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-10-31T17:00",
           "campo": "P.M. Majalastablas Los Molinos",
-          "estado": "jugado",
           "golesLocal": 0,
           "golesVisitante": 11,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575323"
         },
         {
@@ -10631,9 +10870,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-10-31T17:40",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575326"
         },
         {
@@ -10643,9 +10885,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-10-31T18:50",
           "campo": "C.D.M. Faustina Valladolid",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575328"
         },
         {
@@ -10655,9 +10900,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-10-31T19:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 7,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575325"
         },
         {
@@ -10667,9 +10915,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-10-31T19:48",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575327"
         },
         {
@@ -10679,9 +10930,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-11-01T18:00",
           "campo": "P.M. Navacerrada",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575329"
         },
         {
@@ -10691,11 +10945,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-11-01",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 2,
-          "acta": "5575324",
-          "fechaReprogramada": "2026-12-09T19:15"
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": "2026-12-09T19:15",
+          "grupo": "fed",
+          "acta": "5575324"
         },
         {
           "id": "fed_j08p1",
@@ -10704,9 +10960,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-11-05T21:20",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575337"
         },
         {
@@ -10716,9 +10975,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-11-07T18:30",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575333"
         },
         {
@@ -10728,9 +10990,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-11-07T18:45",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575335"
         },
         {
@@ -10740,9 +11005,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-11-07T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575334"
         },
         {
@@ -10752,9 +11020,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-11-07T19:45",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575332"
         },
         {
@@ -10764,9 +11035,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-11-08T11:00",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575336"
         },
         {
@@ -10776,11 +11050,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-11-08",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 1,
-          "acta": "5575331",
-          "fechaReprogramada": "2026-12-03T21:15"
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": "2026-12-03T21:15",
+          "grupo": "fed",
+          "acta": "5575331"
         },
         {
           "id": "fed_j08p8",
@@ -10789,8 +11065,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-11-08",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "acta": "5575330",
-          "fechaReprogramada": "2027-01-14T21:25"
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": "2027-01-14T21:25",
+          "grupo": "fed",
+          "acta": "5575330"
         },
         {
           "id": "fed_j09p1",
@@ -10799,9 +11080,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-11-14T17:00",
           "campo": "P.M. Majalastablas Los Molinos",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 9,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575340"
         },
         {
@@ -10811,9 +11095,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-11-14T17:40",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575343"
         },
         {
@@ -10823,9 +11110,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-11-14T19:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575342"
         },
         {
@@ -10835,9 +11125,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-11-14T19:50",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575344"
         },
         {
@@ -10847,9 +11140,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-11-14T21:08",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575341"
         },
         {
@@ -10859,9 +11155,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-11-15T11:45",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575338"
         },
         {
@@ -10871,9 +11170,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-11-15T18:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575339"
         },
         {
@@ -10883,11 +11185,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-11-15",
           "campo": "Navalagamella - P.M. La Solana",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 3,
-          "acta": "5575345",
-          "fechaReprogramada": "2026-11-17T21:00"
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": "2026-11-17T21:00",
+          "grupo": "fed",
+          "acta": "5575345"
         },
         {
           "id": "fed_j10p1",
@@ -10896,9 +11200,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-11-21T18:15",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575351"
         },
         {
@@ -10908,9 +11215,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-11-21T18:20",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575352"
         },
         {
@@ -10920,9 +11230,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-11-21T18:47",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575350"
         },
         {
@@ -10932,9 +11245,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-11-21T19:00",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 8,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575348"
         },
         {
@@ -10944,9 +11260,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-11-21T19:20",
           "campo": "P.M. Margot Moles",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575353"
         },
         {
@@ -10956,9 +11275,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-11-21T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 8,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575349"
         },
         {
@@ -10968,9 +11290,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-11-21T19:55",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575347"
         },
         {
@@ -10980,9 +11305,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-11-22T13:30",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575346"
         },
         {
@@ -10992,9 +11320,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-11-28T16:30",
           "campo": "Complejo Deportivo Los Ángeles",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575360"
         },
         {
@@ -11004,9 +11335,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-11-28T17:30",
           "campo": "P.M. Navacerrada",
-          "estado": "jugado",
           "golesLocal": 2,
           "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575361"
         },
         {
@@ -11016,9 +11350,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-11-28T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575359"
         },
         {
@@ -11028,9 +11365,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-11-28T21:00",
           "campo": "P.M. Canal Isabel II",
-          "estado": "jugado",
           "golesLocal": 7,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575358"
         },
         {
@@ -11040,9 +11380,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2026-11-29T12:30",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575354"
         },
         {
@@ -11052,9 +11395,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-11-29T13:45",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575355"
         },
         {
@@ -11064,9 +11410,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-11-29T18:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "estado": "jugado",
           "golesLocal": 3,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575356"
         },
         {
@@ -11076,8 +11425,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-11-29",
           "campo": "P.M. Majalastablas Los Molinos",
-          "acta": "5575357",
-          "fechaReprogramada": "2027-02-07T13:00"
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": "2027-02-07T13:00",
+          "grupo": "fed",
+          "acta": "5575357"
         },
         {
           "id": "fed_j12p1",
@@ -11086,9 +11440,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2026-12-12T17:45",
           "campo": "Col. Agustiniano",
-          "estado": "jugado",
           "golesLocal": 5,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575367"
         },
         {
@@ -11098,9 +11455,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2026-12-12T18:45",
           "campo": "Alcalá - P.M. El Juncal",
-          "estado": "jugado",
           "golesLocal": 0,
           "golesVisitante": 4,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575365"
         },
         {
@@ -11110,9 +11470,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2026-12-12T19:00",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575363"
         },
         {
@@ -11122,9 +11485,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2026-12-12T19:20",
           "campo": "P.M. Margot Moles",
-          "estado": "jugado",
           "golesLocal": 9,
           "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575368"
         },
         {
@@ -11134,9 +11500,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2026-12-12T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "estado": "jugado",
           "golesLocal": 1,
           "golesVisitante": 7,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575364"
         },
         {
@@ -11146,9 +11515,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2026-12-12T19:45",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "estado": "jugado",
           "golesLocal": 6,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575362"
         },
         {
@@ -11158,9 +11530,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-12-12T19:50",
           "campo": "P.M. La Maso",
-          "estado": "jugado",
           "golesLocal": 4,
           "golesVisitante": 1,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575369"
         },
         {
@@ -11170,9 +11545,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2026-12-13T12:00",
           "campo": "Polid. Colegio El Valle Sanchinarro",
-          "estado": "jugado",
           "golesLocal": 9,
           "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575366"
         },
         {
@@ -11182,10 +11560,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2026-12-17T21:00",
           "campo": "P.M. Majalastablas Los Molinos",
-          "acta": "5575374",
-          "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 12
+          "golesVisitante": 12,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575374"
         },
         {
           "id": "fed_j13p2",
@@ -11194,10 +11575,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2026-12-19T16:00",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
-          "acta": "5575373",
-          "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 5
+          "golesVisitante": 5,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575373"
         },
         {
           "id": "fed_j13p3",
@@ -11206,10 +11590,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2026-12-19T17:00",
           "campo": "P.M. Navacerrada",
-          "acta": "5575377",
-          "estado": "jugado",
           "golesLocal": 5,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575377"
         },
         {
           "id": "fed_j13p4",
@@ -11218,10 +11605,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2026-12-19T19:00",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
-          "acta": "5575376",
-          "estado": "jugado",
           "golesLocal": 2,
-          "golesVisitante": 6
+          "golesVisitante": 6,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575376"
         },
         {
           "id": "fed_j13p5",
@@ -11230,10 +11620,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2026-12-19T19:45",
           "campo": "S.S. Reyes - P.M. Valvanera",
-          "acta": "5575370",
-          "estado": "jugado",
           "golesLocal": 10,
-          "golesVisitante": 7
+          "golesVisitante": 7,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575370"
         },
         {
           "id": "fed_j13p6",
@@ -11242,10 +11635,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2026-12-19T21:00",
           "campo": "P.M. Canal Isabel II",
-          "acta": "5575375",
-          "estado": "jugado",
           "golesLocal": 6,
-          "golesVisitante": 3
+          "golesVisitante": 3,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575375"
         },
         {
           "id": "fed_j13p7",
@@ -11254,10 +11650,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2026-12-20T13:30",
           "campo": "Torrejón de Ardoz - P.M. Javi Limones",
-          "acta": "5575371",
-          "estado": "jugado",
           "golesLocal": 1,
-          "golesVisitante": 2
+          "golesVisitante": 2,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575371"
         },
         {
           "id": "fed_j13p8",
@@ -11266,10 +11665,13 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2026-12-20T14:00",
           "campo": "Col. Ntra. Sra. del Pilar",
-          "acta": "5575372",
-          "estado": "jugado",
           "golesLocal": 4,
-          "golesVisitante": 0
+          "golesVisitante": 0,
+          "estado": "jugado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
+          "acta": "5575372"
         },
         {
           "id": "fed_j14p1",
@@ -11278,6 +11680,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-01-10",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575378"
         },
         {
@@ -11287,6 +11695,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-01-10",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575380"
         },
         {
@@ -11296,6 +11710,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-01-10",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575381"
         },
         {
@@ -11305,6 +11725,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-01-10",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575382"
         },
         {
@@ -11314,6 +11740,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-01-10",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575383"
         },
         {
@@ -11323,6 +11755,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-01-09T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575385"
         },
         {
@@ -11332,6 +11770,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-01-09T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575379"
         },
         {
@@ -11341,6 +11785,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-01-09T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575384"
         },
         {
@@ -11350,6 +11800,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-01-17",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575386"
         },
         {
@@ -11359,6 +11815,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-01-17",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575387"
         },
         {
@@ -11368,6 +11830,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-01-17",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575388"
         },
         {
@@ -11377,6 +11845,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-01-17",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575389"
         },
         {
@@ -11386,6 +11860,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-01-17",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575390"
         },
         {
@@ -11395,6 +11875,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-01-17",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575391"
         },
         {
@@ -11404,6 +11890,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-01-17",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575392"
         },
         {
@@ -11413,6 +11905,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-01-17",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575393"
         },
         {
@@ -11422,6 +11920,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-01-24",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575394"
         },
         {
@@ -11431,6 +11935,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-01-24",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575395"
         },
         {
@@ -11440,6 +11950,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-01-24",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575396"
         },
         {
@@ -11449,6 +11965,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-01-24",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575397"
         },
         {
@@ -11458,6 +11980,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-01-24",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575398"
         },
         {
@@ -11467,6 +11995,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-01-24",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575399"
         },
         {
@@ -11476,6 +12010,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-01-24",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575400"
         },
         {
@@ -11485,6 +12025,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-01-23T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575401"
         },
         {
@@ -11494,6 +12040,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-01-31",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575402"
         },
         {
@@ -11503,6 +12055,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-01-31",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575403"
         },
         {
@@ -11512,6 +12070,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-01-31",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575406"
         },
         {
@@ -11521,6 +12085,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-01-31",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575407"
         },
         {
@@ -11530,6 +12100,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-01-31",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575408"
         },
         {
@@ -11539,6 +12115,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-01-31",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575409"
         },
         {
@@ -11548,6 +12130,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-01-30T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575404"
         },
         {
@@ -11557,6 +12145,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-01-30T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575405"
         },
         {
@@ -11566,6 +12160,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-02-07",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575410"
         },
         {
@@ -11575,6 +12175,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-02-07",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575411"
         },
         {
@@ -11584,6 +12190,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-02-07",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575412"
         },
         {
@@ -11593,6 +12205,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-02-07",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575413"
         },
         {
@@ -11602,6 +12220,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-02-07",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575414"
         },
         {
@@ -11611,6 +12235,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-02-07",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575415"
         },
         {
@@ -11620,6 +12250,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-02-07",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575417"
         },
         {
@@ -11629,6 +12265,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-02-06T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575416"
         },
         {
@@ -11638,6 +12280,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-02-14",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575418"
         },
         {
@@ -11647,6 +12295,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-02-14",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575419"
         },
         {
@@ -11656,6 +12310,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-02-14",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575420"
         },
         {
@@ -11665,6 +12325,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-02-14",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575423"
         },
         {
@@ -11674,6 +12340,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-02-14",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575424"
         },
         {
@@ -11683,6 +12355,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-02-14",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575425"
         },
         {
@@ -11692,6 +12370,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-02-13T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575421"
         },
         {
@@ -11701,6 +12385,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-02-13T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575422"
         },
         {
@@ -11710,6 +12400,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-02-21",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575426"
         },
         {
@@ -11719,6 +12415,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-02-21",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575427"
         },
         {
@@ -11728,6 +12430,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-02-21",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575428"
         },
         {
@@ -11737,6 +12445,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-02-21",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575429"
         },
         {
@@ -11746,6 +12460,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-02-21",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575430"
         },
         {
@@ -11755,6 +12475,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-02-21",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575432"
         },
         {
@@ -11764,6 +12490,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-02-21",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575433"
         },
         {
@@ -11773,6 +12505,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-02-20T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575431"
         },
         {
@@ -11782,6 +12520,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-02-28",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575434"
         },
         {
@@ -11791,6 +12535,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-02-28",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575435"
         },
         {
@@ -11800,6 +12550,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-02-28",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575436"
         },
         {
@@ -11809,6 +12565,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-02-28",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575437"
         },
         {
@@ -11818,6 +12580,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-02-28",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575440"
         },
         {
@@ -11827,6 +12595,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-02-28",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575441"
         },
         {
@@ -11836,6 +12610,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-02-27T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575438"
         },
         {
@@ -11845,6 +12625,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-02-27T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575439"
         },
         {
@@ -11854,6 +12640,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-03-07",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575442"
         },
         {
@@ -11863,6 +12655,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-03-07",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575443"
         },
         {
@@ -11872,6 +12670,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-03-07",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575444"
         },
         {
@@ -11881,6 +12685,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-03-07",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575445"
         },
         {
@@ -11890,6 +12700,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-03-07",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575447"
         },
         {
@@ -11899,6 +12715,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-03-07",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575448"
         },
         {
@@ -11908,6 +12730,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-03-07",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575449"
         },
         {
@@ -11917,6 +12745,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-03-06T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575446"
         },
         {
@@ -11926,6 +12760,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-03-21",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575450"
         },
         {
@@ -11935,6 +12775,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-03-21",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575451"
         },
         {
@@ -11944,6 +12790,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-03-21",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575452"
         },
         {
@@ -11953,6 +12805,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-03-21",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575453"
         },
         {
@@ -11962,6 +12820,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-03-21",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575454"
         },
         {
@@ -11971,6 +12835,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-03-21",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575457"
         },
         {
@@ -11980,6 +12850,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-03-20T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575455"
         },
         {
@@ -11989,6 +12865,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-03-20T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575456"
         },
         {
@@ -11998,6 +12880,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-04-04",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575458"
         },
         {
@@ -12007,6 +12895,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-04-04",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575459"
         },
         {
@@ -12016,6 +12910,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-04-04",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575460"
         },
         {
@@ -12025,6 +12925,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-04-04",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575462"
         },
         {
@@ -12034,6 +12940,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-04-04",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575463"
         },
         {
@@ -12043,6 +12955,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-04-04",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575464"
         },
         {
@@ -12052,6 +12970,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-04-04",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575465"
         },
         {
@@ -12061,6 +12985,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-04-03T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575461"
         },
         {
@@ -12070,6 +13000,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-04-11",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575466"
         },
         {
@@ -12079,6 +13015,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-04-11",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575467"
         },
         {
@@ -12088,6 +13030,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-04-11",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575468"
         },
         {
@@ -12097,6 +13045,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-04-11",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575469"
         },
         {
@@ -12106,6 +13060,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-04-11",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575470"
         },
         {
@@ -12115,6 +13075,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-04-11",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575471"
         },
         {
@@ -12124,6 +13090,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-04-10T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575472"
         },
         {
@@ -12133,6 +13105,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-04-10T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575473"
         },
         {
@@ -12142,6 +13120,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-04-18",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575474"
         },
         {
@@ -12151,6 +13135,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-04-18",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575475"
         },
         {
@@ -12160,6 +13150,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-04-18",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575477"
         },
         {
@@ -12169,6 +13165,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-04-18",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575478"
         },
         {
@@ -12178,6 +13180,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-04-18",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575479"
         },
         {
@@ -12187,6 +13195,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-04-18",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575480"
         },
         {
@@ -12196,6 +13210,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-04-17T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575476"
         },
         {
@@ -12205,6 +13225,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-04-17T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575481"
         },
         {
@@ -12214,6 +13240,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-04-25",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575482"
         },
         {
@@ -12223,6 +13255,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-04-25",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575483"
         },
         {
@@ -12232,6 +13270,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-04-25",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575484"
         },
         {
@@ -12241,6 +13285,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-04-25",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575485"
         },
         {
@@ -12250,6 +13300,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-04-25",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575486"
         },
         {
@@ -12259,6 +13315,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-04-25",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575487"
         },
         {
@@ -12268,6 +13330,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-04-25",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575488"
         },
         {
@@ -12277,6 +13345,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-04-24T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575489"
         },
         {
@@ -12286,6 +13360,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-05-09",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575490"
         },
         {
@@ -12295,6 +13375,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-05-09",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575492"
         },
         {
@@ -12304,6 +13390,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-05-09",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575493"
         },
         {
@@ -12313,6 +13405,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-05-09",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575494"
         },
         {
@@ -12322,6 +13420,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-05-09",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575495"
         },
         {
@@ -12331,6 +13435,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-05-08T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575497"
         },
         {
@@ -12340,6 +13450,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-05-08T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575491"
         },
         {
@@ -12349,6 +13465,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-05-08T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575496"
         },
         {
@@ -12358,6 +13480,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed04",
           "fecha": "2027-05-16",
           "campo": "Torrejón de Ardoz - Pab. Jorge Garbajosa",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575498"
         },
         {
@@ -12367,6 +13495,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed15",
           "fecha": "2027-05-16",
           "campo": "S.S. Reyes - P.M. Valvanera",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575499"
         },
         {
@@ -12376,6 +13510,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed12",
           "fecha": "2027-05-16",
           "campo": "Torrejón de Ardoz - P.M. Joaquín Blume",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575500"
         },
         {
@@ -12385,6 +13525,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed07",
           "fecha": "2027-05-16",
           "campo": "Col. Ntra. Sra. del Pilar",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575501"
         },
         {
@@ -12394,6 +13540,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed01",
           "fecha": "2027-05-16",
           "campo": "San Fernando - P.M. Justo Gómez Salto",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575502"
         },
         {
@@ -12403,6 +13555,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed02",
           "fecha": "2027-05-16",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575503"
         },
         {
@@ -12412,6 +13570,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed09",
           "fecha": "2027-05-16",
           "campo": "P.M. Ciudad de Los Poetas",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575504"
         },
         {
@@ -12421,6 +13585,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed13",
           "fecha": "2027-05-16",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575505"
         },
         {
@@ -12430,6 +13600,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed11",
           "fecha": "2027-05-23",
           "campo": "Alcalá - P.M. El Juncal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575507"
         },
         {
@@ -12439,6 +13615,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed03",
           "fecha": "2027-05-23",
           "campo": "Polid. Colegio El Valle Sanchinarro",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575508"
         },
         {
@@ -12448,6 +13630,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed14",
           "fecha": "2027-05-23",
           "campo": "Col. Agustiniano",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575509"
         },
         {
@@ -12457,6 +13645,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed10",
           "fecha": "2027-05-23",
           "campo": "P.M. Margot Moles",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575510"
         },
         {
@@ -12466,6 +13660,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed08",
           "fecha": "2027-05-23",
           "campo": "Collado Villalba - Pab. Mpal. Enrique Blas Echevarría",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575513"
         },
         {
@@ -12475,6 +13675,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed06",
           "fecha": "2027-05-22T17:40",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575512"
         },
         {
@@ -12484,6 +13690,12 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed16",
           "fecha": "2027-05-22T19:30",
           "campo": "San Lorenzo de El Escorial - P.M. El Zaburdón Principal",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575506"
         },
         {
@@ -12493,13 +13705,17 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
           "visitante": "fed05",
           "fecha": "2027-05-22T19:45",
           "campo": "P.M. La Maso",
+          "golesLocal": null,
+          "golesVisitante": null,
+          "estado": "programado",
+          "noPresentado": null,
+          "fechaReprogramada": null,
+          "grupo": "fed",
           "acta": "5575511"
         }
       ],
       "descansos": {},
-      "ajustesPuntos": [],
-      "destacado": "fed09",
-      "actualizado": "2026-12-20T14:50:36.000Z"
+      "ajustesPuntos": []
     }
   ]
 }
