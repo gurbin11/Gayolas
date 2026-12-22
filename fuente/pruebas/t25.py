@@ -26,7 +26,7 @@ with sync_playwright() as p:
     ok('20 J13' in cel, 'calendario: J13 el domingo 20')
     (pg.click('.nav-btn[data-tab="partidos"]'), pg.wait_for_timeout(300), pg.click('[data-action="sub-partidos"][data-v="liga"]')); W(500)
     j13=pg.inner_text('.liga-jor[data-j="13"]'); print(j13[:330].replace('\n',' | '))
-    ok('jue 17 dic' in j13 and '21:00' in j13 and 'sáb 19 dic' in j13 and 'por confirmar' not in j13, 'J13: cada partido con su día y hora')
+    ok('jue 17 dic' in j13 and 'sáb 19 dic' in j13 and 'por confirmar' not in j13, 'J13: cada partido con su día (la hora, hasta que se juega)')
     pg.screenshot(path='shots/443_fed4_horas.png')
     j14=pg.inner_text('.liga-jor[data-j="14"]'); print(j14[:200].replace('\n',' | '))
     ok('Día y hora por confirmar' in j14 and 'dom 10 ene' in j14, 'J14: domingo 10 ene, día y hora por confirmar')

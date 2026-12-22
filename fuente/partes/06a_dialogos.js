@@ -147,6 +147,7 @@ function abrirAjustes() {
         ? `<button class="tap edicion-on" data-action="salir-edicion">${ic("check")}<span><strong>Modo edición activado</strong><small>Pulsa para salir y dejar la app solo para consultar</small></span></button>`
         : `<button class="tap" data-action="modo-edicion">${ic("edit")}<span><strong>Modo edición</strong><small>${claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"}</small></span></button>`}
       ${claveRecordada() ? `<button class="tap" data-action="olvidar-clave">${ic("close")}<span><strong>Olvidar la contraseña</strong><small>La próxima vez que entres en modo edición se volverá a pedir</small></span></button>` : ""}
+      ${modoEdicion ? `<button class="tap" data-action="cambiar-clave">${ic("edit")}<span><strong>Cambiar contraseña</strong><small>La del modo edición. Vale en todos los móviles al publicar en GitHub</small></span></button>` : ""}
       ${modoEdicion ? `<button class="tap" data-action="actualizar-web">${ic("download")}<span><strong>Actualizar desde la web</strong><small>Resultados, fechas, aplazados y campos desde la página de encuentros del Ayuntamiento</small></span></button>
       <button class="tap" data-action="equipos">${ic("edit")}<span><strong>Equipos</strong><small>Editar el nombre y la abreviatura de cada equipo, por grupos</small></span></button>
       <button class="tap" data-action="campos">${ic("pin")}<span><strong>Campos</strong><small>Añadir o editar los campos y su abreviatura</small></span></button>
@@ -207,6 +208,39 @@ function pedirModoEdicion(luego) {
   if (entrarConClaveRecordada()) { render(); refrescarOverlays(); luego(); avisar("Modo edición activado"); return; }
   abrirModoEdicion({ luego });
 }
+/** Ajustes › Cambiar contraseña (en modo edición): la nueva se guarda solo como huella (PBKDF2 con sal). */
+function abrirCambiarClave() {
+  const st = { actual: "", nueva: "", repetida: "", error: "", ocupado: false, hecho: false };
+  const campo = (k, txt, auto) => `<label class="campo">${txt}<input class="input" type="password" data-k="${k}" value="${esc(st[k])}" autocomplete="${auto}" autocapitalize="off" spellcheck="false"></label>`;
+  const o = abrirOverlay({
+    tipo: "dialog", titulo: "Cambiar contraseña",
+    contenido: () => st.hecho
+      ? `<p>Contraseña cambiada en este móvil.</p><p><b>Para que valga en todos</b> (y la de antes deje de servir), publica los datos en GitHub. Los demás móviles la cogerán al abrir la app.</p>`
+      : `<p>Usa una de 10 caracteres o más; mejor una frase de varias palabras. No distingue mayúsculas. No se guarda la contraseña, solo su huella.</p>
+        ${campo("actual", "Contraseña actual", "current-password")}${campo("nueva", "Nueva contraseña", "new-password")}${campo("repetida", "Repite la nueva", "new-password")}
+        <p class="error" role="alert">${esc(st.error)}</p>`,
+    pie: () => st.hecho
+      ? `<button class="btn btn--text tap" data-action="ov-cerrar">Más tarde</button><button class="btn btn--primary tap" data-action="clave-publicar">${ic("upload")} Publicar en GitHub</button>`
+      : `<button class="btn btn--text tap" data-action="ov-cerrar">Cancelar</button><button class="btn btn--primary tap" data-action="clave-cambiar" ${st.ocupado ? "disabled" : ""}>${ic("check")} ${st.ocupado ? "Cambiando…" : "Cambiar"}</button>`,
+    acciones: {
+      "clave-cambiar": async () => {
+        if (st.ocupado) return;
+        st.ocupado = true; st.error = ""; o.pintar();
+        let motivo;
+        try { motivo = await cambiarClave(st.actual, st.nueva, st.repetida); } catch (e) { motivo = e.message; }
+        st.ocupado = false;
+        if (motivo) { st.error = motivo; o.pintar(); return; }
+        st.hecho = true; st.actual = st.nueva = st.repetida = "";
+        o.pintar(); render(); refrescarOverlays(); avisar("Contraseña cambiada en este móvil");
+      },
+      "clave-publicar": () => cerrarTodo(() => abrirPublicarGithub()),
+    },
+    alEntrada: el => { if (el.dataset.k) st[el.dataset.k] = el.value; },
+  });
+  o.cuerpo.addEventListener("keydown", ev => { if (ev.key === "Enter" && !st.hecho) { ev.preventDefault(); o.acciones["clave-cambiar"](); } });
+  setTimeout(() => { const i = $("input", o.cuerpo); if (i) i.focus({ preventScroll: true }); }, 120);
+}
+
 function abrirModoEdicion(opc = {}) {
   const st = { clave: "", error: "", recordar: true };
   const o = abrirOverlay({
@@ -217,8 +251,13 @@ function abrirModoEdicion(opc = {}) {
       <p class="error" role="alert">${esc(st.error)}</p>`,
     pie: `<button class="btn btn--text tap" data-action="ov-cerrar">Cancelar</button><button class="btn btn--primary tap" data-action="entrar">${ic("check")} Entrar</button>`,
     acciones: {
-      entrar: () => {
-        if (!activarModoEdicion(st.clave, st.recordar)) { st.error = "Contraseña incorrecta"; st.clave = ""; o.pintar(); const i = $("input", o.cuerpo); if (i) i.focus(); return; }
+      entrar: async () => {
+        if (st.ocupado) return;
+        st.ocupado = true;
+        let bien = false;
+        try { bien = await activarModoEdicion(st.clave, st.recordar); } catch (e) { st.error = e.message; }
+        st.ocupado = false;
+        if (!bien) { st.error = st.error || "Contraseña incorrecta"; st.clave = ""; o.pintar(); const i = $("input", o.cuerpo); if (i) i.focus(); st.error = ""; return; }
         // Desde otra pantalla (opc.luego): se cierra solo este diálogo y se sigue donde se estaba
         if (opc.luego) { atras(() => { render(); refrescarOverlays(); opc.luego(); avisar("Modo edición activado"); }); return; }
         cerrarTodo(() => { render(); avisar("Modo edición activado"); });

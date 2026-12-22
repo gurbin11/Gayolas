@@ -176,8 +176,10 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
 
 ## 5. Reglas que no hay que saltarse
 - El token de GitHub de la app se guarda **solo en el móvil**: nunca en `app.html` ni en datos exportados.
-- El modo edición pide una contraseña. En el código solo está su hash: no la escribas en mensajes, textos para
-  WhatsApp ni en el repositorio.
+- El modo edición pide una contraseña. Solo se guarda su huella: no la escribas en mensajes, textos para WhatsApp ni
+  en el repositorio. Eduardo la cambia en Ajustes › Cambiar contraseña (modo edición): la huella va en los datos
+  (`datos.edicion`: PBKDF2-SHA256 con sal y 400 000 vueltas, `fecha`) y llega a todos al publicar en GitHub; al juntar
+  datos gana la cambiada más tarde (`juntarConNuevos`). Sin `datos.edicion` vale `HUELLA_EDICION` (la de antes).
 - No cambies ni subas nada al repositorio sin que Eduardo lo pida.
 - Nada de claves privadas en el repositorio ni en mensajes: la VAPID se crea y se queda en Cloudflare, y los tokens de
   Cloudflare van solo en los secretos de GitHub.
@@ -219,7 +221,8 @@ partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzó
 `WRANGLER=<carpeta con wrangler instalado>` corre en el entorno real de Workers; necesita `pip install http-ece`),
 `t44.py` qué avisos salen de cada cambio (`t43.py` también prueba el cron que lanza la Federación y el límite de
 peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación sacados del acta (sin red).
-`t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP. Las demás (y `t38.py`) esperan:
+`t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP.
+`t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

@@ -528,6 +528,7 @@ const ACCIONES = {
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)
   "instalar-app": () => instalarApp(),
   "avisos": () => abrirAvisos(),
+  "cambiar-clave": () => abrirCambiarClave(),
   "elegir-liga": () => abrirElegirLiga(),
   "elegir-contexto": () => abrirElegirContexto(),
   // Barra de arriba: Chamartín | Federación, un toque cambia de liga

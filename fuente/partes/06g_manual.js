@@ -122,6 +122,7 @@ const MANUAL = [
       <tr><td>Manual de usuario</td><td>Este manual</td><td>No</td></tr>
       <tr><td>Modo edición</td><td>Entrar o salir del modo edición</td><td>No</td></tr>
       <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil</td><td>No</td></tr>
+      <tr><td>Cambiar contraseña</td><td>Pide la actual y la nueva (10 caracteres o más). Vale en todos los móviles cuando se publica en GitHub; entonces la de antes deja de servir y quien la tuviera recordada tendrá que escribir la nueva</td><td>Sí</td></tr>
       <tr><td>Exportar datos</td><td>Compartir, descargar o copiar todos los datos</td><td>No</td></tr>
       <tr><td>Actualizar desde la web</td><td>Resultados, fechas, aplazados y campos desde la página de encuentros guardada</td><td>Sí</td></tr>
       <tr><td>Equipos</td><td>Nombre y abreviatura de cada equipo, por grupos</td><td>Sí</td></tr>

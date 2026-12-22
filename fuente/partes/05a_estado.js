@@ -122,7 +122,10 @@ function normalizarDatos(d) {
     if (p.campo) { añadirCampo(p.campo, (delArchivo(p.campo) || {}).abrev); p.campo = buscarCampo(p.campo.trim().replace(/\s+/g, " ")).nombre; }
   }));
   const actualizado = typeof d.actualizado === "string" && !isNaN(Date.parse(d.actualizado)) ? d.actualizado : null;
-  return { version: 1, actualizado, equipos, campos, partidos, jugadores, detalleGayolas, ajustesPuntos, grupos };
+  const ed = d.edicion;
+  const edicion = ed && ed.alg === "pbkdf2-sha256" && Number.isInteger(ed.iter) && ed.iter >= 100000 && typeof ed.sal === "string"
+    && /^[0-9a-f]{64}$/.test(ed.huella || "") ? { alg: ed.alg, iter: ed.iter, sal: ed.sal, huella: ed.huella, fecha: typeof ed.fecha === "string" ? ed.fecha : "" } : null;
+  return { version: 1, actualizado, equipos, campos, partidos, jugadores, detalleGayolas, ajustesPuntos, grupos, ...(edicion ? { edicion } : {}) };
 }
 
 /** Abreviaturas (equipos y campos): mayúsculas, solo letras y números, hasta 4. */
@@ -137,14 +140,35 @@ function abrevCampoAuto(nombre) {
 /* ---------- Modo edición ----------
  * Todo lo que cambia datos queda oculto salvo en modo edición, que se activa en Ajustes con contraseña.
  * Es por dispositivo (no viaja en los datos compartidos) y se mantiene hasta salir de él.
- * En el archivo solo está la huella SHA-256 de la contraseña (sin distinguir mayúsculas), no la contraseña.
- * Ojo: es una protección para evitar cambios por error, no una seguridad fuerte. */
+ * En el archivo solo está la huella de la contraseña (sin distinguir mayúsculas), no la contraseña.
+ * Se cambia en Ajustes › Cambiar contraseña (en modo edición): su huella va entonces en los datos
+ * (datos.edicion = { alg: "pbkdf2-sha256", iter, sal, huella, fecha }), con sal y 400 000 vueltas para que no se pueda
+ * adivinar probando, y llega a todos los móviles al publicar en GitHub. Mientras no se cambie, vale HUELLA_EDICION.
+ * Ojo: es una protección para evitar cambios por error, no una seguridad fuerte (lo que protege GitHub es el token). */
 // Huella (SHA-256) de la contraseña de edición. Las pruebas ponen la de una contraseña suya (window.__HUELLA_PRUEBAS):
 // la de verdad no se escribe nunca en el repositorio.
 const HUELLA_EDICION = (typeof window !== "undefined" && window.__HUELLA_PRUEBAS) || "7e17d49a20d4b57c0c185e749d1f0c8b344a2a924968c1e8de00c127850ba731";
 const CLAVE_EDICION = "ligaChamartin.gayolas.edicion";
 const CLAVE_RECORDAR = "ligaChamartin.gayolas.edicion.recordar";   // contraseña recordada en este dispositivo (se guarda su huella)
-let modoEdicion = (() => { try { return localStorage.getItem(CLAVE_EDICION) === HUELLA_EDICION; } catch (e) { return false; } })();
+const ITER_CLAVE = 400000;
+let modoEdicion = false;   // se mira al cargar los datos (la contraseña vigente puede ir en ellos)
+const normClave = c => String(c || "").trim().toLocaleLowerCase("es");
+/** Huella de la contraseña vigente: la cambiada desde la app (en los datos) o, si no, la de siempre. */
+function huellaVigente() { return (typeof datos === "object" && datos && datos.edicion && datos.edicion.huella) || HUELLA_EDICION; }
+/** PBKDF2-SHA256 de la contraseña con su sal (base64), en hexadecimal. */
+async function pbkdf2(clave, sal, iter) {
+  if (!(window.crypto && crypto.subtle)) throw new Error("Este navegador no puede comprobar la contraseña: abre la app desde su dirección (https)");
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(clave), "PBKDF2", false, ["deriveBits"]);
+  const sb = Uint8Array.from(atob(sal), c => c.charCodeAt(0));
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: sb, iterations: iter }, k, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+/** ¿Es la contraseña de edición vigente? */
+async function claveCorrecta(clave) {
+  const e = datos.edicion;
+  if (e) return (await pbkdf2(normClave(clave), e.sal, e.iter)) === e.huella;
+  return sha256(normClave(clave)) === HUELLA_EDICION;
+}
 /** SHA-256 en hexadecimal (implementación propia: funciona también sin contexto seguro). */
 function sha256(texto) {
   const bytes = new TextEncoder().encode(texto);
@@ -178,23 +202,42 @@ function sha256(texto) {
   return h.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
 }
 /** Activa el modo edición si la contraseña es correcta (y, si se pide, la recuerda en este dispositivo). */
-function activarModoEdicion(clave, recordar = false) {
-  if (sha256(String(clave || "").trim().toLocaleLowerCase("es")) !== HUELLA_EDICION) return false;
+async function activarModoEdicion(clave, recordar = false) {
+  if (!(await claveCorrecta(clave))) return false;
   modoEdicion = true;
   try {
-    localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION);
-    if (recordar) localStorage.setItem(CLAVE_RECORDAR, HUELLA_EDICION);
+    localStorage.setItem(CLAVE_EDICION, huellaVigente());
+    if (recordar) localStorage.setItem(CLAVE_RECORDAR, huellaVigente());
   } catch (e) { /* solo durante esta sesión */ }
   return true;
 }
-/** ¿Está la contraseña recordada en este dispositivo? */
-function claveRecordada() { try { return localStorage.getItem(CLAVE_RECORDAR) === HUELLA_EDICION; } catch (e) { return false; } }
+/** ¿Está la contraseña vigente recordada en este dispositivo? (si se cambia, deja de estarlo) */
+function claveRecordada() { try { return localStorage.getItem(CLAVE_RECORDAR) === huellaVigente(); } catch (e) { return false; } }
 /** Entra en modo edición sin escribir la contraseña (solo si está recordada). */
 function entrarConClaveRecordada() {
   if (!claveRecordada()) return false;
   modoEdicion = true;
-  try { localStorage.setItem(CLAVE_EDICION, HUELLA_EDICION); } catch (e) { /* solo durante esta sesión */ }
+  try { localStorage.setItem(CLAVE_EDICION, huellaVigente()); } catch (e) { /* solo durante esta sesión */ }
   return true;
+}
+/** Cambia la contraseña de edición (en los datos de este móvil: hay que publicar para que valga en todos).
+ *  Devuelve el motivo si no se puede, o "" si se ha cambiado. */
+async function cambiarClave(actual, nueva, repetida) {
+  if (!(await claveCorrecta(actual))) return "La contraseña actual no es correcta";
+  const n = normClave(nueva);
+  if (n.length < 10) return "La nueva tiene que tener al menos 10 caracteres (mejor una frase de varias palabras)";
+  if (n !== normClave(repetida)) return "Las dos nuevas no coinciden";
+  if (await claveCorrecta(n)) return "La nueva es igual que la actual";
+  const sal = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  const huella = await pbkdf2(n, sal, ITER_CLAVE);
+  const recordada = claveRecordada();
+  datos.edicion = { alg: "pbkdf2-sha256", iter: ITER_CLAVE, sal, huella, fecha: new Date().toISOString() };
+  guardar();
+  try {
+    localStorage.setItem(CLAVE_EDICION, huella);
+    if (recordada) localStorage.setItem(CLAVE_RECORDAR, huella);
+  } catch (e) { /* solo durante esta sesión */ }
+  return "";
 }
 function olvidarClave() { try { localStorage.removeItem(CLAVE_RECORDAR); } catch (e) { /* sin almacenamiento */ } }
 function salirModoEdicion() {
@@ -252,6 +295,8 @@ function juntarConNuevos(locales, nuevos, baseWeb) {
     if (k < 0) r.grupos.push(clonar(g));
     else if (g.origen && (r.grupos[k].origen !== g.origen || (g.actualizado && !(r.grupos[k].actualizado >= g.actualizado)))) r.grupos[k] = clonar(g);
   });
+  // Contraseña de edición: la cambiada más tarde (la del archivo, salvo que en este móvil se haya cambiado después)
+  if (nuevos.edicion && !(r.edicion && r.edicion.fecha > nuevos.edicion.fecha)) r.edicion = clonar(nuevos.edicion);
   r.actualizado = nuevos.actualizado || r.actualizado;
   return { datos: r, partidos: n };
 }
@@ -303,6 +348,7 @@ let datos = (function cargarDatos() {
   almacen = { base, cambios, baseWeb };
   return guardado;
 })();
+modoEdicion = (() => { try { return localStorage.getItem(CLAVE_EDICION) === huellaVigente(); } catch (e) { return false; } })();
 let calc = null;                // resultados derivados (clasificación, eliminaciones, jornadas…)
 let temporizadorGuardado = null;
 let avisoGuardadoMostrado = false;
@@ -616,7 +662,8 @@ function actualizarBotonAtras() {
 }
 
 function abrirOverlay(cfg) {
-  // cabDer: botones a la derecha del título; trasPintar(cuerpo): tras pintar el contenido (ya en la página)
+  // cabDer: botones a la derecha del título; trasPintar(cuerpo): tras pintar el contenido (ya en la página);
+  // pie: texto o función (si es función, se vuelve a pintar con el contenido)
   const { tipo = "sheet", titulo = "", contenido, pie = "", acciones = {}, alEntrada = null, alCambio = null, alCerrar = null, refrescable = false, cabDer = "", trasPintar = null } = cfg;
   const el = document.createElement("div");
   el.className = `ov ov--${tipo}`;
@@ -625,10 +672,14 @@ function abrirOverlay(cfg) {
     <section class="ov__panel" role="dialog" aria-modal="true" ${titulo ? `aria-labelledby="${idT}"` : `aria-label="Diálogo"`} tabindex="-1">
       ${titulo ? `<header class="ov__head"><button class="icon-btn tap" data-action="ov-cerrar" aria-label="Volver">${ic("back")}</button><h2 class="ov__title" id="${idT}">${titulo}</h2>${cabDer}</header>` : ""}
       <div class="ov__body"></div>
-      ${pie ? `<footer class="ov__foot">${pie}</footer>` : ""}
+      ${pie ? `<footer class="ov__foot">${typeof pie === "function" ? pie() : pie}</footer>` : ""}
     </section>`;
   const o = { el, acciones, alEntrada, alCambio, alCerrar, refrescable, cuerpo: $(".ov__body", el), contenido };
-  o.pintar = () => { const y = o.cuerpo.scrollTop; o.cuerpo.innerHTML = o.contenido(); o.cuerpo.scrollTop = y; if (trasPintar && el.isConnected) trasPintar(o.cuerpo); };
+  o.pintar = () => {
+    const y = o.cuerpo.scrollTop; o.cuerpo.innerHTML = o.contenido(); o.cuerpo.scrollTop = y;
+    if (typeof pie === "function") { const f = $(".ov__foot", el); if (f) f.innerHTML = pie(); }
+    if (trasPintar && el.isConnected) trasPintar(o.cuerpo);
+  };
   o.pintar();
   el.style.zIndex = String(200 + overlays.length * 2);
   document.body.appendChild(el);

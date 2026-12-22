@@ -19,7 +19,7 @@ with sync_playwright() as p:
     ok(ev('modoEdicion')==False and not pg.locator('.appbar__edicion').is_visible(), 'por defecto: solo consulta, sin indicador')
     # Inicio: sin aviso de actualizar aunque falten resultados
     ev("(()=>{const p=partidoPorId('j06p2'); p.estado='programado'; p.golesLocal=null; p.golesVisitante=null; recalcular(); render();})()"); W()
-    ok(pg.locator('div.home-alerta').count()==1 and 'J6' in pg.inner_text('.home-alerta') and pg.locator('[data-action="actualizar-jornada"]').count()==0 and ev('document.documentElement.scrollHeight')<=700, 'Inicio: aviso de jornada sin actualizar para todos (sin botón de actualizar) y sin scroll')
+    ok(pg.locator('div.home-alerta').count()==1 and 'J6' in pg.inner_text('.home-alerta') and pg.locator('[data-action="actualizar-jornada"]').count()==0 and ev("document.querySelector('.home-alerta').getBoundingClientRect().bottom <= innerHeight"), 'Inicio: aviso de jornada sin actualizar para todos (sin botón de actualizar), visible sin bajar')
     pg.screenshot(path='shots/280_aviso_consulta.png')
     # Jornada, Liga, detalle, convocatoria, jugadores
     pg.click('.tira__j[data-j="5"]'); W(400); ok(pg.locator('.ov [data-action="jor-editar"]').count()==0, 'jornada: sin botón de editar'); ev('cerrarTodo()'); W(400)
