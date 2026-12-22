@@ -378,7 +378,7 @@ function vistaInicio() {
       ${vuelta("1.ª vuelta", v1)}${vuelta("2.ª vuelta", v2)}
       ${js.some(j => j.reprogramados) ? `<div class="leyenda leyenda--mini leyenda--home"><span><i class="dot dot--apl"></i>Jornada con partido aplazado</span></div>` : ""}
     </section>`;
-  const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Exportar datos antes de salir.</span></div>`;
+  const avisoGuardado = almacenamientoOk ? "" : `<div class="aviso">${ic("warn")}<span>Este visor no permite guardar datos: los cambios se perderán al cerrarlo. Ábrelo en Chrome o usa Ajustes › Avanzado › Exportar datos antes de salir.</span></div>`;
   // Aviso: resultados de jornada pendientes de actualizar, solo de la liga de Gayolas (desde que acaba el último partido
   // de la jornada hasta que llegan sus resultados). Los Otros grupos llevan el suyo arriba de cada grupo. Al tocarlo se
   // abre la jornada; en modo edición, para ponerlos a mano.

@@ -136,28 +136,50 @@ function abrirEditar(id) {
   });
 }
 
+/** Ajustes. Para todos: Avisos, Manual y Modo edición (e Instalar, si Chrome lo permite). En modo edición, por
+ *  apartados: Publicar en GitHub arriba (avisa si hay cambios sin publicar), Liga, App y Avanzado (plegado). */
 function abrirAjustes() {
-  abrirOverlay({
+  let avanzado = false;
+  const op = (accion, icono, titulo, sub, clase = "", extra = "") =>
+    `<button class="tap ${clase}" data-action="${accion}" ${extra}>${ic(icono)}<span><strong>${titulo}</strong><small>${sub}</small></span></button>`;
+  const grupo = t => `<h3 class="aj-grupo">${t}</h3>`;
+  const instalar = () => eventoInstalar && !enModoApp() ? op("instalar-app", "download", "Instalar la app", "En este móvil, con el escudo como icono, a pantalla completa y también sin conexión") : "";
+  const avisos = () => avisosEst.cfg ? op("avisos", "bell", "Avisos", esc(textoEstadoAvisos())) : "";
+  const manual = () => op("manual", "info", "Manual de usuario", "Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…");
+  const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "La próxima vez que entres en modo edición se volverá a pedir") : "";
+  const consulta = () => instalar() + avisos() + manual()
+    + op("modo-edicion", "edit", "Modo edición", claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)")
+    + olvidar();
+  const edicion = () => (almacen.cambios
+      ? op("publicar-github", "upload", "Publicar en GitHub", "Tienes cambios sin publicar: súbelos para que los vean todos", "aj-pendiente")
+      : op("publicar-github", "upload", "Publicar en GitHub", "No tienes cambios sin publicar"))
+    + grupo("Liga")
+    + op("equipos", "users", "Equipos", "Editar el nombre y la abreviatura de cada equipo, por grupos")
+    + op("campos", "pin", "Campos", "Añadir o editar los campos y su abreviatura")
+    + op("ajustes-puntos", "warn", "Ajustes de puntos", `Sanciones o puntos extra de un equipo${datos.ajustesPuntos.length ? ` (${datos.ajustesPuntos.length})` : ""}`)
+    + grupo("App")
+    + instalar() + avisos() + manual()
+    + op("cambiar-clave", "lock", "Cambiar contraseña", "La del modo edición. Vale en todos los móviles al publicar en GitHub")
+    + olvidar()
+    + op("salir-edicion", "check", "Salir del modo edición", "Está activado. Al salir, la app queda solo para consultar", "edicion-on")
+    + op("aj-avanzado", "gear", "Avanzado", "Actualizar a mano, copia de seguridad y descartar cambios", "aj-avanzado", `aria-expanded="${avanzado}"`).replace("</button>", `${ic("down", "aj-chev")}</button>`)
+    + (avanzado ? `<div class="aj-avanzado__lista">`
+      + op("actualizar-web", "download", "Actualizar desde la web", "De reserva: GitHub ya lo hace solo cada hora. Con la página de encuentros del Ayuntamiento guardada")
+      + op("exportar", "copy", "Exportar datos", "Copia de seguridad: compartir, descargar o copiar todos los datos")
+      + op("importar", "upload", "Importar datos", "Recuperar una copia, desde un archivo .json o pegando los datos copiados")
+      + op("restablecer", "restore", "Descartar mis cambios", "Borra lo que no hayas publicado y vuelve a los datos publicados", "peligro")
+      + `</div>` : "");
+  const o = abrirOverlay({
     tipo: "sheet", titulo: "Ajustes", refrescable: true,
-    contenido: () => `<div class="lista-acc">
-      ${eventoInstalar && !enModoApp() ? `<button class="tap" data-action="instalar-app">${ic("download")}<span><strong>Instalar la app</strong><small>En este móvil, con el escudo como icono, a pantalla completa y también sin conexión</small></span></button>` : ""}
-      ${avisosEst.cfg ? `<button class="tap" data-action="avisos">${ic("bell")}<span><strong>Avisos</strong><small>${esc(textoEstadoAvisos())}</small></span></button>` : ""}
-      <button class="tap" data-action="manual">${ic("info")}<span><strong>Manual de usuario</strong><small>Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…</small></span></button>
-      ${modoEdicion
-        ? `<button class="tap edicion-on" data-action="salir-edicion">${ic("check")}<span><strong>Modo edición activado</strong><small>Pulsa para salir y dejar la app solo para consultar</small></span></button>`
-        : `<button class="tap" data-action="modo-edicion">${ic("edit")}<span><strong>Modo edición</strong><small>${claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"}</small></span></button>`}
-      ${claveRecordada() ? `<button class="tap" data-action="olvidar-clave">${ic("close")}<span><strong>Olvidar la contraseña</strong><small>La próxima vez que entres en modo edición se volverá a pedir</small></span></button>` : ""}
-      ${modoEdicion ? `<button class="tap" data-action="cambiar-clave">${ic("edit")}<span><strong>Cambiar contraseña</strong><small>La del modo edición. Vale en todos los móviles al publicar en GitHub</small></span></button>` : ""}
-      ${modoEdicion ? `<button class="tap" data-action="actualizar-web">${ic("download")}<span><strong>Actualizar desde la web</strong><small>Resultados, fechas, aplazados y campos desde la página de encuentros del Ayuntamiento</small></span></button>
-      <button class="tap" data-action="equipos">${ic("edit")}<span><strong>Equipos</strong><small>Editar el nombre y la abreviatura de cada equipo, por grupos</small></span></button>
-      <button class="tap" data-action="campos">${ic("pin")}<span><strong>Campos</strong><small>Añadir o editar los campos y su abreviatura</small></span></button>
-      <button class="tap" data-action="ajustes-puntos">${ic("warn")}<span><strong>Ajustes de puntos</strong><small>Sanciones o puntos extra de un equipo${datos.ajustesPuntos.length ? ` (${datos.ajustesPuntos.length})` : ""}</small></span></button>
-      <button class="tap" data-action="publicar-github">${ic("upload")}<span><strong>Publicar en GitHub</strong><small>${leerGithub() ? `Sube la app con los datos de este móvil a ${esc(leerGithub().repo)}` : "Sube la app con los datos de este móvil directamente a la web (la primera vez pide un token)"}</small></span></button>
-      <button class="tap" data-action="compartir-app">${ic("shirt")}<span><strong>Compartir app actualizada</strong><small>Crea un app.html nuevo con todos los datos de este móvil, para enviarlo al equipo</small></span></button>
-      ` : ""}<button class="tap" data-action="exportar">${ic("download")}<span><strong>Exportar datos</strong><small>Compartir, descargar o copiar todos los datos</small></span></button>
-      ${modoEdicion ? `<button class="tap" data-action="importar">${ic("upload")}<span><strong>Importar datos</strong><small>Desde un archivo .json o pegando los datos copiados</small></span></button>
-      <button class="tap peligro" data-action="restablecer">${ic("restore")}<span><strong>Restablecer datos originales</strong><small>Vuelve a los datos que trae este archivo y borra lo guardado en este móvil</small></span></button>` : ""}</div>
+    contenido: () => `<div class="lista-acc">${modoEdicion ? edicion() : consulta()}</div>
       <p class="nota">Todo se guarda automáticamente, pero solo en este dispositivo. Datos de este móvil: los del archivo del ${esc(fmtInstante(almacen.base))}${almacen.cambios ? ", con cambios propios" : ", sin cambios propios"}.</p>`,
+    acciones: {
+      "aj-avanzado": () => {
+        avanzado = !avanzado; o.pintar();
+        const el = $(".aj-avanzado", o.cuerpo);
+        if (el) { el.focus({ preventScroll: true }); if (avanzado) el.scrollIntoView({ block: "start" }); }
+      },
+    },
   });
 }
 
@@ -309,64 +331,8 @@ ${fin}
 `;
 }
 
-/** Nombre del archivo que se genera al compartir la app (el mismo que se sube a GitHub, para sustituir al anterior). */
+/** Nombre del archivo de la app que se sube a GitHub (sustituye al anterior). */
 const NOMBRE_ARCHIVO_APP = "app.html";
-
-/** Ajustes › Compartir app actualizada: un app.html nuevo que ya lleva los datos de este móvil. */
-function abrirCompartirApp() {
-  const compartir = puedeCompartirArchivo(NOMBRE_ARCHIVO_APP, "text/html");
-  const hecho = (fecha, msg) => {
-    datos.actualizado = fecha;
-    almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que el archivo generado
-    guardar(true);
-    cerrarTodo(() => avisar(msg));
-  };
-  const generar = () => { const fecha = new Date().toISOString(); return { fecha, html: generarHtml(fecha) }; };
-  abrirOverlay({
-    tipo: "sheet", titulo: "Compartir app actualizada",
-    contenido: () => `<p>Se crea un <b>${NOMBRE_ARCHIVO_APP}</b> nuevo que ya lleva dentro todos los datos de este móvil: resultados, fichas de Gayolas, convocatorias, jugadores y ajustes de puntos.</p>
-      <ul class="nota" style="padding-left:20px;margin:0">
-        <li>Quien no tenía la app la abre y ve todo, sin importar nada.</li>
-        <li>Quien ya la tenía recibe los datos nuevos al abrirlo; si había cambiado algo en su móvil, se le pregunta antes.</li></ul>
-      <div class="lista-acc" style="margin-top:8px">
-        ${compartir ? `<button class="tap" data-action="app-compartir">${ic("upload")}<span><strong>Enviar por WhatsApp u otra app</strong><small>Abre el menú de compartir del móvil</small></span></button>` : ""}
-        <button class="tap" data-action="app-descargar">${ic("download")}<span><strong>Guardar ${NOMBRE_ARCHIVO_APP}</strong><small>Después envíalo desde Descargas o Archivos</small></span></button></div>
-      <p class="nota">Pide que lo abran con Chrome (Archivos › mantener pulsado › Abrir con › Chrome).</p>`,
-    acciones: {
-      "app-compartir": async () => {
-        let g;
-        try { g = generar(); } catch (e) { avisar("No se ha podido crear el archivo: " + e.message); return; }
-        try {
-          await navigator.share({ files: [new File([g.html], NOMBRE_ARCHIVO_APP, { type: "text/html" })], title: "Liga Municipal Chamartín" });
-          hecho(g.fecha, "App actualizada compartida");
-        } catch (e) { if (!e || e.name !== "AbortError") avisar(`No se ha podido compartir: usa «Guardar ${NOMBRE_ARCHIVO_APP}»`); }
-      },
-      "app-descargar": async () => {
-        let g;
-        try { g = generar(); } catch (e) { avisar("No se ha podido crear el archivo: " + e.message); return; }
-        if (descargasClaude) {
-          try {
-            const r = await descargasClaude.save({ filename: NOMBRE_ARCHIVO_APP, data: g.html });
-            if (r && r.status === "saved") hecho(g.fecha, `${NOMBRE_ARCHIVO_APP} guardado`);
-          } catch (e) {
-            const c = e && e.code;
-            if (c === "declined") return;
-            avisar(c === "rate_limited" ? "Espera un momento y vuelve a intentarlo" : "Este visor no puede guardar archivos: ábrelo en un navegador");
-          }
-          return;
-        }
-        try {
-          const url = URL.createObjectURL(new Blob([g.html], { type: "text/html" }));
-          const el = document.createElement("a");
-          el.href = url; el.download = NOMBRE_ARCHIVO_APP;
-          document.body.appendChild(el); el.click(); el.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 5000);
-          hecho(g.fecha, `Descarga iniciada: ${NOMBRE_ARCHIVO_APP} está en Descargas`);
-        } catch (e) { avisar("No se ha podido guardar el archivo"); }
-      },
-    },
-  });
-}
 
 function confirmar({ titulo, texto, ok = "Aceptar", cancelar = "Cancelar", peligro = false }) {
   return new Promise(resolve => {
@@ -402,7 +368,7 @@ function abrirExportar() {
   const compartir = puedeCompartirArchivo();
   abrirOverlay({
     tipo: "sheet", titulo: "Exportar datos",
-    contenido: () => `<p class="nota">Elige cómo sacar los datos de este móvil. En el otro, usa Ajustes › Importar datos.</p>
+    contenido: () => `<p class="nota">Elige cómo sacar los datos de este móvil. Para recuperarlos, en este o en otro: Ajustes › Avanzado › Importar datos.</p>
       <div class="lista-acc">
         ${compartir ? `<button class="tap" data-action="exp-compartir">${ic("upload")}<span><strong>Compartir archivo</strong><small>Envía el .json por WhatsApp, correo…</small></span></button>` : ""}
         <button class="tap" data-action="exp-copiar">${ic("copy")}<span><strong>Copiar datos</strong><small>Copia el texto para pegarlo en WhatsApp; funciona en cualquier visor</small></span></button>
@@ -470,23 +436,30 @@ async function importarTexto(texto) {
   let nuevos;
   try { nuevos = normalizarDatos(JSON.parse(texto)); }
   catch (e) { avisar("Datos no válidos: " + (e && e.message && !/JSON|token|position/i.test(e.message) ? e.message : "el texto no es una exportación de la app")); return; }
-  const ok = await confirmar({ titulo: "Importar datos", texto: `Se sustituirán los datos de este móvil por los importados (${nuevos.partidos.length} partidos, ${nuevos.jugadores.length} jugadores).`, ok: "Importar" });
+  const ok = await confirmar({ titulo: "Importar datos", texto: `Se sustituirán los datos de este móvil por los importados (${nuevos.partidos.length} partidos, ${nuevos.jugadores.length} jugadores). Para que los vean todos, publica después en GitHub.`, ok: "Importar" });
   if (!ok) return;
-  datos = nuevos;
-  // Lo importado pasa a ser la base de este móvil: un archivo posterior lo sustituirá sin preguntar.
-  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: false, baseWeb: webDePartidos(nuevos.partidos) };
+  // Lo importado son cambios de este móvil hasta que se publique: si no, la siguiente actualización lo borraría.
+  // De una copia más antigua que los datos publicados, los resultados, horarios y campos se cogen de los publicados.
+  const archivo = datosDelArchivo(), masNuevo = !!FECHA_ARCHIVO && (!nuevos.actualizado || FECHA_ARCHIVO > nuevos.actualizado);
+  datos = masNuevo ? juntarConNuevos(nuevos, archivo, null).datos : nuevos;
+  almacen = { base: [FECHA_ARCHIVO, nuevos.actualizado].filter(Boolean).sort().pop() || null, cambios: sinFecha(datos) !== sinFecha(archivo),
+    baseWeb: webDePartidos((masNuevo || nuevos.actualizado === FECHA_ARCHIVO ? archivo : nuevos).partidos) };
   ui.fichaId = null;
   const mensajes = aplicarCambios("Datos importados", true);
   cerrarTodo(() => mensajes.forEach(avisar));
 }
 
+/** Ajustes › Avanzado › Descartar mis cambios: vuelve a los datos publicados (los del archivo o, si se ha publicado
+ *  desde aquí después de abrirlo, los que se publicaron). */
 async function restablecer() {
-  const ok = await confirmar({ titulo: "Restablecer datos originales", texto: "Se borrarán los resultados, fichas, jugadores y ajustes guardados en este móvil y se volverá a los datos que trae este archivo. No se puede deshacer.", ok: "Restablecer", peligro: true });
+  const pub = ultimoPublicado ? clonar(ultimoPublicado) : !(almacen.base > FECHA_ARCHIVO) ? datosDelArchivo() : null;
+  if (!pub) { avisar("La app aún no tiene lo último publicado: ábrela con conexión en un par de minutos y vuelve a intentarlo"); return; }
+  const ok = await confirmar({ titulo: "Descartar mis cambios", texto: "Se borrará lo que hayas cambiado en este móvil y no esté publicado (resultados, fichas, jugadores y ajustes) y se volverá a los datos publicados. No se puede deshacer.", ok: "Descartar", peligro: true });
   if (!ok) return;
-  datos = datosDelArchivo();
-  almacen = { base: FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(datos.partidos) };
+  datos = pub;
+  almacen = { base: ultimoPublicado ? datos.actualizado : FECHA_ARCHIVO, cambios: false, baseWeb: webDePartidos(datos.partidos) };
   ui.fichaId = null;
-  const mensajes = aplicarCambios("Datos originales restablecidos", true);
+  const mensajes = aplicarCambios("Cambios descartados: tienes los datos publicados", true);
   cerrarTodo(() => mensajes.forEach(avisar));
 }
 

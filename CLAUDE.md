@@ -205,7 +205,13 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
   `06b_eventos.js`) y los goles en una lista por partes (`lineaGoles`, `05b_vistas.js`).
 - Convocatoria con texto para WhatsApp, evento de calendario (.ics) y «cómo llegar» (Google Maps,
   `DIRECCION_CAMPO`).
-- Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Actualizar desde la web, eligiendo la
+- **Ajustes** (`abrirAjustes`, `06a_dialogos.js`). Para todos: Avisos, Manual y Modo edición. En modo edición, por apartados:
+  Publicar en GitHub (resaltado si `almacen.cambios`), Liga (Equipos, Campos, Ajustes de puntos), App (Avisos, Manual,
+  Cambiar contraseña, Salir) y Avanzado, plegado (Actualizar desde la web, Exportar, Importar, Descartar mis cambios). Se
+  quitó «Compartir app actualizada»: daba por publicados los cambios y la siguiente actualización los borraba. Solo
+  `marcarPublicado` (tras subir a GitHub) puede dejar `almacen.cambios` en `false` con datos de este móvil; lo importado
+  cuenta como cambios sin publicar.
+- Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Avanzado › Actualizar desde la web, eligiendo la
   página «Consultar encuentros» guardada (.mht o .html).
 - Aviso de resultados de jornada pendientes de actualización (`partidosPorActualizar` y `ligasPorActualizar`,
   `05a_estado.js`): en Inicio de la liga municipal, **solo el de Gayolas**; cada Otro grupo lleva el suyo arriba, al
@@ -222,7 +228,8 @@ partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzó
 `t44.py` qué avisos salen de cada cambio (`t43.py` también prueba el cron que lanza la Federación y el límite de
 peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación sacados del acta (sin red).
 `t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP.
-`t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. Las demás (y `t38.py`) esperan:
+`t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. `t49.py`: Ajustes por
+apartados, cambios sin publicar, importar una copia y descartar cambios. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

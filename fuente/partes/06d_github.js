@@ -76,6 +76,8 @@ function infoDeHtml(texto) {
   return { actualizado: act ? act[1] : null, version: ver && !ver[1].startsWith("@@") ? ver[1] : "" };
 }
 
+/** Lo último que se ha publicado desde que se abrió la app (para «Descartar mis cambios»). */
+let ultimoPublicado = null;
 /** Ajustes › Publicar en GitHub. */
 function abrirPublicarGithub() {
   const def = githubPorDefecto();
@@ -84,6 +86,7 @@ function abrirPublicarGithub() {
   const marcarPublicado = fecha => {
     datos.actualizado = fecha;
     almacen = { base: fecha, cambios: false, baseWeb: webDePartidos(datos.partidos) };   // este móvil queda igual que lo publicado
+    ultimoPublicado = clonar(datos);
     guardar(true);
   };
   const publicar = async (forzar) => {

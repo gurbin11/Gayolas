@@ -317,6 +317,15 @@ h1, h2, h3, h4, p { margin: 0; }
   background: var(--draw-tint); color: var(--draw-ink); border: 1px solid #e8c15a; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .modo-edicion .appbar__edicion { display: inline-flex; }
 .lista-acc .edicion-on { background: var(--draw-tint); border-radius: 12px; }
+/* Ajustes por apartados (modo edición) */
+.aj-grupo { margin: 14px 20px 2px; padding-top: 14px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 800; color: var(--grey-ink); }
+.lista-acc .aj-pendiente { background: var(--color-brand-tint); border-radius: 12px; }
+.lista-acc .aj-pendiente small { color: var(--color-brand); font-weight: 700; }
+.lista-acc .aj-avanzado { margin-top: 14px; border-top: 1px solid var(--color-border); }
+.aj-avanzado > span { flex: 1; }
+.ic.aj-chev { flex: none; width: 20px; height: 20px; transition: transform .2s; }
+.aj-avanzado[aria-expanded="true"] .aj-chev { transform: rotate(180deg); }
+.aj-avanzado__lista { display: flex; flex-direction: column; background: var(--color-surface); }
 .chip-btn.chip-btn--exp.on { background: var(--loss); border-color: var(--loss); color: #fff; }
 
 /* Grupo segmentado */

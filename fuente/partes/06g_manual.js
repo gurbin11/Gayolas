@@ -115,29 +115,32 @@ const MANUAL = [
   ["Modo edición y Ajustes", `
     <p>Cualquiera puede consultar la app. Para cambiar datos hay que entrar en modo edición con la contraseña de edición, que da el capitán.</p>
     <p><b>Modo edición.</b> Se entra desde Ajustes › Modo edición. La contraseña se puede recordar en el móvil para entrar con un toque. Mientras está activo, arriba aparece la etiqueta Edición; al tocarla se abren los Ajustes, donde también se sale.</p>
-    <p><b>Ajustes</b></p>
-    <table><thead><tr><th>Opción</th><th>Qué hace</th><th>Modo edición</th></tr></thead><tbody>
-      <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td><td>No</td></tr>
-      <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil (sale cuando los avisos están preparados)</td><td>No</td></tr>
-      <tr><td>Manual de usuario</td><td>Este manual</td><td>No</td></tr>
-      <tr><td>Modo edición</td><td>Entrar o salir del modo edición</td><td>No</td></tr>
-      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil</td><td>No</td></tr>
-      <tr><td>Cambiar contraseña</td><td>Pide la actual y la nueva (10 caracteres o más). Vale en todos los móviles cuando se publica en GitHub; entonces la de antes deja de servir y quien la tuviera recordada tendrá que escribir la nueva</td><td>Sí</td></tr>
-      <tr><td>Exportar datos</td><td>Compartir, descargar o copiar todos los datos</td><td>No</td></tr>
-      <tr><td>Actualizar desde la web</td><td>Resultados, fechas, aplazados y campos desde la página de encuentros guardada</td><td>Sí</td></tr>
-      <tr><td>Equipos</td><td>Nombre y abreviatura de cada equipo, por grupos</td><td>Sí</td></tr>
-      <tr><td>Campos</td><td>Añadir o editar campos y su abreviatura</td><td>Sí</td></tr>
-      <tr><td>Ajustes de puntos</td><td>Sanciones o puntos extra de un equipo</td><td>Sí</td></tr>
-      <tr><td>Publicar en GitHub</td><td>Sube la app con los datos de este móvil a la web común</td><td>Sí</td></tr>
-      <tr><td>Compartir app actualizada</td><td>Crea un archivo app.html con los datos de este móvil, para enviarlo</td><td>Sí</td></tr>
-      <tr><td>Importar datos</td><td>Desde un archivo .json o pegando los datos copiados</td><td>Sí</td></tr>
-      <tr><td>Restablecer datos originales</td><td>Borra lo guardado en el móvil y vuelve a los datos del archivo</td><td>Sí</td></tr></tbody></table>`],
+    <p><b>Ajustes para todos</b></p>
+    <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
+      <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td></tr>
+      <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil</td></tr>
+      <tr><td>Manual de usuario</td><td>Este manual</td></tr>
+      <tr><td>Modo edición</td><td>Entrar con la contraseña o salir</td></tr>
+      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil (sale solo si está recordada)</td></tr></tbody></table>
+    <p><b>Ajustes en modo edición</b></p>
+    <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
+      <tr><td>Publicar en GitHub</td><td>Sube los datos de este móvil a la web común. Sale resaltado cuando tienes cambios sin publicar</td></tr>
+      <tr><td>Equipos</td><td>Nombre y abreviatura de cada equipo, por grupos</td></tr>
+      <tr><td>Campos</td><td>Añadir o editar campos y su abreviatura</td></tr>
+      <tr><td>Ajustes de puntos</td><td>Sanciones o puntos extra de un equipo</td></tr>
+      <tr><td>Cambiar contraseña</td><td>Pide la actual y la nueva (10 caracteres o más). Vale en todos los móviles cuando se publica en GitHub; entonces la de antes deja de servir y quien la tuviera recordada tendrá que escribir la nueva</td></tr></tbody></table>
+    <p><b>Ajustes › Avanzado</b> (en modo edición; se despliega al tocarlo)</p>
+    <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
+      <tr><td>Actualizar desde la web</td><td>Resultados, fechas, aplazados y campos desde la página de encuentros guardada. Es de reserva: GitHub ya lo hace solo cada hora</td></tr>
+      <tr><td>Exportar datos</td><td>Copia de seguridad: compartir, descargar o copiar todos los datos</td></tr>
+      <tr><td>Importar datos</td><td>Recupera una copia, desde un archivo .json o pegando los datos. Si la copia es más antigua que lo publicado, los resultados, horarios y campos se cogen de lo publicado. Queda como cambios sin publicar</td></tr>
+      <tr><td>Descartar mis cambios</td><td>Borra lo cambiado en este móvil que no esté publicado y vuelve a los datos publicados</td></tr></tbody></table>`],
   ["Cómo se actualizan los datos", `
     <p>Cada móvil guarda sus datos, y la versión común está publicada en GitHub: al abrir la app, si la publicada es más nueva, se carga sola. Si el móvil tiene cambios propios sin publicar, se juntan sin perder nada: los resultados, horarios y campos se cogen de la publicada (vienen de la web) y lo demás (goles, asistencias y convocatorias de Gayolas, jugadores…) se queda como está en el móvil. Un resultado puesto a mano se mantiene hasta que la web del Ayuntamiento publique el suyo, que es el que vale.</p>
     <p><b>Liga municipal (Gayolas y los otros grupos).</b> Se actualiza sola desde la web de Deportes del Ayuntamiento, con otra tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la web del Ayuntamiento</th></tr></thead><tbody>
       <tr><td>Todos los días</td><td>Cada hora, de 6:00 a 23:59</td></tr></tbody></table>
-    <p>Cada vez compara resultados, fechas y horas, campos, aplazados, incomparecencias y descansos, y solo guarda algo si ha cambiado. Lo propio de Gayolas (goles, asistencias, convocatorias, cañas, crónicas…) no lo toca. Los móviles lo cogen al abrir la app, también el que tenga cambios propios sin publicar (se juntan, como se explica arriba). Si hace falta, se puede seguir haciendo a mano en modo edición: Ajustes › Actualizar desde la web con la página de encuentros guardada, o los resultados en Partidos › Liga, y después Ajustes › Publicar en GitHub.</p>
+    <p>Cada vez compara resultados, fechas y horas, campos, aplazados, incomparecencias y descansos, y solo guarda algo si ha cambiado. Lo propio de Gayolas (goles, asistencias, convocatorias, cañas, crónicas…) no lo toca. Los móviles lo cogen al abrir la app, también el que tenga cambios propios sin publicar (se juntan, como se explica arriba). Si hace falta, se puede seguir haciendo a mano en modo edición: Ajustes › Avanzado › Actualizar desde la web con la página de encuentros guardada, o los resultados en Partidos › Liga, y después Ajustes › Publicar en GitHub.</p>
     <p><b>Federación.</b> Se actualiza sola desde la web de la Real Federación de Fútbol de Madrid, con una tarea automática en GitHub:</p>
     <table><thead><tr><th>Días</th><th>Cuándo consulta la federación</th></tr></thead><tbody>
       <tr><td>Días con algún partido de la Federación con hora</td><td>Cada 10 minutos, de 9:00 a 23:59</td></tr>
@@ -148,11 +151,11 @@ const MANUAL = [
     <table><thead><tr><th>Problema</th><th>Solución</th></tr></thead><tbody>
       <tr><td>En Android no aparece Instalar aplicación</td><td>Comprueba que estás en Chrome y no dentro de WhatsApp. Recarga la página, espera unos segundos y vuelve a abrir el menú ⋮</td></tr>
       <tr><td>En iPhone no aparece Añadir a pantalla de inicio</td><td>Abre el enlace en Safari, no dentro de WhatsApp</td></tr>
-      <tr><td>No se ven los últimos resultados</td><td>Cierra la app del todo y vuelve a abrirla con conexión. Si tu móvil tiene cambios sin publicar, la app te preguntará qué datos usar</td></tr>
+      <tr><td>No se ven los últimos resultados</td><td>Cierra la app del todo y vuelve a abrirla con conexión. Si tu móvil tiene cambios sin publicar, se juntan con los nuevos sin perder nada</td></tr>
       <tr><td>Sin cobertura la app enseña datos antiguos</td><td>Es lo esperado: sin conexión abre la última versión guardada en el móvil</td></tr>
       <tr><td>No aparece el botón Editar</td><td>Hay que entrar en modo edición (Ajustes › Modo edición) con la contraseña</td></tr>
       <tr><td>Un partido de Federación pone Día y hora por confirmar</td><td>La federación aún no lo ha publicado; se rellenará solo cuando lo haga</td></tr>
-      <tr><td>Al publicar en GitHub avisa de datos más nuevos</td><td>Alguien publicó después de que abrieras la app. Cierra y vuelve a abrir para cargarlos antes de publicar</td></tr>
+      <tr><td>Al publicar en GitHub avisa de una versión más nueva de la app</td><td>La app se ha mejorado desde que la abriste. Ciérrala del todo, vuelve a abrirla y publica después; tus cambios se conservan</td></tr>
       <tr><td>El icono no ha cambiado tras una actualización</td><td>Android tarda uno o dos días en cambiarlo; para verlo ya, desinstala la app y vuelve a instalarla</td></tr></tbody></table>`],
 ];
 /** Ajustes › Manual de usuario: una sección plegable por tema (se abre la primera). */

@@ -1,6 +1,15 @@
 # Modo edición: por defecto solo consulta; se activa en Ajustes con la contraseña
 from playwright.sync_api import sync_playwright
 import datetime
+import json, os
+def app_sin_clave():
+    """app.html sin la contraseña que haya puesto Eduardo (datos.edicion): estas pruebas usan una suya."""
+    ini, fin = "/* @@DATOS_INICIALES_INICIO@@ */", "/* @@DATOS_INICIALES_FIN@@ */"
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app.html"), encoding="utf-8").read()
+    a, b = s.index(ini) + len(ini), s.index(fin)
+    d = json.loads(s[a:b]); d.pop("edicion", None)
+    return s[:a] + "\n" + json.dumps(d, ensure_ascii=False, indent=2).replace("<", "\\u003c") + "\n" + s[b:]
+APP = app_sin_clave()
 URL='http://127.0.0.1:8765/Gayolas/app.html'
 HUELLA_PRUEBA='9b9a477dc2991a0c756e3500dfa86721416819674dd8118e797a0d8f8cf5c7b6'   # huella de «clave de prueba» (la contraseña de verdad no va en el repositorio)
 res={'ok':0,'fail':0}
@@ -11,6 +20,7 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':360,'height':700}, device_scale_factor=2, is_mobile=True, has_touch=True, timezone_id='Europe/Madrid')
     ctx.add_init_script(f"window.__HUELLA_PRUEBAS = '{HUELLA_PRUEBA}'")
     ctx.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=503, body=''))
+    ctx.route('**/Gayolas/app.html*', lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=APP))
     pg=ctx.new_page(); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and 'net::' not in m.text else None)
     pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-08T12:00:00+01:00'))
@@ -39,7 +49,7 @@ with sync_playwright() as p:
     # Ajustes
     pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400)
     acc=[x.get_attribute('data-action') for x in pg.locator('.ov .lista-acc > button').all()]
-    ok(acc==['manual','modo-edicion','exportar'], f'Ajustes solo consulta: {acc}')
+    ok(acc==['manual','modo-edicion'], f'Ajustes solo consulta: {acc}')
     pg.screenshot(path='shots/260_ajustes_consulta.png')
     pg.click('.ov [data-action="modo-edicion"]'); W(400)
     ok(ev("document.activeElement && document.activeElement.dataset.k")=='clave', 'contraseña enfocada')
@@ -54,7 +64,7 @@ with sync_playwright() as p:
     ev(f"abrirDetalleGay('{g5}')"); W(400); ok(pg.locator('.ov [data-action="det-editar"]').count()==1, 'detalle: Editar visible'); ev('cerrarTodo()'); W(400)
     pg.click('.appbar [data-action="ajustes"] >> nth=-1'); W(400)
     acc=[x.get_attribute('data-action') for x in pg.locator('.ov .lista-acc > button').all()]
-    ok(acc[0]=='manual' and acc[1]=='salir-edicion' and 'equipos' in acc and 'actualizar-web' in acc and 'restablecer' in acc, 'Ajustes en modo edición: todas las opciones')
+    ok(acc[0]=='publicar-github' and 'equipos' in acc and 'salir-edicion' in acc and acc[-1]=='aj-avanzado', f'Ajustes en modo edición: Publicar arriba y Avanzado al final {acc}')
     pg.screenshot(path='shots/263_ajustes_edicion.png')
     pg.click('.ov [data-action="salir-edicion"]'); W(500)
     ok(not ev('modoEdicion') and not pg.locator('.appbar__edicion').is_visible() and pg.locator('[data-action="actualizar-jornada"]').count()==0, 'salir del modo edición')

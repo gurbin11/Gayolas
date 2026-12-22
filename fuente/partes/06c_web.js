@@ -186,7 +186,7 @@ function compararConWeb(web, mapaEq, mapaCampo, L = ligaPropia()) {
   return r;
 }
 
-/** Ajustes › Actualizar desde la web: instrucciones y elegir el archivo. */
+/** Ajustes › Avanzado › Actualizar desde la web: instrucciones y elegir el archivo. */
 function abrirActualizarWeb() {
   abrirOverlay({
     tipo: "sheet", titulo: "Actualizar desde la web",

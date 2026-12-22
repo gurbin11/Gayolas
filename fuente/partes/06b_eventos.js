@@ -434,7 +434,7 @@ const golDe = el => detalle(el.dataset.p).goles.find(g => g.id === el.dataset.g)
 /** Acciones que cambian datos o abren pantallas de edición: solo en modo edición. */
 const ACCIONES_EDICION = new Set(["jugador-nuevo", "jugador-editar", "det-editar", "conv-editar", "jor-editar", "liga-edicion", "editar",
   "equipos", "campos", "ajustes-puntos", "actualizar-web", "web-archivo", "importar", "importar-archivo", "importar-texto", "restablecer",
-  "compartir-app", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
+  "exportar", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
 
 const ACCIONES = {
   tab: el => {
@@ -513,7 +513,6 @@ const ACCIONES = {
   "ov-cerrar": () => atras(),
   ajustes: () => abrirAjustes(),
   exportar: () => abrirExportar(),
-  "compartir-app": () => abrirCompartirApp(),
   "publicar-github": () => abrirPublicarGithub(),
   importar: () => abrirImportar(),
   "importar-archivo": () => { const i = $("#input-importar"); i.value = ""; i.click(); },

@@ -6,7 +6,16 @@
 #    tenerla recordada; al juntar datos gana la cambiada más tarde.
 # Espera el servidor de pruebas en 127.0.0.1:8765 (ver CLAUDE.md §7).
 from playwright.sync_api import sync_playwright
-import datetime, hashlib, json
+import datetime, hashlib
+import json, os
+def app_sin_clave():
+    """app.html sin la contraseña que haya puesto Eduardo (datos.edicion): estas pruebas usan una suya."""
+    ini, fin = "/* @@DATOS_INICIALES_INICIO@@ */", "/* @@DATOS_INICIALES_FIN@@ */"
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app.html"), encoding="utf-8").read()
+    a, b = s.index(ini) + len(ini), s.index(fin)
+    d = json.loads(s[a:b]); d.pop("edicion", None)
+    return s[:a] + "\n" + json.dumps(d, ensure_ascii=False, indent=2).replace("<", "\\u003c") + "\n" + s[b:]
+APP = app_sin_clave()
 
 URL = 'http://127.0.0.1:8765/Gayolas/app.html'
 HUELLA = hashlib.sha256('clave de prueba'.encode()).hexdigest()
@@ -23,7 +32,7 @@ with sync_playwright() as p:
         if recordada:
             ctx.add_init_script(f"localStorage.setItem('ligaChamartin.gayolas.edicion.recordar', '{recordada}'); localStorage.setItem('ligaChamartin.gayolas.edicion', '{recordada}')")
         ctx.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=503, body=''))
-        if html: ctx.route('**/Gayolas/app.html*', lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html))
+        ctx.route('**/Gayolas/app.html*', lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html or APP))
         pg = ctx.new_page(); pg.errs = []
         pg.on('pageerror', lambda e: pg.errs.append(str(e)))
         pg.clock.install(time=datetime.datetime.fromisoformat('2026-12-22T12:00:00+01:00'))

@@ -132,7 +132,7 @@ with sync_playwright() as p:
     ev("document.body.insertAdjacentHTML('beforeend', '<img src=x id=prueba-csp onerror=\"window.__xss2 = 1\">')"); W(400)
     ok(not ev("window.__xss2") and any('script-src' in x for x in ev("window.__csp")), "La CSP bloquea código que no sea el de la app")
     ev("document.getElementById('prueba-csp').remove(); window.__csp = []")
-    # Publicar desde el móvil (Ajustes › Compartir / GitHub): el app.html nuevo lleva la misma CSP y el mismo script
+    # Publicar desde el móvil (Ajustes › Publicar en GitHub): el app.html nuevo lleva la misma CSP y el mismo script
     nuevo = ev("generarHtml(new Date().toISOString())")
     meta = lambda h: h.split('Content-Security-Policy" content="')[1].split('"')[0]
     ok(meta(nuevo).replace('&#39;', "'") == meta(HTML), "El app.html que genera el móvil lleva la misma CSP")
