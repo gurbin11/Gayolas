@@ -312,11 +312,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .jp-ic--premio { background: #fff3cc; color: #8a5a00; }
 .seg--grupo { display: flex; width: 100%; margin: 12px 0 4px; }
 .seg--grupo > button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-/* Modo edición: indicador en la barra y opción en Ajustes */
-.appbar__edicion { display: none; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; margin-right: 4px; border-radius: 999px;
-  background: var(--draw-tint); color: var(--draw-ink); border: 1px solid #e8c15a; font-size: 14px; font-weight: 800; white-space: nowrap; }
-.modo-edicion .appbar__edicion { display: inline-flex; }
-.lista-acc .edicion-on { background: var(--draw-tint); border-radius: 12px; }
+/* Modo edición: el lápiz de la barra entra y sale con un toque (solo con la contraseña recordada o ya dentro).
+   Activado, va sobre un círculo amarillo */
+.appbar .appbar__edicion { position: relative; }
+.appbar .appbar__edicion .ic { position: relative; }
+.appbar .appbar__edicion[aria-pressed="true"] { color: var(--draw-ink); }
+.appbar .appbar__edicion[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; margin: auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--draw-tint); border: 1.5px solid #e8c15a; }
 /* Ajustes por apartados (modo edición) */
 .aj-grupo { margin: 14px 20px 2px; padding-top: 14px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 800; color: var(--grey-ink); }
 .lista-acc .aj-pendiente { background: var(--color-brand-tint); border-radius: 12px; }
@@ -1130,7 +1132,7 @@ html.snap-liga { scroll-snap-type: y proximity; }
 html.liga-fed .appbar { background: #fff3bf; border-bottom-color: #ead98f; color: var(--color-text); }
 html.liga-fed .appbar .icon-btn { color: var(--color-text); }
 html.liga-fed .appbar .appbar__liga .ic { color: #7a5d00; }
-html.liga-fed .appbar__edicion { background: #fff; }
+html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background: #fff; border-color: #a87f00; }
 .lista-ligas .liga-actual { background: var(--color-brand-tint); }
 .lista-ligas .liga-actual strong { color: var(--color-brand); }
 /* Manual de usuario (Ajustes): secciones plegables */
@@ -1462,7 +1464,6 @@ html.liga-fed .ctx-seg__btn { color: #5c4600; }
 html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 @media (max-width: 400px) {
   .ctx-seg__btn { padding: 0 10px; font-size: 14px; }
-  .modo-edicion .appbar__edicion { font-size: 0; gap: 0; padding: 0 8px; }
 }
 /* Ficha de un equipo: victorias, empates y derrotas en colores; abajo, la casa para volver a Inicio */
 .ficha__dato--V { background: var(--win); border-color: transparent; color: #fff; }

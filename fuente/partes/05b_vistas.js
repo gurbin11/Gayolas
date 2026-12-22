@@ -289,6 +289,10 @@ function render() {
   const tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", ui.ctx === LIGA_FED ? "#fff3bf" : "#1f2226");
   document.documentElement.classList.toggle("snap-liga", !!$(".liga-jornadas"));
   document.documentElement.classList.toggle("modo-edicion", modoEdicion);
+  // Lápiz de la barra: entra y sale del modo edición con un toque, para quien tiene la contraseña recordada (o ya está dentro)
+  const lapiz = $("#btn-edicion");
+  lapiz.hidden = !(modoEdicion || claveRecordada());
+  lapiz.setAttribute("aria-pressed", String(modoEdicion));
   if (ui.ligaIrAJornada) { ui.ligaIrAJornada = false; irAJornadaLiga(); }
   prepararVueltas(v);
   actualizarBotonAtras();

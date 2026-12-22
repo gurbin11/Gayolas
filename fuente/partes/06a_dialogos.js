@@ -137,7 +137,8 @@ function abrirEditar(id) {
 }
 
 /** Ajustes. Para todos: Avisos, Manual y Modo edición (e Instalar, si Chrome lo permite). En modo edición, por
- *  apartados: Publicar en GitHub arriba (avisa si hay cambios sin publicar), Liga, App y Avanzado (plegado). */
+ *  apartados: Publicar en GitHub arriba (avisa si hay cambios sin publicar), Liga, App y Avanzado (plegado).
+ *  Con la contraseña recordada se entra y se sale con el lápiz de la barra: aquí solo queda olvidarla. */
 function abrirAjustes() {
   let avanzado = false;
   const op = (accion, icono, titulo, sub, clase = "", extra = "") =>
@@ -146,10 +147,9 @@ function abrirAjustes() {
   const instalar = () => eventoInstalar && !enModoApp() ? op("instalar-app", "download", "Instalar la app", "En este móvil, con el escudo como icono, a pantalla completa y también sin conexión") : "";
   const avisos = () => avisosEst.cfg ? op("avisos", "bell", "Avisos", esc(textoEstadoAvisos())) : "";
   const manual = () => op("manual", "info", "Manual de usuario", "Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…");
-  const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "La próxima vez que entres en modo edición se volverá a pedir") : "";
+  const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "El lápiz dejará de entrar con un toque: habrá que volver a escribirla") : "";
   const consulta = () => instalar() + avisos() + manual()
-    + op("modo-edicion", "edit", "Modo edición", claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)")
-    + olvidar();
+    + (olvidar() || op("modo-edicion", "edit", "Modo edición", "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"));
   const edicion = () => (almacen.cambios
       ? op("publicar-github", "upload", "Publicar en GitHub", "Tienes cambios sin publicar: súbelos para que los vean todos", "aj-pendiente")
       : op("publicar-github", "upload", "Publicar en GitHub", "No tienes cambios sin publicar"))
@@ -161,7 +161,6 @@ function abrirAjustes() {
     + instalar() + avisos() + manual()
     + op("cambiar-clave", "lock", "Cambiar contraseña", "La del modo edición. Vale en todos los móviles al publicar en GitHub")
     + olvidar()
-    + op("salir-edicion", "check", "Salir del modo edición", "Está activado. Al salir, la app queda solo para consultar", "edicion-on")
     + op("aj-avanzado", "gear", "Avanzado", "Actualizar a mano, copia de seguridad y descartar cambios", "aj-avanzado", `aria-expanded="${avanzado}"`).replace("</button>", `${ic("down", "aj-chev")}</button>`)
     + (avanzado ? `<div class="aj-avanzado__lista">`
       + op("actualizar-web", "download", "Actualizar desde la web", "De reserva: GitHub ya lo hace solo cada hora. Con la página de encuentros del Ayuntamiento guardada")
@@ -269,7 +268,7 @@ function abrirModoEdicion(opc = {}) {
     tipo: "dialog", titulo: "Modo edición",
     contenido: () => `<p>Escribe la contraseña para poder editar en este dispositivo.</p>
       <label class="campo">Contraseña<input class="input" type="password" data-k="clave" value="${esc(st.clave)}" autocomplete="off" autocapitalize="off"></label>
-      <label class="check"><input type="checkbox" data-k="recordar" ${st.recordar ? "checked" : ""}><span>Recordar en este móvil (no volver a pedirla)</span></label>
+      <label class="check"><input type="checkbox" data-k="recordar" ${st.recordar ? "checked" : ""}><span>Recordar en este móvil: después se entra y se sale con el lápiz de arriba</span></label>
       <p class="error" role="alert">${esc(st.error)}</p>`,
     pie: `<button class="btn btn--text tap" data-action="ov-cerrar">Cancelar</button><button class="btn btn--primary tap" data-action="entrar">${ic("check")} Entrar</button>`,
     acciones: {

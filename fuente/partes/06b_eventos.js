@@ -485,8 +485,14 @@ const ACCIONES = {
     if (entrarConClaveRecordada()) { cerrarTodo(() => { render(); avisar("Modo edición activado"); }); return; }
     abrirModoEdicion();
   },
-  "olvidar-clave": () => { olvidarClave(); refrescarOverlays(); const o = overlays[overlays.length - 1]; if (o) o.pintar(); avisar("Contraseña olvidada en este móvil"); },
-  "salir-edicion": () => { salirModoEdicion(); cerrarTodo(() => { render(); avisar("Modo edición desactivado: solo consulta"); }); },
+  /** Lápiz de la barra de arriba */
+  "alternar-edicion": () => {
+    if (!modoEdicion) { ACCIONES["modo-edicion"](); return; }
+    salirModoEdicion(); refrescarOverlays(); render();
+    avisar(almacen.cambios ? "Modo edición desactivado. Tienes cambios sin publicar"
+      : claveRecordada() ? "Modo edición desactivado" : "Modo edición desactivado. Para volver: Ajustes › Modo edición");
+  },
+  "olvidar-clave": () => { olvidarClave(); render(); refrescarOverlays(); const o = overlays[overlays.length - 1]; if (o) o.pintar(); avisar("Contraseña olvidada en este móvil"); },
   "actualizar-web": () => abrirActualizarWeb(),
   "web-archivo": () => { const i = $("#input-web"); i.value = ""; i.click(); },
   "ajustes-puntos": () => abrirAjustesPuntos(),

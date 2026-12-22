@@ -59,7 +59,7 @@ with sync_playwright() as p:
     ajustes()
     ok(acciones() == ['avisos', 'manual', 'modo-edicion'], f"Consulta: Avisos, Manual y Modo edición {acciones()}")
     editar(); ajustes()
-    ok(acciones() == ['publicar-github', 'equipos', 'campos', 'ajustes-puntos', 'avisos', 'manual', 'cambiar-clave', 'salir-edicion', 'aj-avanzado'], f"Edición, por orden {acciones()}")
+    ok(acciones() == ['publicar-github', 'equipos', 'campos', 'ajustes-puntos', 'avisos', 'manual', 'cambiar-clave', 'aj-avanzado'], f"Edición, por orden {acciones()}")
     ok(pg.eval_on_selector_all('.ov .aj-grupo', "es => es.map(e => e.textContent)") == ['Liga', 'App'], "Apartados Liga y App")
     ok(pg.locator('.ov .aj-pendiente').count() == 0 and 'No tienes cambios sin publicar' in pg.inner_text('.ov [data-action="publicar-github"]'), "Sin cambios: Publicar no se resalta")
     pg.click('.ov [data-action="aj-avanzado"]'); W(300)

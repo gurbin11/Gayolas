@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-haVJJQmii7tQmxUdGgGlkmSXUN2IxhsFX6qBKLE87hA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ijxwj+twqY8xYXYPuZ6axFb4ExhnKS71pA3yLPwOu0M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -312,11 +312,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .jp-ic--premio { background: #fff3cc; color: #8a5a00; }
 .seg--grupo { display: flex; width: 100%; margin: 12px 0 4px; }
 .seg--grupo > button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-/* Modo edición: indicador en la barra y opción en Ajustes */
-.appbar__edicion { display: none; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; margin-right: 4px; border-radius: 999px;
-  background: var(--draw-tint); color: var(--draw-ink); border: 1px solid #e8c15a; font-size: 14px; font-weight: 800; white-space: nowrap; }
-.modo-edicion .appbar__edicion { display: inline-flex; }
-.lista-acc .edicion-on { background: var(--draw-tint); border-radius: 12px; }
+/* Modo edición: el lápiz de la barra entra y sale con un toque (solo con la contraseña recordada o ya dentro).
+   Activado, va sobre un círculo amarillo */
+.appbar .appbar__edicion { position: relative; }
+.appbar .appbar__edicion .ic { position: relative; }
+.appbar .appbar__edicion[aria-pressed="true"] { color: var(--draw-ink); }
+.appbar .appbar__edicion[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; margin: auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--draw-tint); border: 1.5px solid #e8c15a; }
 /* Ajustes por apartados (modo edición) */
 .aj-grupo { margin: 14px 20px 2px; padding-top: 14px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 800; color: var(--grey-ink); }
 .lista-acc .aj-pendiente { background: var(--color-brand-tint); border-radius: 12px; }
@@ -1130,7 +1132,7 @@ html.snap-liga { scroll-snap-type: y proximity; }
 html.liga-fed .appbar { background: #fff3bf; border-bottom-color: #ead98f; color: var(--color-text); }
 html.liga-fed .appbar .icon-btn { color: var(--color-text); }
 html.liga-fed .appbar .appbar__liga .ic { color: #7a5d00; }
-html.liga-fed .appbar__edicion { background: #fff; }
+html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background: #fff; border-color: #a87f00; }
 .lista-ligas .liga-actual { background: var(--color-brand-tint); }
 .lista-ligas .liga-actual strong { color: var(--color-brand); }
 /* Manual de usuario (Ajustes): secciones plegables */
@@ -1462,7 +1464,6 @@ html.liga-fed .ctx-seg__btn { color: #5c4600; }
 html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 @media (max-width: 400px) {
   .ctx-seg__btn { padding: 0 10px; font-size: 14px; }
-  .modo-edicion .appbar__edicion { font-size: 0; gap: 0; padding: 0 8px; }
 }
 /* Ficha de un equipo: victorias, empates y derrotas en colores; abajo, la casa para volver a Inicio */
 .ficha__dato--V { background: var(--win); border-color: transparent; color: #fff; }
@@ -1550,7 +1551,7 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
   <div class="appbar__inner" id="appbar-inner">
     <button class="icon-btn tap" id="btn-atras" data-action="atras" aria-label="Volver" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
     <h1 class="appbar__title">Liga Municipal Chamartín</h1>
-    <button class="appbar__edicion tap" data-action="ajustes" aria-label="Modo edición activado. Abrir ajustes"><svg class="ic ic--xs" aria-hidden="true"><use href="#i-edit"></use></svg> Edición</button>
+    <button class="icon-btn appbar__edicion tap" id="btn-edicion" data-action="alternar-edicion" aria-label="Modo edición" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-edit"></use></svg></button>
     <button class="icon-btn tap" data-action="ajustes" aria-label="Ajustes y datos"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
   </div>
 </header>
@@ -13778,7 +13779,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-22T16:49Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-22T16:55Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -15152,6 +15153,10 @@ function render() {
   const tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", ui.ctx === LIGA_FED ? "#fff3bf" : "#1f2226");
   document.documentElement.classList.toggle("snap-liga", !!$(".liga-jornadas"));
   document.documentElement.classList.toggle("modo-edicion", modoEdicion);
+  // Lápiz de la barra: entra y sale del modo edición con un toque, para quien tiene la contraseña recordada (o ya está dentro)
+  const lapiz = $("#btn-edicion");
+  lapiz.hidden = !(modoEdicion || claveRecordada());
+  lapiz.setAttribute("aria-pressed", String(modoEdicion));
   if (ui.ligaIrAJornada) { ui.ligaIrAJornada = false; irAJornadaLiga(); }
   prepararVueltas(v);
   actualizarBotonAtras();
@@ -15984,7 +15989,8 @@ function abrirEditar(id) {
 }
 
 /** Ajustes. Para todos: Avisos, Manual y Modo edición (e Instalar, si Chrome lo permite). En modo edición, por
- *  apartados: Publicar en GitHub arriba (avisa si hay cambios sin publicar), Liga, App y Avanzado (plegado). */
+ *  apartados: Publicar en GitHub arriba (avisa si hay cambios sin publicar), Liga, App y Avanzado (plegado).
+ *  Con la contraseña recordada se entra y se sale con el lápiz de la barra: aquí solo queda olvidarla. */
 function abrirAjustes() {
   let avanzado = false;
   const op = (accion, icono, titulo, sub, clase = "", extra = "") =>
@@ -15993,10 +15999,9 @@ function abrirAjustes() {
   const instalar = () => eventoInstalar && !enModoApp() ? op("instalar-app", "download", "Instalar la app", "En este móvil, con el escudo como icono, a pantalla completa y también sin conexión") : "";
   const avisos = () => avisosEst.cfg ? op("avisos", "bell", "Avisos", esc(textoEstadoAvisos())) : "";
   const manual = () => op("manual", "info", "Manual de usuario", "Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…");
-  const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "La próxima vez que entres en modo edición se volverá a pedir") : "";
+  const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "El lápiz dejará de entrar con un toque: habrá que volver a escribirla") : "";
   const consulta = () => instalar() + avisos() + manual()
-    + op("modo-edicion", "edit", "Modo edición", claveRecordada() ? "Contraseña recordada en este móvil: entra con un toque" : "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)")
-    + olvidar();
+    + (olvidar() || op("modo-edicion", "edit", "Modo edición", "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"));
   const edicion = () => (almacen.cambios
       ? op("publicar-github", "upload", "Publicar en GitHub", "Tienes cambios sin publicar: súbelos para que los vean todos", "aj-pendiente")
       : op("publicar-github", "upload", "Publicar en GitHub", "No tienes cambios sin publicar"))
@@ -16008,7 +16013,6 @@ function abrirAjustes() {
     + instalar() + avisos() + manual()
     + op("cambiar-clave", "lock", "Cambiar contraseña", "La del modo edición. Vale en todos los móviles al publicar en GitHub")
     + olvidar()
-    + op("salir-edicion", "check", "Salir del modo edición", "Está activado. Al salir, la app queda solo para consultar", "edicion-on")
     + op("aj-avanzado", "gear", "Avanzado", "Actualizar a mano, copia de seguridad y descartar cambios", "aj-avanzado", `aria-expanded="${avanzado}"`).replace("</button>", `${ic("down", "aj-chev")}</button>`)
     + (avanzado ? `<div class="aj-avanzado__lista">`
       + op("actualizar-web", "download", "Actualizar desde la web", "De reserva: GitHub ya lo hace solo cada hora. Con la página de encuentros del Ayuntamiento guardada")
@@ -16116,7 +16120,7 @@ function abrirModoEdicion(opc = {}) {
     tipo: "dialog", titulo: "Modo edición",
     contenido: () => `<p>Escribe la contraseña para poder editar en este dispositivo.</p>
       <label class="campo">Contraseña<input class="input" type="password" data-k="clave" value="${esc(st.clave)}" autocomplete="off" autocapitalize="off"></label>
-      <label class="check"><input type="checkbox" data-k="recordar" ${st.recordar ? "checked" : ""}><span>Recordar en este móvil (no volver a pedirla)</span></label>
+      <label class="check"><input type="checkbox" data-k="recordar" ${st.recordar ? "checked" : ""}><span>Recordar en este móvil: después se entra y se sale con el lápiz de arriba</span></label>
       <p class="error" role="alert">${esc(st.error)}</p>`,
     pie: `<button class="btn btn--text tap" data-action="ov-cerrar">Cancelar</button><button class="btn btn--primary tap" data-action="entrar">${ic("check")} Entrar</button>`,
     acciones: {
@@ -17315,14 +17319,14 @@ const MANUAL = [
     <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Si una jornada ya transcurrida tiene resultados sin actualizar, arriba aparece un aviso que lleva a esa jornada. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
   ["Modo edición y Ajustes", `
     <p>Cualquiera puede consultar la app. Para cambiar datos hay que entrar en modo edición con la contraseña de edición, que da el capitán.</p>
-    <p><b>Modo edición.</b> Se entra desde Ajustes › Modo edición. La contraseña se puede recordar en el móvil para entrar con un toque. Mientras está activo, arriba aparece la etiqueta Edición; al tocarla se abren los Ajustes, donde también se sale.</p>
+    <p><b>Modo edición.</b> La primera vez se entra desde Ajustes › Modo edición, con la contraseña. Si se deja marcado Recordar en este móvil, arriba queda un lápiz: con un toque se entra y con otro se sale. Con el modo edición activado, el lápiz va sobre un círculo amarillo. Quien no tiene la contraseña no ve el lápiz.</p>
     <p><b>Ajustes para todos</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
       <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td></tr>
       <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil</td></tr>
       <tr><td>Manual de usuario</td><td>Este manual</td></tr>
-      <tr><td>Modo edición</td><td>Entrar con la contraseña o salir</td></tr>
-      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil (sale solo si está recordada)</td></tr></tbody></table>
+      <tr><td>Modo edición</td><td>Entrar con la contraseña. Si ya está recordada, no sale: se usa el lápiz de arriba</td></tr>
+      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil y quita el lápiz (sale solo si está recordada)</td></tr></tbody></table>
     <p><b>Ajustes en modo edición</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
       <tr><td>Publicar en GitHub</td><td>Sube los datos de este móvil a la web común. Sale resaltado cuando tienes cambios sin publicar</td></tr>
@@ -17354,7 +17358,7 @@ const MANUAL = [
       <tr><td>En iPhone no aparece Añadir a pantalla de inicio</td><td>Abre el enlace en Safari, no dentro de WhatsApp</td></tr>
       <tr><td>No se ven los últimos resultados</td><td>Cierra la app del todo y vuelve a abrirla con conexión. Si tu móvil tiene cambios sin publicar, se juntan con los nuevos sin perder nada</td></tr>
       <tr><td>Sin cobertura la app enseña datos antiguos</td><td>Es lo esperado: sin conexión abre la última versión guardada en el móvil</td></tr>
-      <tr><td>No aparece el botón Editar</td><td>Hay que entrar en modo edición (Ajustes › Modo edición) con la contraseña</td></tr>
+      <tr><td>No aparece el botón Editar</td><td>Hay que entrar en modo edición: con el lápiz de arriba o, si no sale, en Ajustes › Modo edición con la contraseña</td></tr>
       <tr><td>Un partido de Federación pone Día y hora por confirmar</td><td>La federación aún no lo ha publicado; se rellenará solo cuando lo haga</td></tr>
       <tr><td>Al publicar en GitHub avisa de una versión más nueva de la app</td><td>La app se ha mejorado desde que la abriste. Ciérrala del todo, vuelve a abrirla y publica después; tus cambios se conservan</td></tr>
       <tr><td>El icono no ha cambiado tras una actualización</td><td>Android tarda uno o dos días en cambiarlo; para verlo ya, desinstala la app y vuelve a instalarla</td></tr></tbody></table>`],
@@ -18227,8 +18231,14 @@ const ACCIONES = {
     if (entrarConClaveRecordada()) { cerrarTodo(() => { render(); avisar("Modo edición activado"); }); return; }
     abrirModoEdicion();
   },
-  "olvidar-clave": () => { olvidarClave(); refrescarOverlays(); const o = overlays[overlays.length - 1]; if (o) o.pintar(); avisar("Contraseña olvidada en este móvil"); },
-  "salir-edicion": () => { salirModoEdicion(); cerrarTodo(() => { render(); avisar("Modo edición desactivado: solo consulta"); }); },
+  /** Lápiz de la barra de arriba */
+  "alternar-edicion": () => {
+    if (!modoEdicion) { ACCIONES["modo-edicion"](); return; }
+    salirModoEdicion(); refrescarOverlays(); render();
+    avisar(almacen.cambios ? "Modo edición desactivado. Tienes cambios sin publicar"
+      : claveRecordada() ? "Modo edición desactivado" : "Modo edición desactivado. Para volver: Ajustes › Modo edición");
+  },
+  "olvidar-clave": () => { olvidarClave(); render(); refrescarOverlays(); const o = overlays[overlays.length - 1]; if (o) o.pintar(); avisar("Contraseña olvidada en este móvil"); },
   "actualizar-web": () => abrirActualizarWeb(),
   "web-archivo": () => { const i = $("#input-web"); i.value = ""; i.click(); },
   "ajustes-puntos": () => abrirAjustesPuntos(),

@@ -207,10 +207,13 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
   `DIRECCION_CAMPO`).
 - **Ajustes** (`abrirAjustes`, `06a_dialogos.js`). Para todos: Avisos, Manual y Modo edición. En modo edición, por apartados:
   Publicar en GitHub (resaltado si `almacen.cambios`), Liga (Equipos, Campos, Ajustes de puntos), App (Avisos, Manual,
-  Cambiar contraseña, Salir) y Avanzado, plegado (Actualizar desde la web, Exportar, Importar, Descartar mis cambios). Se
+  Cambiar contraseña) y Avanzado, plegado (Actualizar desde la web, Exportar, Importar, Descartar mis cambios). Se
   quitó «Compartir app actualizada»: daba por publicados los cambios y la siguiente actualización los borraba. Solo
   `marcarPublicado` (tras subir a GitHub) puede dejar `almacen.cambios` en `false` con datos de este móvil; lo importado
   cuenta como cambios sin publicar.
+- **Lápiz de la barra** (`#btn-edicion`, acción `alternar-edicion`): entra y sale del modo edición con un toque (lo pidió
+  Eduardo). Solo se ve con la contraseña vigente recordada en el móvil o ya en modo edición; sin ella se entra por
+  Ajustes › Modo edición. No hay «Salir» en Ajustes.
 - Importación a mano de la web del Ayuntamiento (`06c_web.js`): Ajustes › Avanzado › Actualizar desde la web, eligiendo la
   página «Consultar encuentros» guardada (.mht o .html).
 - Aviso de resultados de jornada pendientes de actualización (`partidosPorActualizar` y `ligasPorActualizar`,

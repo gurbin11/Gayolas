@@ -77,6 +77,7 @@ with sync_playwright() as p:
     # Otro móvil, con la de antes recordada, abre el app.html publicado
     ctx2, pg2 = contexto(html, recordada=HUELLA)
     ok(not pg2.evaluate("modoEdicion") and not pg2.evaluate("claveRecordada()"), "Otro móvil: la de antes recordada ya no vale")
+    ok(not pg2.locator('#btn-edicion').is_visible(), "…y no ve el lápiz")
     ok(entrar(pg2, 'clave de prueba')[0] is False and entrar(pg2, NUEVA)[0] is True, "…y entra con la nueva, no con la de antes")
     # Al juntar datos gana la cambiada más tarde
     r = pg2.evaluate("""() => {

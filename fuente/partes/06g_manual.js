@@ -114,14 +114,14 @@ const MANUAL = [
     <p>Dentro de Otros grupos, la barra de abajo muestra las secciones del grupo: Clasificación, Calendario, Partidos y Vista cruzada. En su clasificación se resaltan los dos primeros, y su calendario se colorea según la jornada: jugada, con algún resultado pendiente o próxima. Si una jornada ya transcurrida tiene resultados sin actualizar, arriba aparece un aviso que lleva a esa jornada. Para salir y volver al menú principal, toca ← arriba a la izquierda o el botón atrás del móvil.</p>`],
   ["Modo edición y Ajustes", `
     <p>Cualquiera puede consultar la app. Para cambiar datos hay que entrar en modo edición con la contraseña de edición, que da el capitán.</p>
-    <p><b>Modo edición.</b> Se entra desde Ajustes › Modo edición. La contraseña se puede recordar en el móvil para entrar con un toque. Mientras está activo, arriba aparece la etiqueta Edición; al tocarla se abren los Ajustes, donde también se sale.</p>
+    <p><b>Modo edición.</b> La primera vez se entra desde Ajustes › Modo edición, con la contraseña. Si se deja marcado Recordar en este móvil, arriba queda un lápiz: con un toque se entra y con otro se sale. Con el modo edición activado, el lápiz va sobre un círculo amarillo. Quien no tiene la contraseña no ve el lápiz.</p>
     <p><b>Ajustes para todos</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
       <tr><td>Instalar la app</td><td>Instala la app en el móvil (sale solo cuando Chrome lo permite)</td></tr>
       <tr><td>Avisos</td><td>Elegir qué avisos llegan a este móvil</td></tr>
       <tr><td>Manual de usuario</td><td>Este manual</td></tr>
-      <tr><td>Modo edición</td><td>Entrar con la contraseña o salir</td></tr>
-      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil (sale solo si está recordada)</td></tr></tbody></table>
+      <tr><td>Modo edición</td><td>Entrar con la contraseña. Si ya está recordada, no sale: se usa el lápiz de arriba</td></tr>
+      <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil y quita el lápiz (sale solo si está recordada)</td></tr></tbody></table>
     <p><b>Ajustes en modo edición</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
       <tr><td>Publicar en GitHub</td><td>Sube los datos de este móvil a la web común. Sale resaltado cuando tienes cambios sin publicar</td></tr>
@@ -153,7 +153,7 @@ const MANUAL = [
       <tr><td>En iPhone no aparece Añadir a pantalla de inicio</td><td>Abre el enlace en Safari, no dentro de WhatsApp</td></tr>
       <tr><td>No se ven los últimos resultados</td><td>Cierra la app del todo y vuelve a abrirla con conexión. Si tu móvil tiene cambios sin publicar, se juntan con los nuevos sin perder nada</td></tr>
       <tr><td>Sin cobertura la app enseña datos antiguos</td><td>Es lo esperado: sin conexión abre la última versión guardada en el móvil</td></tr>
-      <tr><td>No aparece el botón Editar</td><td>Hay que entrar en modo edición (Ajustes › Modo edición) con la contraseña</td></tr>
+      <tr><td>No aparece el botón Editar</td><td>Hay que entrar en modo edición: con el lápiz de arriba o, si no sale, en Ajustes › Modo edición con la contraseña</td></tr>
       <tr><td>Un partido de Federación pone Día y hora por confirmar</td><td>La federación aún no lo ha publicado; se rellenará solo cuando lo haga</td></tr>
       <tr><td>Al publicar en GitHub avisa de una versión más nueva de la app</td><td>La app se ha mejorado desde que la abriste. Ciérrala del todo, vuelve a abrirla y publica después; tus cambios se conservan</td></tr>
       <tr><td>El icono no ha cambiado tras una actualización</td><td>Android tarda uno o dos días en cambiarlo; para verlo ya, desinstala la app y vuelve a instalarla</td></tr></tbody></table>`],
