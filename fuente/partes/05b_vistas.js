@@ -193,6 +193,17 @@ function textoGol(g) {
   if (g.goleador === "pp") return "En propia";
   return "";
 }
+/** Quién marcó un gol, el texto pequeño de debajo (asistencia o en propia puerta) y si fue en propia. */
+function quienGol(g, rival) {
+  const gol = String(g.goleador || "");
+  if (g.equipo === "gay") {
+    const extra = jugadorPorId(g.asistente) ? "Asistencia de " + nombreJug(g.asistente) : "";
+    if (jugadorPorId(gol)) return { quien: nombreJug(gol), extra, pp: false };
+    return gol === "pp" ? { quien: "En propia de " + nombreCorto(rival), extra, pp: true } : { quien: "Gol de " + nombreEq(EQUIPO_PROPIO), extra, pp: false };
+  }
+  if (gol.startsWith("pp:")) return { quien: jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?", extra: "En propia puerta", pp: true };
+  return gol === "pp" ? { quien: "En propia de " + nombreEq(EQUIPO_PROPIO), extra: "", pp: true } : { quien: "Gol de " + nombreCorto(rival), extra: "", pp: false };
+}
 /** Goles del partido de Gayolas en una lista, por partes, con el marcador tras cada gol (en negrita, el número que sube),
  *  el goleador y, debajo, la asistencia. Los del rival, en gris; los goles en propia puerta, con el balón rojo. */
 function lineaGoles(p, d) {
@@ -210,16 +221,7 @@ function lineaGoles(p, d) {
     }
     const gay = g.equipo === "gay", paraLocal = gay === localGay;
     if (paraLocal) gl++; else gv++;
-    const gol = String(g.goleador || "");
-    let quien, extra = "", pp = false;
-    if (gay) {
-      if (jugadorPorId(gol)) quien = nombreJug(gol);
-      else if (gol === "pp") { quien = "En propia de " + nombreCorto(rival); pp = true; }
-      else quien = "Gol de " + nombreEq(EQUIPO_PROPIO);
-      if (jugadorPorId(g.asistente)) extra = "Asistencia de " + nombreJug(g.asistente);
-    } else if (gol.startsWith("pp:")) { quien = jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?"; extra = "En propia puerta"; pp = true; }
-    else if (gol === "pp") { quien = "En propia de " + nombreEq(EQUIPO_PROPIO); pp = true; }
-    else quien = "Gol de " + nombreCorto(rival);
+    const { quien, extra, pp } = quienGol(g, rival);
     const marc = paraLocal ? `<b>${gl}</b>-${gv}` : `${gl}-<b>${gv}</b>`;
     filas.push(`<li class="gl-fila ${gay ? "gl--gay" : "gl--riv"}"><span class="gl-marc">${marc}</span>${ic("ball", "gl-ic" + (pp ? " ic--pp" : ""))}<span class="gl-txt"><span class="gl-q">${esc(quien)}</span>${extra ? `<small>${esc(extra)}</small>` : ""}</span>${Number.isInteger(g.minuto) ? `<span class="gl-min">${g.minuto}'</span>` : ""}</li>`);
   });

@@ -42,7 +42,11 @@ function abrirDetalleGay(id) {
     contenido: () => (st.modo === "editar" && modoEdicion ? detalleEditar(p) : detalleVer(p)),
     acciones: {
       "det-editar": () => { st.modo = "editar"; o.pintar(); o.cuerpo.scrollTop = 0; },
-      "det-listo": () => { st.modo = "ver"; guardar(true); o.pintar(); o.cuerpo.scrollTop = 0; },
+      "det-listo": () => {
+        // Con goles ya apuntados, los que ha añadido o quitado un resultado nuevo también se guardan
+        const d = detalle(p.id), ids = goles => goles.map(g => g.id).sort().join();
+        if (d.goles.length && ids(golesDeEdicion(p, d)) !== ids(d.goles)) { fijarGoles(p); trasEditar(); }
+        st.modo = "ver"; guardar(true); o.pintar(); o.cuerpo.scrollTop = 0; },
     },
   });
 }
@@ -55,7 +59,7 @@ function detalleVer(p) {
     goles = lineaGoles(p, d);
     if (s.tipo === "jugado" && (reg.local !== p.golesLocal || reg.visitante !== p.golesVisitante))
       goles += `<div class="aviso">${ic("warn")}<span>Los goles apuntados (${reg.local}-${reg.visitante}) no cuadran con el resultado (${p.golesLocal}-${p.golesVisitante}).</span></div>`;
-  } else if (s.tipo === "jugado" && p.golesLocal + p.golesVisitante > 0 && modoEdicion) goles = `<p class="nota">Aún no se han apuntado los goles. Pulsa «Editar» para añadirlos.</p>`;
+  } else if (s.tipo === "jugado" && p.golesLocal + p.golesVisitante > 0 && modoEdicion) goles = `<p class="nota">Aún no se han apuntado los goles. Pulsa «Editar»: ya salen puestos, solo falta decir quién marcó.</p>`;
   const jugaron = (d.participantes || []).map(jugadorPorId).filter(Boolean);
   const canas = (d.canas || []).filter(jugadorPorId).map(nombreJug);
   const expulsados = (d.expulsiones || []).filter(jugadorPorId).map(nombreJug);
@@ -126,57 +130,6 @@ function detalleEditar(p) {
   return `${metaPartido(p)}<div class="aviso aviso--info">${ic("edit")}<span>Editando: los cambios se guardan solos. Pulsa «Listo» para volver al detalle.</span></div>
     ${listo}${resultado}${s.tipo === "inc" ? "" : seccionGolesEd(p, d)}${arbitro}${canas}${s.tipo === "inc" ? "" : (esPasado(s) ? premios : "") + expulsiones + part}${cronica}${listo}`;
 }
-function opcionesGoleador(g, gay) {
-  const jug = datos.jugadores.filter(j => j.activo || j.id === g.goleador || "pp:" + j.id === g.goleador);
-  const op = (v, t) => `<option value="${v}" ${g.goleador === v ? "selected" : ""}>${esc(t)}</option>`;
-  if (gay) return op("desconocido", "Desconocido") + op("pp", "En propia (de un rival)") + `<optgroup label="Plantilla">${jug.map(j => op(j.id, j.nombre)).join("")}</optgroup>`;
-  return op("desconocido", "Jugador rival") + op("pp", "En propia (no sé quién)") + `<optgroup label="En propia puerta de…">${jug.map(j => op("pp:" + j.id, j.nombre + " (en propia)")).join("")}</optgroup>`;
-}
-function opcionesAsistente(g) {
-  const jug = datos.jugadores.filter(j => j.activo || j.id === g.asistente);
-  const op = (v, t) => `<option value="${v}" ${g.asistente === v ? "selected" : ""}>${esc(t)}</option>`;
-  return op("desconocido", "Desconocido") + op("sin", "Sin asistencia") + `<optgroup label="Plantilla">${jug.map(j => op(j.id, j.nombre)).join("")}</optgroup>`;
-}
-function seccionGolesEd(p, d) {
-  d.goles = ordenarGoles(d.goles);
-  const local = p.local === EQUIPO_PROPIO, s = situacion(p);
-  let gl = 0, gv = 0, sep = false;
-  const separador = () => `<div class="sep-descanso">Descanso · ${gl}-${gv}</div>`;
-  const filas = [];
-  d.goles.forEach((g, i) => {
-    if (!sep && g.parte === 2 && d.goles.slice(0, i).every(x => x.parte === 1)) { filas.push(separador()); sep = true; }
-    if ((g.equipo === "gay") === local) gl++; else gv++;
-    const gay = g.equipo === "gay";
-    const at = `data-p="${p.id}" data-g="${g.id}"`;
-    filas.push(`<div class="gol ${gay ? "gol--gay" : ""}">
-      <div class="gol__fila"><span class="gol__num">${i + 1}.</span>
-        <div class="seg" role="group" aria-label="Equipo que marca">
-          <button class="${gay ? "on" : ""}" data-action="gol-equipo" ${at} data-v="gay" aria-pressed="${gay}">Gayolas</button>
-          <button class="${!gay ? "on" : ""}" data-action="gol-equipo" ${at} data-v="rival" aria-pressed="${!gay}">Rival</button></div>
-        <span class="gol__marcador" title="Marcador tras el gol">${gl}-${gv}</span>
-        <button class="icon-btn tap" data-action="gol-borrar" ${at} aria-label="Borrar gol ${i + 1}">${ic("trash")}</button></div>
-      <div class="gol__fila">
-        <span class="gol__num">Parte</span><div class="seg" role="group" aria-label="Parte">
-          <button class="${g.parte === 1 ? "on" : ""}" data-action="gol-parte" ${at} data-v="1" aria-pressed="${g.parte === 1}" aria-label="Primera parte">1.ª</button>
-          <button class="${g.parte === 2 ? "on" : ""}" data-action="gol-parte" ${at} data-v="2" aria-pressed="${g.parte === 2}" aria-label="Segunda parte">2.ª</button></div>
-        <label class="gol__min">${ic("clock", "ic--s")}<span class="sr-only">Minuto</span>
-          <input class="input" type="number" inputmode="numeric" min="0" max="60" placeholder="Min." data-input="gol-minuto" ${at} value="${g.minuto != null ? g.minuto : ""}"></label></div>
-      <div class="gol__sel">
-        <label class="campo">${gay ? "Goleador" : "Gol de"}<select class="select" data-change="gol-goleador" ${at}>${opcionesGoleador(g, gay)}</select></label>
-        ${gay ? `<label class="campo">Asistencia<select class="select" data-change="gol-asistente" ${at}>${opcionesAsistente(g)}</select></label>` : ""}</div>
-    </div>`);
-  });
-  if (!sep && d.goles.length && d.goles.every(g => g.parte === 1)) filas.push(separador());
-  const reg = golesRegistrados(p, d);
-  let aviso = "";
-  if (d.goles.length && s.tipo === "jugado" && (reg.local !== p.golesLocal || reg.visitante !== p.golesVisitante))
-    aviso = `<div class="aviso">${ic("warn")}<span>Los goles apuntados (${reg.local}-${reg.visitante}) no cuadran con el resultado final (${p.golesLocal}-${p.golesVisitante}). Se guarda igualmente.</span></div>`;
-  return `<section class="card sec"><h3 class="sec__title">${ic("ball")} Goles <small>(${d.goles.length})</small></h3>
-    ${aviso}<div class="goles">${filas.length ? filas.join("") : `<p class="nota">Sin goles apuntados.</p>`}</div>
-    <div class="botonera"><button class="btn btn--tonal tap" data-action="gol-nuevo" data-p="${p.id}" data-v="gay">${ic("plus")} Gol de Gayolas</button>
-      <button class="btn btn--outline tap" data-action="gol-nuevo" data-p="${p.id}" data-v="rival">${ic("plus")} Gol del rival</button></div></section>`;
-}
-
 /* ----- Convocatoria: dos columnas (convocados y bajas); se edita tras pulsar Editar ----- */
 function abrirConvocatoria(id, opc = {}) {
   const p = partidoPorId(id);
@@ -429,12 +382,11 @@ function abrirPartidosDeEquipo(id) {
    ===================================================================== */
 /** Tras editar datos de un partido de Gayolas: guarda y repinta lo abierto. */
 function trasEditar() { guardar(); refrescarOverlays(); render(); }
-const golDe = el => detalle(el.dataset.p).goles.find(g => g.id === el.dataset.g);
 
 /** Acciones que cambian datos o abren pantallas de edición: solo en modo edición. */
 const ACCIONES_EDICION = new Set(["jugador-nuevo", "jugador-editar", "det-editar", "conv-editar", "jor-editar", "liga-edicion", "editar",
   "equipos", "campos", "ajustes-puntos", "actualizar-web", "web-archivo", "importar", "importar-archivo", "importar-texto", "restablecer",
-  "exportar", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
+  "exportar", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion", "gol-abrir", "gol-nuevo", "gol-descanso", "gol-sin-descanso"]);
 
 const ACCIONES = {
   tab: el => {
@@ -550,18 +502,18 @@ const ACCIONES = {
   },
   editar: el => abrirEditar(el.dataset.id),
   "equipo-partidos": el => abrirFichaEquipo(el.dataset.e),
-  "gol-nuevo": el => {
-    const d = detalle(el.dataset.p), prev = d.goles[d.goles.length - 1];
+  "gol-abrir": el => abrirGol(el.dataset.p, el.dataset.g),
+  "gol-nuevo": el => {   // sin resultado todavía: se añaden a mano
+    const d = fijarGoles(partidoPorId(el.dataset.p)), prev = d.goles[d.goles.length - 1];
     d.goles.push({ id: nuevoId("g"), equipo: el.dataset.v, parte: prev ? prev.parte : null, minuto: null, goleador: "desconocido", asistente: "desconocido" });
     trasEditar();
   },
-  "gol-equipo": el => {
-    const g = golDe(el); if (!g || g.equipo === el.dataset.v) return;
-    g.equipo = el.dataset.v; g.goleador = "desconocido"; g.asistente = "desconocido";
-    trasEditar();
+  "gol-descanso": el => {
+    const p = partidoPorId(el.dataset.p), d = fijarGoles(p), mitad = Math.ceil(d.goles.length / 2);
+    d.goles = repartirDescanso(p, d.goles, d.descanso) || d.goles.map((g, i) => ({ ...g, parte: i < mitad ? 1 : 2 }));
+    trasEditar(); avisar("Arrastra el descanso a su sitio");
   },
-  "gol-parte": el => { const g = golDe(el); if (!g) return; const v = Number(el.dataset.v); g.parte = g.parte === v ? null : v; trasEditar(); },
-  "gol-borrar": el => { const d = detalle(el.dataset.p); d.goles = d.goles.filter(x => x.id !== el.dataset.g); trasEditar(); avisar("Gol borrado"); },
+  "gol-sin-descanso": el => { fijarGoles(partidoPorId(el.dataset.p)).goles.forEach(g => { g.parte = null; }); trasEditar(); },
   cana: el => {
     const d = detalle(el.dataset.p), id = el.dataset.j;
     d.canas = d.canas.includes(id) ? d.canas.filter(x => x !== id) : [...d.canas, id];
@@ -627,15 +579,12 @@ const CAMBIOS = {
     d.participantes = datos.jugadores.map(j => j.id).filter(id => set.has(id));
     trasEditar();
   },
-  "gol-goleador": el => { const g = golDe(el); if (g) { g.goleador = el.value; trasEditar(); } },
-  "gol-asistente": el => { const g = golDe(el); if (g) { g.asistente = el.value; trasEditar(); } },
 };
 /* Escritura (eventos input): se guarda sin repintar para no perder el foco */
 const ENTRADAS = {
   cronica: el => { detalle(el.dataset.p).cronica = el.value; guardarPronto(); },
   arbitro: el => { detalle(el.dataset.p).arbitro = el.value; guardarPronto(); },
   "conv-nota": el => { const c = detalle(el.dataset.p).convocatoria[el.dataset.j]; if (c) { c.nota = el.value; guardarPronto(); } },
-  "gol-minuto": el => { const g = golDe(el); if (g) { const n = entero(el.value); g.minuto = n !== null && n >= 0 ? n : null; guardarPronto(); } },
   descanso: el => {
     const d = detalle(el.dataset.p);
     d.descanso = d.descanso || { local: null, visitante: null };
@@ -666,7 +615,11 @@ document.addEventListener("change", ev => {
   const el = ev.target, o = overlayDe(el);
   if (o && o.alEntrada) { if (el.type === "radio" || el.type === "checkbox" || el.tagName === "SELECT") o.alEntrada(el, ev); return; }
   if (el.dataset.change && CAMBIOS[el.dataset.change]) CAMBIOS[el.dataset.change](el, ev);
-  else if (el.dataset.input === "gol-minuto") { guardar(); refrescarOverlays(); }
+  else if (el.dataset.input === "descanso") {
+    guardar();
+    // Al acabar de escribirlo, los goles se colocan en su parte (con un respiro: que no se pierda el toque que ha quitado el foco)
+    setTimeout(() => { const a = document.activeElement; if (!(a && a.dataset && a.dataset.input)) descansoEscrito(partidoPorId(el.dataset.p)); }, 80);
+  }
   else if (el.dataset.input) guardar();
 });
 document.addEventListener("keydown", ev => {

@@ -592,21 +592,34 @@ h1, h2, h3, h4, p { margin: 0; }
 .check:has(input:checked) { background: var(--color-brand-tint); border-color: var(--color-brand); color: var(--color-brand); }
 .check.inactivo { color: #667085; }
 
-.goles > * + * { margin-top: 8px; }
-.gol { border: 1px solid var(--color-border-strong); border-radius: 14px; padding: 10px; background: var(--color-bg); }
-.gol--gay { box-shadow: inset 4px 0 0 var(--gay-bar); background: #fbfcff; }
-.gol > * + * { margin-top: 8px; }
-.gol__fila { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-.gol .seg > button { padding: 4px 12px; }
-.gol__marcador { margin-left: auto; min-width: 52px; text-align: center; padding: 6px 8px; border-radius: 8px; background: var(--color-surface); font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
-.gol__num { font-size: 14px; font-weight: 800; color: var(--color-muted); }
-.gol .icon-btn { color: var(--grey-ink); margin: -4px -6px -4px 0; }
-.gol__min { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--grey-ink); }
-.gol__min .input { width: 76px; text-align: center; }
-.gol__sel { display: grid; grid-template-columns: 1fr; gap: 8px; }
-@media (min-width: 520px) { .gol__sel { grid-template-columns: 1fr 1fr; } }
-.sep-descanso { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--color-brand); text-transform: uppercase; letter-spacing: .04em; }
-.sep-descanso::before, .sep-descanso::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--color-brand) 0 6px, transparent 6px 10px); opacity: .5; }
+/* Goles al editar un partido de Gayolas: una fila por gol (y otra para el descanso), que se ordenan arrastrando el asa */
+.ge-lista { list-style: none; margin: 0; padding: 0; position: relative; }
+.ge { display: flex; align-items: stretch; min-height: 52px; border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.ge:last-child { border-bottom: 0; }
+.ge__asa { flex: none; width: 44px; margin-left: -10px; display: grid; place-items: center; border: 0; background: none; color: #667085; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.ge__abrir { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0; border: 0; background: none; color: var(--color-text); font: inherit; font-size: 15px; text-align: left; }
+.ge__marc { flex: none; min-width: 50px; padding: 3px 6px; border-radius: 8px; background: var(--grey-tint); color: var(--grey-ink); text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ge--gay .ge__marc { background: var(--gay-tint); color: var(--color-brand); }
+.ge--gay .gl-ic.ic:not(.ic--pp) { color: var(--color-brand); }
+.ge__txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.ge__txt small { display: block; margin-top: 1px; font-size: 14px; color: var(--grey-ink); }
+.ge__q { font-weight: 600; color: var(--grey-ink); }
+.ge--gay .ge__q { font-weight: 800; color: var(--color-brand); }
+.ge__falta { font-weight: 700; color: var(--color-brand); text-decoration: underline dotted; text-underline-offset: 4px; }
+.ge__chev.ic { flex: none; width: 18px; height: 18px; color: #98a2b3; }
+.ge--desc { align-items: center; background: var(--color-surface); border-radius: 10px; }
+.ge__desc { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--color-text); }
+.ge__desc .ge__marc { background: var(--color-bg); order: -1; }
+.ge--mueve { position: relative; z-index: 2; border-radius: 12px; border-bottom-color: transparent; box-shadow: 0 6px 18px rgba(16, 24, 40, .22); }
+.ge--mueve .ge__asa { cursor: grabbing; color: var(--color-brand); }
+.ov-sub .ge__marc { display: inline-block; margin-right: 4px; color: var(--color-text); }
+.gol-h { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.chips-gol { gap: 8px; }
+.chips-gol .chip-btn { min-height: 44px; font-size: 15px; }
+.chips-gol .chip-btn:disabled { opacity: .4; }
+.nota .ic--s { vertical-align: -3px; }
+.gol-mas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 700; color: var(--grey-ink); }
+.gol-min, .gol-orden { display: flex; align-items: center; gap: 6px; }
 .botonera { display: flex; flex-wrap: wrap; gap: 8px; }
 .botonera .btn { flex: 1 1 140px; padding: 10px 12px; }
 

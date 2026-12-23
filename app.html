@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ijxwj+twqY8xYXYPuZ6axFb4ExhnKS71pA3yLPwOu0M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-PuB/iwQAftVPRf7iawQmCIBkO5977BfTn3AeUxVtNEo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -592,21 +592,34 @@ h1, h2, h3, h4, p { margin: 0; }
 .check:has(input:checked) { background: var(--color-brand-tint); border-color: var(--color-brand); color: var(--color-brand); }
 .check.inactivo { color: #667085; }
 
-.goles > * + * { margin-top: 8px; }
-.gol { border: 1px solid var(--color-border-strong); border-radius: 14px; padding: 10px; background: var(--color-bg); }
-.gol--gay { box-shadow: inset 4px 0 0 var(--gay-bar); background: #fbfcff; }
-.gol > * + * { margin-top: 8px; }
-.gol__fila { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-.gol .seg > button { padding: 4px 12px; }
-.gol__marcador { margin-left: auto; min-width: 52px; text-align: center; padding: 6px 8px; border-radius: 8px; background: var(--color-surface); font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
-.gol__num { font-size: 14px; font-weight: 800; color: var(--color-muted); }
-.gol .icon-btn { color: var(--grey-ink); margin: -4px -6px -4px 0; }
-.gol__min { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--grey-ink); }
-.gol__min .input { width: 76px; text-align: center; }
-.gol__sel { display: grid; grid-template-columns: 1fr; gap: 8px; }
-@media (min-width: 520px) { .gol__sel { grid-template-columns: 1fr 1fr; } }
-.sep-descanso { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--color-brand); text-transform: uppercase; letter-spacing: .04em; }
-.sep-descanso::before, .sep-descanso::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--color-brand) 0 6px, transparent 6px 10px); opacity: .5; }
+/* Goles al editar un partido de Gayolas: una fila por gol (y otra para el descanso), que se ordenan arrastrando el asa */
+.ge-lista { list-style: none; margin: 0; padding: 0; position: relative; }
+.ge { display: flex; align-items: stretch; min-height: 52px; border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.ge:last-child { border-bottom: 0; }
+.ge__asa { flex: none; width: 44px; margin-left: -10px; display: grid; place-items: center; border: 0; background: none; color: #667085; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.ge__abrir { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0; border: 0; background: none; color: var(--color-text); font: inherit; font-size: 15px; text-align: left; }
+.ge__marc { flex: none; min-width: 50px; padding: 3px 6px; border-radius: 8px; background: var(--grey-tint); color: var(--grey-ink); text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ge--gay .ge__marc { background: var(--gay-tint); color: var(--color-brand); }
+.ge--gay .gl-ic.ic:not(.ic--pp) { color: var(--color-brand); }
+.ge__txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.ge__txt small { display: block; margin-top: 1px; font-size: 14px; color: var(--grey-ink); }
+.ge__q { font-weight: 600; color: var(--grey-ink); }
+.ge--gay .ge__q { font-weight: 800; color: var(--color-brand); }
+.ge__falta { font-weight: 700; color: var(--color-brand); text-decoration: underline dotted; text-underline-offset: 4px; }
+.ge__chev.ic { flex: none; width: 18px; height: 18px; color: #98a2b3; }
+.ge--desc { align-items: center; background: var(--color-surface); border-radius: 10px; }
+.ge__desc { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--color-text); }
+.ge__desc .ge__marc { background: var(--color-bg); order: -1; }
+.ge--mueve { position: relative; z-index: 2; border-radius: 12px; border-bottom-color: transparent; box-shadow: 0 6px 18px rgba(16, 24, 40, .22); }
+.ge--mueve .ge__asa { cursor: grabbing; color: var(--color-brand); }
+.ov-sub .ge__marc { display: inline-block; margin-right: 4px; color: var(--color-text); }
+.gol-h { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.chips-gol { gap: 8px; }
+.chips-gol .chip-btn { min-height: 44px; font-size: 15px; }
+.chips-gol .chip-btn:disabled { opacity: .4; }
+.nota .ic--s { vertical-align: -3px; }
+.gol-mas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 700; color: var(--grey-ink); }
+.gol-min, .gol-orden { display: flex; align-items: center; gap: 6px; }
 .botonera { display: flex; flex-wrap: wrap; gap: 8px; }
 .botonera .btn { flex: 1 1 140px; padding: 10px 12px; }
 
@@ -1538,6 +1551,7 @@ html.liga-fed .ctx-seg__btn.on { background: #1f2226; color: #fff3bf; }
 <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+  <symbol id="i-mover" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
@@ -13779,7 +13793,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-22T16:55Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-23T17:37Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -15057,6 +15071,17 @@ function textoGol(g) {
   if (g.goleador === "pp") return "En propia";
   return "";
 }
+/** Quién marcó un gol, el texto pequeño de debajo (asistencia o en propia puerta) y si fue en propia. */
+function quienGol(g, rival) {
+  const gol = String(g.goleador || "");
+  if (g.equipo === "gay") {
+    const extra = jugadorPorId(g.asistente) ? "Asistencia de " + nombreJug(g.asistente) : "";
+    if (jugadorPorId(gol)) return { quien: nombreJug(gol), extra, pp: false };
+    return gol === "pp" ? { quien: "En propia de " + nombreCorto(rival), extra, pp: true } : { quien: "Gol de " + nombreEq(EQUIPO_PROPIO), extra, pp: false };
+  }
+  if (gol.startsWith("pp:")) return { quien: jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?", extra: "En propia puerta", pp: true };
+  return gol === "pp" ? { quien: "En propia de " + nombreEq(EQUIPO_PROPIO), extra: "", pp: true } : { quien: "Gol de " + nombreCorto(rival), extra: "", pp: false };
+}
 /** Goles del partido de Gayolas en una lista, por partes, con el marcador tras cada gol (en negrita, el número que sube),
  *  el goleador y, debajo, la asistencia. Los del rival, en gris; los goles en propia puerta, con el balón rojo. */
 function lineaGoles(p, d) {
@@ -15074,16 +15099,7 @@ function lineaGoles(p, d) {
     }
     const gay = g.equipo === "gay", paraLocal = gay === localGay;
     if (paraLocal) gl++; else gv++;
-    const gol = String(g.goleador || "");
-    let quien, extra = "", pp = false;
-    if (gay) {
-      if (jugadorPorId(gol)) quien = nombreJug(gol);
-      else if (gol === "pp") { quien = "En propia de " + nombreCorto(rival); pp = true; }
-      else quien = "Gol de " + nombreEq(EQUIPO_PROPIO);
-      if (jugadorPorId(g.asistente)) extra = "Asistencia de " + nombreJug(g.asistente);
-    } else if (gol.startsWith("pp:")) { quien = jugadorPorId(gol.slice(3)) ? nombreJug(gol.slice(3)) : "?"; extra = "En propia puerta"; pp = true; }
-    else if (gol === "pp") { quien = "En propia de " + nombreEq(EQUIPO_PROPIO); pp = true; }
-    else quien = "Gol de " + nombreCorto(rival);
+    const { quien, extra, pp } = quienGol(g, rival);
     const marc = paraLocal ? `<b>${gl}</b>-${gv}` : `${gl}-<b>${gv}</b>`;
     filas.push(`<li class="gl-fila ${gay ? "gl--gay" : "gl--riv"}"><span class="gl-marc">${marc}</span>${ic("ball", "gl-ic" + (pp ? " ic--pp" : ""))}<span class="gl-txt"><span class="gl-q">${esc(quien)}</span>${extra ? `<small>${esc(extra)}</small>` : ""}</span>${Number.isInteger(g.minuto) ? `<span class="gl-min">${g.minuto}'</span>` : ""}</li>`);
   });
@@ -17293,7 +17309,12 @@ const MANUAL = [
       <li>Árbitro, quién pagó las cañas, expulsiones y quiénes jugaron.</li>
       <li>Destacados del partido: El crack, El dandy, Vaya día y El duro.</li>
       <li>Crónica, si se ha escrito.</li></ul>
-    <p>En modo edición, Editar permite cambiar todo lo anterior, además del resultado, la fecha, el campo y el marcador al descanso. Quiénes jugaron se rellena al principio con los convocados.</p>`],
+    <p>En modo edición, Editar permite cambiar todo lo anterior, además del resultado, la fecha, el campo y el marcador al descanso. Quiénes jugaron se rellena al principio con los convocados.</p>
+    <p><b>Apuntar los goles.</b> En Editar, los goles salen solos del resultado, uno por línea:</p>
+    <ul><li>Al tocar un gol se elige quién marcó, quién dio la asistencia y, si se quiere, el minuto. Tocar otra vez un nombre lo quita. Siguiente pasa al siguiente gol de Gayolas.</li>
+      <li>Para cambiar el orden, se arrastra la línea por las dos rayas de la izquierda. El marcador se recalcula solo.</li>
+      <li>Poner el descanso añade una línea más, que también se arrastra: los goles de encima son de la 1ª parte y los de debajo, de la 2ª.</li>
+      <li>Si el resultado cambia, se añaden los goles que falten; si sobra alguno con goleador, se avisa para quitarlo.</li></ul>`],
   ["Equipo", `
     <p>Equipo tiene dos pestañas, Destacados y Jugadores, y todo sale de lo apuntado en el detalle de cada partido.</p>
     <p><b>Destacados.</b> Una tarjeta por estadística con los cuatro primeros (los empatados comparten puesto) y el resto debajo: partidos jugados, ganados y perdidos, cañas pagadas, goles, asistencias, expulsiones, El crack, El dandy, Vaya día y El duro.</p>
@@ -17744,6 +17765,227 @@ async function desactivarAvisos() {
   avisar("Avisos desactivados");
   refrescarOverlays();
 }
+/* =====================================================================
+   9 ter. GOLES DE UN PARTIDO DE GAYOLAS (edición)
+   Los goles salen solos del resultado: tantas filas como goles diga el marcador, con lo que ya estuviera apuntado.
+   No se guarda nada hasta que se toca algo. El orden se cambia arrastrando; el descanso es una fila más.
+   ===================================================================== */
+const golVacio = g => g.goleador === "desconocido" && (g.equipo !== "gay" || g.asistente === "desconocido") && !Number.isInteger(g.minuto);
+const conDescanso = goles => goles.length > 0 && goles.every(g => g.parte === 1 || g.parte === 2);
+/** Goles de cada equipo según el marcador (null si aún no hay resultado). */
+function golesDelResultado(p) {
+  if (situacion(p).tipo !== "jugado") return null;
+  const local = p.local === EQUIPO_PROPIO;
+  return { gay: local ? p.golesLocal : p.golesVisitante, rival: local ? p.golesVisitante : p.golesLocal };
+}
+/** Goles para editar: los apuntados y, vacíos, los que falten para llegar al resultado. De los que sobren solo quita los vacíos. */
+function golesDeEdicion(p, d) {
+  const goles = ordenarGoles(d.goles), r = golesDelResultado(p);
+  if (!r) return goles;
+  const parte = conDescanso(goles) ? 2 : null, ids = new Set(goles.map(g => g.id));
+  ["gay", "rival"].forEach(eq => {
+    let n = goles.filter(g => g.equipo === eq).length;
+    for (let i = goles.length - 1; i >= 0 && n > r[eq]; i--) if (goles[i].equipo === eq && golVacio(goles[i])) { goles.splice(i, 1); n--; }
+    // El id no puede cambiar de un repintado a otro: el gol aún no está guardado
+    for (let k = 1; n < r[eq]; k++) if (!ids.has(eq + k)) { goles.push({ id: eq + k, equipo: eq, parte, minuto: null, goleador: "desconocido", asistente: "desconocido" }); n++; }
+  });
+  return (!d.goles.length && repartirDescanso(p, goles, d.descanso)) || goles;
+}
+/** Reparte los goles en partes según el marcador al descanso, sin cambiar el orden dentro de cada una (null si no cuadra). */
+function repartirDescanso(p, goles, desc) {
+  if (!goles.length || !desc || !Number.isInteger(desc.local) || !Number.isInteger(desc.visitante)) return null;
+  const local = p.local === EQUIPO_PROPIO, q = { gay: local ? desc.local : desc.visitante, rival: local ? desc.visitante : desc.local };
+  if (["gay", "rival"].some(eq => q[eq] < 0 || goles.filter(g => g.equipo === eq).length < q[eq])) return null;
+  const con = goles.map(g => ({ ...g, parte: q[g.equipo]-- > 0 ? 1 : 2 }));
+  return [...con.filter(g => g.parte === 1), ...con.filter(g => g.parte === 2)];
+}
+/** Pasa a los datos los goles que se ven al editar (desde aquí ya son del partido) y devuelve su detalle. */
+function fijarGoles(p) { const d = detalle(p.id); d.goles = golesDeEdicion(p, d); return d; }
+/** Filas de la lista, por orden: los id de los goles y «descanso» en su sitio, si está puesto. */
+function filasDeGoles(goles) {
+  const l = goles.map(g => g.id);
+  if (conDescanso(goles)) l.splice(goles.filter(g => g.parte === 1).length, 0, "descanso");
+  return l;
+}
+/** Guarda un orden nuevo. Lo que queda antes del descanso es de la 1ª parte y lo de después, de la 2ª. */
+function guardarOrdenGoles(p, filas) {
+  const d = fijarGoles(p), corte = filas.indexOf("descanso"), porId = new Map(d.goles.map(g => [g.id, g]));
+  const orden = filas.map((id, i) => { const g = porId.get(id); if (g && corte >= 0) g.parte = i < corte ? 1 : 2; return g; }).filter(Boolean);
+  if (orden.length !== d.goles.length) return refrescarOverlays();
+  d.goles = orden;
+  const queda = ordenarGoles(orden);
+  if (queda.some((g, i) => g !== orden[i])) avisar("Esos goles van por su minuto: cámbialo para moverlos");
+  d.goles = queda;
+  trasEditar();
+}
+/** Mueve una fila (un gol o el descanso) un puesto arriba (-1) o abajo (1). */
+function moverFilaGol(p, id, paso) {
+  const filas = filasDeGoles(golesDeEdicion(p, verDetalle(p.id))), i = filas.indexOf(id), j = i + paso;
+  if (i < 0 || j < 0 || j >= filas.length) return;
+  [filas[i], filas[j]] = [filas[j], filas[i]];
+  guardarOrdenGoles(p, filas);
+}
+/** Tras escribir el marcador al descanso: coloca los goles en su parte, si aún no la tienen. */
+function descansoEscrito(p) {
+  const d = detalle(p.id);
+  if (d.goles.length && !conDescanso(d.goles)) {
+    const con = repartirDescanso(p, golesDeEdicion(p, d), d.descanso);
+    if (con) { d.goles = con; trasEditar(); return; }
+  }
+  refrescarOverlays();
+}
+
+/** Apartado «Goles» al editar el partido. */
+function seccionGolesEd(p, d) {
+  const goles = golesDeEdicion(p, d), r = golesDelResultado(p), local = p.local === EQUIPO_PROPIO, rival = rivalDe(p), at = `data-p="${p.id}"`;
+  const asa = (id, txt) => `<button class="ge__asa" ${at} data-g="${id}" aria-label="Mover ${txt}: arrastrar o flechas arriba y abajo">${ic("mover")}</button>`;
+  let gl = 0, gv = 0, n = 0;
+  const filas = filasDeGoles(goles).map(id => {
+    if (id === "descanso") return `<li class="ge ge--desc" data-fila="descanso">${asa(id, "el descanso")}<span class="ge__desc">Descanso <b class="ge__marc">${gl}-${gv}</b></span>
+      <button class="icon-btn tap" data-action="gol-sin-descanso" ${at} aria-label="Quitar el descanso">${ic("close")}</button></li>`;
+    const g = goles.find(x => x.id === id), gay = g.equipo === "gay", q = quienGol(g, rival), falta = gay && g.goleador === "desconocido";
+    if (gay === local) gl++; else gv++;
+    n++;
+    return `<li class="ge ${gay ? "ge--gay" : ""}" data-fila="${esc(id)}" data-lado="${gay === local ? "l" : "v"}">${asa(esc(id), "el gol " + n)}
+      <button class="ge__abrir tap" data-action="gol-abrir" ${at} data-g="${esc(id)}"><span class="ge__marc">${gl}-${gv}</span>${ic("ball", "gl-ic" + (q.pp ? " ic--pp" : ""))}
+        <span class="ge__txt"><span class="${falta ? "ge__falta" : "ge__q"}">${falta ? "¿Quién marcó?" : esc(q.quien)}</span>${q.extra ? `<small>${esc(q.extra.replace("Asistencia de ", "Asist. "))}</small>` : ""}</span>
+        ${Number.isInteger(g.minuto) ? `<span class="gl-min">${g.minuto}'</span>` : ""}${ic("chev-r", "ge__chev")}</button></li>`;
+  });
+  const nGay = goles.filter(g => g.equipo === "gay").length, sobran = r && (nGay > r.gay || goles.length - nGay > r.rival);
+  const nuevo = (v, t, c) => `<button class="btn ${c} tap" data-action="gol-nuevo" ${at} data-v="${v}">${ic("plus")} ${t}</button>`;
+  const pie = [];
+  if (goles.length > 1 && !conDescanso(goles)) pie.push(`<button class="btn btn--outline tap" data-action="gol-descanso" ${at}>${ic("clock")} Poner el descanso</button>`);
+  if (!r) pie.push(nuevo("gay", "Gol de Gayolas", "btn--tonal"), nuevo("rival", "Gol del rival", "btn--outline"));
+  return `<section class="card sec"><h3 class="sec__title">${ic("ball")} Goles <small>(${goles.length})</small></h3>
+    ${sobran ? `<div class="aviso">${ic("warn")}<span>Hay más goles apuntados que en el resultado (${p.golesLocal}-${p.golesVisitante}). Toca el que sobre y pulsa «Quitar gol».</span></div>` : ""}
+    <p class="nota">${goles.length ? `${r ? "Salen solos del resultado. " : ""}Toca un gol para decir quién marcó y arrastra ${ic("mover", "ic--s")} para cambiar el orden.`
+      : r ? "Partido sin goles." : "Al poner el resultado, los goles salen aquí solos."}</p>
+    ${goles.length ? `<ol class="ge-lista" ${at}>${filas.join("")}</ol>` : ""}
+    ${pie.length ? `<div class="botonera">${pie.join("")}</div>` : ""}</section>`;
+}
+
+/** Hoja de un gol: quién marcó, quién asistió, el minuto y su sitio en el orden. «Siguiente» pasa al siguiente gol de Gayolas. */
+function abrirGol(pid, gid) {
+  const p = partidoPorId(pid);
+  if (!p) return;
+  const st = { g: gid, todos: false }, rival = rivalDe(p), local = p.local === EQUIPO_PROPIO;
+  const lista = () => golesDeEdicion(p, verDetalle(p.id));
+  const siguiente = () => { const l = lista(); return l.slice(l.findIndex(g => g.id === st.g) + 1).find(g => g.equipo === "gay"); };
+  const sobra = g => { const r = golesDelResultado(p); return !r || lista().filter(x => x.equipo === g.equipo).length > r[g.equipo]; };
+  const cambiar = f => { const g = fijarGoles(p).goles.find(x => x.id === st.g); if (g) { f(g); trasEditar(); } };
+  const o = abrirOverlay({
+    tipo: "sheet", titulo: "Gol", refrescable: true,
+    contenido: () => {
+      const l = lista(), i = l.findIndex(g => g.id === st.g), g = l[i];
+      if (!g) return `<p class="nota">Este gol ya no está.</p>`;
+      const gay = g.equipo === "gay", hasta = l.slice(0, i + 1), nGay = hasta.filter(x => x.equipo === "gay").length, nRiv = i + 1 - nGay;
+      const elegidos = [g.goleador, g.asistente, String(g.goleador).replace(/^pp:/, "")], jugaron = verDetalle(p.id).participantes || [];
+      const activos = datos.jugadores.filter(j => j.activo || jugaron.includes(j.id) || elegidos.includes(j.id));
+      // Primero, solo los que jugaron; el resto de la plantilla, al pedirlo
+      const cortos = jugaron.length ? activos.filter(j => jugaron.includes(j.id) || elegidos.includes(j.id)) : activos;
+      const jug = st.todos ? activos : cortos;
+      const chip = (accion, v, t, on) => `<button class="chip-btn ${on ? "on" : ""}" data-action="${accion}" data-v="${esc(v)}" aria-pressed="${on}" ${accion === "gol-asis" && v === g.goleador ? "disabled" : ""}>${esc(t)}</button>`;
+      const goleador = (v, t) => chip("gol-de", v, t, g.goleador === v), asiste = (v, t) => chip("gol-asis", v, t, g.asistente === v);
+      const filas = filasDeGoles(l), k = filas.indexOf(g.id);
+      return `<p class="ov-sub"><span class="ge__marc">${local ? nGay : nRiv}-${local ? nRiv : nGay}</span> Gol ${i + 1} de ${l.length} · ${esc(gay ? nombreEq(EQUIPO_PROPIO) : nombreCorto(rival))}${g.parte ? ` · ${g.parte}ª parte` : ""}</p>
+        ${gay ? `<section><h3 class="gol-h">¿Quién marcó?</h3><div class="chips-sel chips-gol">${jug.map(j => goleador(j.id, j.nombre)).join("")}${goleador("pp", "En propia del rival")}</div></section>
+          <section><h3 class="gol-h">¿Quién dio la asistencia?</h3><div class="chips-sel chips-gol">${jug.map(j => asiste(j.id, j.nombre)).join("")}${asiste("sin", "Sin asistencia")}</div></section>`
+          : `<section><h3 class="gol-h">Gol de</h3><div class="chips-sel chips-gol">${goleador("desconocido", "Un jugador rival")}</div></section>
+          <section><h3 class="gol-h">En propia puerta de</h3><div class="chips-sel chips-gol">${jug.map(j => goleador("pp:" + j.id, j.nombre)).join("")}${goleador("pp", "No se sabe")}</div></section>`}
+        ${cortos.length < activos.length ? `<button class="btn btn--text tap" data-action="gol-todos">${st.todos ? "Ver solo los que jugaron" : "Ver toda la plantilla"}</button>` : ""}
+        <div class="gol-mas"><label class="gol-min">Minuto <input class="input input--num" type="number" inputmode="numeric" min="0" max="60" placeholder="–" data-k="minuto" value="${g.minuto != null ? g.minuto : ""}"></label>
+          <span class="gol-orden">Orden
+            <button class="icon-btn tap" data-action="gol-subir" aria-label="Antes" ${k <= 0 ? "disabled" : ""}>${ic("up")}</button>
+            <button class="icon-btn tap" data-action="gol-bajar" aria-label="Después" ${k >= filas.length - 1 ? "disabled" : ""}>${ic("down")}</button></span></div>`;
+    },
+    pie: () => {
+      const g = lista().find(x => x.id === st.g);
+      const quitar = !g ? "" : sobra(g) ? `<button class="btn btn--text tap" data-action="gol-quitar">${ic("trash")} Quitar gol</button>`
+        : !golVacio(g) ? `<button class="btn btn--text tap" data-action="gol-vaciar">Vaciar</button>` : "";
+      return `${quitar}${g && siguiente() ? `<button class="btn btn--outline tap" data-action="ov-cerrar">Listo</button><button class="btn btn--primary tap" data-action="gol-siguiente">Siguiente ${ic("chev-r")}</button>`
+        : `<button class="btn btn--primary tap" data-action="ov-cerrar">${ic("check")} Listo</button>`}`;
+    },
+    acciones: {
+      // Tocar otra vez lo elegido lo quita (vuelve a «no se sabe»)
+      "gol-de": el => cambiar(g => { g.goleador = g.goleador === el.dataset.v ? "desconocido" : el.dataset.v; if (g.asistente === g.goleador) g.asistente = "desconocido"; }),
+      "gol-asis": el => cambiar(g => { g.asistente = g.asistente === el.dataset.v ? "desconocido" : el.dataset.v; }),
+      "gol-todos": () => { st.todos = !st.todos; o.pintar(); },
+      "gol-subir": () => moverFilaGol(p, st.g, -1),
+      "gol-bajar": () => moverFilaGol(p, st.g, 1),
+      "gol-vaciar": () => cambiar(g => { g.goleador = "desconocido"; g.asistente = "desconocido"; g.minuto = null; }),
+      "gol-quitar": () => { const d = fijarGoles(p); d.goles = d.goles.filter(x => x.id !== st.g); atras(() => { trasEditar(); avisar("Gol quitado"); }); },
+      "gol-siguiente": () => { const s = siguiente(); if (s) { st.g = s.id; refrescarOverlays(); o.cuerpo.scrollTop = 0; } },
+    },
+    alEntrada: el => {
+      if (el.dataset.k !== "minuto") return;
+      const g = fijarGoles(p).goles.find(x => x.id === st.g), n = entero(el.value);
+      if (g) { g.minuto = n !== null && n >= 0 ? n : null; guardarPronto(); }
+    },
+    alCerrar: () => refrescarOverlays(),   // por si el minuto ha cambiado el orden
+  });
+}
+
+/* ----- Arrastrar para ordenar: la fila sigue al dedo y son las demás las que se apartan (la que se arrastra no sale de la
+   página, o el móvil soltaría el dedo). Los marcadores se van recalculando. ----- */
+let arrastreGol = null;
+function marcadoresGoles(lista) {
+  let l = 0, v = 0;
+  [...lista.children].forEach(f => { if (f.dataset.lado === "l") l++; else if (f.dataset.lado === "v") v++; $(".ge__marc", f).textContent = `${l}-${v}`; });
+}
+function seguirArrastreGol() {
+  const a = arrastreGol;
+  if (!a) return;
+  if (!a.fila.isConnected) { arrastreGol = null; return; }
+  // Cerca del borde de arriba o de abajo, la pantalla se desplaza sola
+  const c = a.cuerpo.getBoundingClientRect(), zona = 72;
+  const v = a.y < c.top + zona ? (a.y - c.top - zona) / 6 : a.y > c.bottom - zona ? (a.y - c.bottom + zona) / 6 : 0;
+  if (v && a.movido) a.cuerpo.scrollTop += Math.max(-14, Math.min(14, v));
+  const colocar = () => {
+    const base = a.fila.offsetTop, min = -base, max = a.lista.scrollHeight - base - a.fila.offsetHeight;
+    a.dy = Math.max(min, Math.min(max, a.y + a.cuerpo.scrollTop - a.agarre - base));
+  };
+  colocar();
+  for (let k = a.lista.children.length; k > 0; k--) {
+    const arriba = a.fila.offsetTop + a.dy, ant = a.fila.previousElementSibling, sig = a.fila.nextElementSibling;
+    if (sig && arriba + a.fila.offsetHeight > sig.offsetTop + sig.offsetHeight / 2) a.lista.insertBefore(sig, a.fila);
+    else if (ant && arriba < ant.offsetTop + ant.offsetHeight / 2) a.lista.insertBefore(ant, a.fila.nextElementSibling);
+    else break;
+    marcadoresGoles(a.lista); colocar();
+  }
+  a.fila.style.transform = `translateY(${a.dy}px)`;
+  a.raf = requestAnimationFrame(seguirArrastreGol);
+}
+function soltarArrastreGol(cancelado) {
+  const a = arrastreGol;
+  if (!a) return;
+  arrastreGol = null; cancelAnimationFrame(a.raf);
+  const filas = [...a.lista.children].map(f => f.dataset.fila), p = partidoPorId(a.lista.dataset.p);
+  if (cancelado || !p || filas.join() === a.antes) refrescarOverlays();
+  else guardarOrdenGoles(p, filas);
+}
+document.addEventListener("pointerdown", ev => {
+  const asa = ev.target.closest && ev.target.closest(".ge__asa");
+  if (!asa || arrastreGol || ev.button > 0) return;
+  const fila = asa.closest(".ge"), lista = fila.parentElement, cuerpo = asa.closest(".ov__body");
+  if (!cuerpo) return;
+  try { asa.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura, se sigue igual con los eventos de la página */ }
+  arrastreGol = { id: ev.pointerId, fila, lista, cuerpo, y: ev.clientY, dy: 0, agarre: ev.clientY + cuerpo.scrollTop - fila.offsetTop, movido: false,
+    antes: [...lista.children].map(f => f.dataset.fila).join(), raf: 0 };
+  fila.classList.add("ge--mueve");
+  seguirArrastreGol();
+});
+document.addEventListener("pointermove", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) { arrastreGol.y = ev.clientY; arrastreGol.movido = true; } });
+document.addEventListener("pointerup", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) { seguirArrastreGol(); soltarArrastreGol(false); } });
+document.addEventListener("pointercancel", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) soltarArrastreGol(true); });
+document.addEventListener("keydown", ev => {
+  const asa = ev.target.closest && ev.target.closest(".ge__asa"), paso = ev.key === "ArrowUp" ? -1 : ev.key === "ArrowDown" ? 1 : 0;
+  if (!asa || !paso) return;
+  ev.preventDefault();
+  const { p, g } = asa.dataset;
+  moverFilaGol(partidoPorId(p), g, paso);
+  const nueva = [...document.querySelectorAll(".ge__asa")].find(x => x.dataset.g === g && x.dataset.p === p);
+  if (nueva) nueva.focus();
+});
 
 /* =====================================================================
    9b. PARTIDO DE GAYOLAS: DETALLE, CONVOCATORIA Y FICHA DE JUGADOR
@@ -17788,7 +18030,11 @@ function abrirDetalleGay(id) {
     contenido: () => (st.modo === "editar" && modoEdicion ? detalleEditar(p) : detalleVer(p)),
     acciones: {
       "det-editar": () => { st.modo = "editar"; o.pintar(); o.cuerpo.scrollTop = 0; },
-      "det-listo": () => { st.modo = "ver"; guardar(true); o.pintar(); o.cuerpo.scrollTop = 0; },
+      "det-listo": () => {
+        // Con goles ya apuntados, los que ha añadido o quitado un resultado nuevo también se guardan
+        const d = detalle(p.id), ids = goles => goles.map(g => g.id).sort().join();
+        if (d.goles.length && ids(golesDeEdicion(p, d)) !== ids(d.goles)) { fijarGoles(p); trasEditar(); }
+        st.modo = "ver"; guardar(true); o.pintar(); o.cuerpo.scrollTop = 0; },
     },
   });
 }
@@ -17801,7 +18047,7 @@ function detalleVer(p) {
     goles = lineaGoles(p, d);
     if (s.tipo === "jugado" && (reg.local !== p.golesLocal || reg.visitante !== p.golesVisitante))
       goles += `<div class="aviso">${ic("warn")}<span>Los goles apuntados (${reg.local}-${reg.visitante}) no cuadran con el resultado (${p.golesLocal}-${p.golesVisitante}).</span></div>`;
-  } else if (s.tipo === "jugado" && p.golesLocal + p.golesVisitante > 0 && modoEdicion) goles = `<p class="nota">Aún no se han apuntado los goles. Pulsa «Editar» para añadirlos.</p>`;
+  } else if (s.tipo === "jugado" && p.golesLocal + p.golesVisitante > 0 && modoEdicion) goles = `<p class="nota">Aún no se han apuntado los goles. Pulsa «Editar»: ya salen puestos, solo falta decir quién marcó.</p>`;
   const jugaron = (d.participantes || []).map(jugadorPorId).filter(Boolean);
   const canas = (d.canas || []).filter(jugadorPorId).map(nombreJug);
   const expulsados = (d.expulsiones || []).filter(jugadorPorId).map(nombreJug);
@@ -17872,57 +18118,6 @@ function detalleEditar(p) {
   return `${metaPartido(p)}<div class="aviso aviso--info">${ic("edit")}<span>Editando: los cambios se guardan solos. Pulsa «Listo» para volver al detalle.</span></div>
     ${listo}${resultado}${s.tipo === "inc" ? "" : seccionGolesEd(p, d)}${arbitro}${canas}${s.tipo === "inc" ? "" : (esPasado(s) ? premios : "") + expulsiones + part}${cronica}${listo}`;
 }
-function opcionesGoleador(g, gay) {
-  const jug = datos.jugadores.filter(j => j.activo || j.id === g.goleador || "pp:" + j.id === g.goleador);
-  const op = (v, t) => `<option value="${v}" ${g.goleador === v ? "selected" : ""}>${esc(t)}</option>`;
-  if (gay) return op("desconocido", "Desconocido") + op("pp", "En propia (de un rival)") + `<optgroup label="Plantilla">${jug.map(j => op(j.id, j.nombre)).join("")}</optgroup>`;
-  return op("desconocido", "Jugador rival") + op("pp", "En propia (no sé quién)") + `<optgroup label="En propia puerta de…">${jug.map(j => op("pp:" + j.id, j.nombre + " (en propia)")).join("")}</optgroup>`;
-}
-function opcionesAsistente(g) {
-  const jug = datos.jugadores.filter(j => j.activo || j.id === g.asistente);
-  const op = (v, t) => `<option value="${v}" ${g.asistente === v ? "selected" : ""}>${esc(t)}</option>`;
-  return op("desconocido", "Desconocido") + op("sin", "Sin asistencia") + `<optgroup label="Plantilla">${jug.map(j => op(j.id, j.nombre)).join("")}</optgroup>`;
-}
-function seccionGolesEd(p, d) {
-  d.goles = ordenarGoles(d.goles);
-  const local = p.local === EQUIPO_PROPIO, s = situacion(p);
-  let gl = 0, gv = 0, sep = false;
-  const separador = () => `<div class="sep-descanso">Descanso · ${gl}-${gv}</div>`;
-  const filas = [];
-  d.goles.forEach((g, i) => {
-    if (!sep && g.parte === 2 && d.goles.slice(0, i).every(x => x.parte === 1)) { filas.push(separador()); sep = true; }
-    if ((g.equipo === "gay") === local) gl++; else gv++;
-    const gay = g.equipo === "gay";
-    const at = `data-p="${p.id}" data-g="${g.id}"`;
-    filas.push(`<div class="gol ${gay ? "gol--gay" : ""}">
-      <div class="gol__fila"><span class="gol__num">${i + 1}.</span>
-        <div class="seg" role="group" aria-label="Equipo que marca">
-          <button class="${gay ? "on" : ""}" data-action="gol-equipo" ${at} data-v="gay" aria-pressed="${gay}">Gayolas</button>
-          <button class="${!gay ? "on" : ""}" data-action="gol-equipo" ${at} data-v="rival" aria-pressed="${!gay}">Rival</button></div>
-        <span class="gol__marcador" title="Marcador tras el gol">${gl}-${gv}</span>
-        <button class="icon-btn tap" data-action="gol-borrar" ${at} aria-label="Borrar gol ${i + 1}">${ic("trash")}</button></div>
-      <div class="gol__fila">
-        <span class="gol__num">Parte</span><div class="seg" role="group" aria-label="Parte">
-          <button class="${g.parte === 1 ? "on" : ""}" data-action="gol-parte" ${at} data-v="1" aria-pressed="${g.parte === 1}" aria-label="Primera parte">1.ª</button>
-          <button class="${g.parte === 2 ? "on" : ""}" data-action="gol-parte" ${at} data-v="2" aria-pressed="${g.parte === 2}" aria-label="Segunda parte">2.ª</button></div>
-        <label class="gol__min">${ic("clock", "ic--s")}<span class="sr-only">Minuto</span>
-          <input class="input" type="number" inputmode="numeric" min="0" max="60" placeholder="Min." data-input="gol-minuto" ${at} value="${g.minuto != null ? g.minuto : ""}"></label></div>
-      <div class="gol__sel">
-        <label class="campo">${gay ? "Goleador" : "Gol de"}<select class="select" data-change="gol-goleador" ${at}>${opcionesGoleador(g, gay)}</select></label>
-        ${gay ? `<label class="campo">Asistencia<select class="select" data-change="gol-asistente" ${at}>${opcionesAsistente(g)}</select></label>` : ""}</div>
-    </div>`);
-  });
-  if (!sep && d.goles.length && d.goles.every(g => g.parte === 1)) filas.push(separador());
-  const reg = golesRegistrados(p, d);
-  let aviso = "";
-  if (d.goles.length && s.tipo === "jugado" && (reg.local !== p.golesLocal || reg.visitante !== p.golesVisitante))
-    aviso = `<div class="aviso">${ic("warn")}<span>Los goles apuntados (${reg.local}-${reg.visitante}) no cuadran con el resultado final (${p.golesLocal}-${p.golesVisitante}). Se guarda igualmente.</span></div>`;
-  return `<section class="card sec"><h3 class="sec__title">${ic("ball")} Goles <small>(${d.goles.length})</small></h3>
-    ${aviso}<div class="goles">${filas.length ? filas.join("") : `<p class="nota">Sin goles apuntados.</p>`}</div>
-    <div class="botonera"><button class="btn btn--tonal tap" data-action="gol-nuevo" data-p="${p.id}" data-v="gay">${ic("plus")} Gol de Gayolas</button>
-      <button class="btn btn--outline tap" data-action="gol-nuevo" data-p="${p.id}" data-v="rival">${ic("plus")} Gol del rival</button></div></section>`;
-}
-
 /* ----- Convocatoria: dos columnas (convocados y bajas); se edita tras pulsar Editar ----- */
 function abrirConvocatoria(id, opc = {}) {
   const p = partidoPorId(id);
@@ -18175,12 +18370,11 @@ function abrirPartidosDeEquipo(id) {
    ===================================================================== */
 /** Tras editar datos de un partido de Gayolas: guarda y repinta lo abierto. */
 function trasEditar() { guardar(); refrescarOverlays(); render(); }
-const golDe = el => detalle(el.dataset.p).goles.find(g => g.id === el.dataset.g);
 
 /** Acciones que cambian datos o abren pantallas de edición: solo en modo edición. */
 const ACCIONES_EDICION = new Set(["jugador-nuevo", "jugador-editar", "det-editar", "conv-editar", "jor-editar", "liga-edicion", "editar",
   "equipos", "campos", "ajustes-puntos", "actualizar-web", "web-archivo", "importar", "importar-archivo", "importar-texto", "restablecer",
-  "exportar", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion"]);
+  "exportar", "publicar-github", "actualizar-jornada", "conv", "conv-motivo", "cana", "expulsion", "gol-abrir", "gol-nuevo", "gol-descanso", "gol-sin-descanso"]);
 
 const ACCIONES = {
   tab: el => {
@@ -18296,18 +18490,18 @@ const ACCIONES = {
   },
   editar: el => abrirEditar(el.dataset.id),
   "equipo-partidos": el => abrirFichaEquipo(el.dataset.e),
-  "gol-nuevo": el => {
-    const d = detalle(el.dataset.p), prev = d.goles[d.goles.length - 1];
+  "gol-abrir": el => abrirGol(el.dataset.p, el.dataset.g),
+  "gol-nuevo": el => {   // sin resultado todavía: se añaden a mano
+    const d = fijarGoles(partidoPorId(el.dataset.p)), prev = d.goles[d.goles.length - 1];
     d.goles.push({ id: nuevoId("g"), equipo: el.dataset.v, parte: prev ? prev.parte : null, minuto: null, goleador: "desconocido", asistente: "desconocido" });
     trasEditar();
   },
-  "gol-equipo": el => {
-    const g = golDe(el); if (!g || g.equipo === el.dataset.v) return;
-    g.equipo = el.dataset.v; g.goleador = "desconocido"; g.asistente = "desconocido";
-    trasEditar();
+  "gol-descanso": el => {
+    const p = partidoPorId(el.dataset.p), d = fijarGoles(p), mitad = Math.ceil(d.goles.length / 2);
+    d.goles = repartirDescanso(p, d.goles, d.descanso) || d.goles.map((g, i) => ({ ...g, parte: i < mitad ? 1 : 2 }));
+    trasEditar(); avisar("Arrastra el descanso a su sitio");
   },
-  "gol-parte": el => { const g = golDe(el); if (!g) return; const v = Number(el.dataset.v); g.parte = g.parte === v ? null : v; trasEditar(); },
-  "gol-borrar": el => { const d = detalle(el.dataset.p); d.goles = d.goles.filter(x => x.id !== el.dataset.g); trasEditar(); avisar("Gol borrado"); },
+  "gol-sin-descanso": el => { fijarGoles(partidoPorId(el.dataset.p)).goles.forEach(g => { g.parte = null; }); trasEditar(); },
   cana: el => {
     const d = detalle(el.dataset.p), id = el.dataset.j;
     d.canas = d.canas.includes(id) ? d.canas.filter(x => x !== id) : [...d.canas, id];
@@ -18373,15 +18567,12 @@ const CAMBIOS = {
     d.participantes = datos.jugadores.map(j => j.id).filter(id => set.has(id));
     trasEditar();
   },
-  "gol-goleador": el => { const g = golDe(el); if (g) { g.goleador = el.value; trasEditar(); } },
-  "gol-asistente": el => { const g = golDe(el); if (g) { g.asistente = el.value; trasEditar(); } },
 };
 /* Escritura (eventos input): se guarda sin repintar para no perder el foco */
 const ENTRADAS = {
   cronica: el => { detalle(el.dataset.p).cronica = el.value; guardarPronto(); },
   arbitro: el => { detalle(el.dataset.p).arbitro = el.value; guardarPronto(); },
   "conv-nota": el => { const c = detalle(el.dataset.p).convocatoria[el.dataset.j]; if (c) { c.nota = el.value; guardarPronto(); } },
-  "gol-minuto": el => { const g = golDe(el); if (g) { const n = entero(el.value); g.minuto = n !== null && n >= 0 ? n : null; guardarPronto(); } },
   descanso: el => {
     const d = detalle(el.dataset.p);
     d.descanso = d.descanso || { local: null, visitante: null };
@@ -18412,7 +18603,11 @@ document.addEventListener("change", ev => {
   const el = ev.target, o = overlayDe(el);
   if (o && o.alEntrada) { if (el.type === "radio" || el.type === "checkbox" || el.tagName === "SELECT") o.alEntrada(el, ev); return; }
   if (el.dataset.change && CAMBIOS[el.dataset.change]) CAMBIOS[el.dataset.change](el, ev);
-  else if (el.dataset.input === "gol-minuto") { guardar(); refrescarOverlays(); }
+  else if (el.dataset.input === "descanso") {
+    guardar();
+    // Al acabar de escribirlo, los goles se colocan en su parte (con un respiro: que no se pierda el toque que ha quitado el foco)
+    setTimeout(() => { const a = document.activeElement; if (!(a && a.dataset && a.dataset.input)) descansoEscrito(partidoPorId(el.dataset.p)); }, 80);
+  }
   else if (el.dataset.input) guardar();
 });
 document.addEventListener("keydown", ev => {

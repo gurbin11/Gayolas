@@ -203,6 +203,10 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
   botón «Partidos» lleva a la liga filtrada (`abrirPartidosDeEquipo`, `06b_eventos.js`).
 - Detalle de un partido jugado de Gayolas: marcador con escudos, etiqueta V/E/D y descanso (`marcadorGrande`,
   `06b_eventos.js`) y los goles en una lista por partes (`lineaGoles`, `05b_vistas.js`).
+- Goles al editar un partido de Gayolas (`06j_goles.js`): salen solos del resultado (`golesDeEdicion`: los apuntados y, vacíos,
+  los que falten; de los que sobren solo quita los vacíos) y no se guardan hasta que se toca algo (`fijarGoles`), porque las
+  actualizaciones automáticas no tocan `detalleGayolas`. Una fila por gol, que se ordena arrastrando el asa (`.ge__asa`; también con
+  flechas del teclado o en la hoja del gol, `abrirGol`). El descanso es otra fila: lo de encima es de la 1ª parte.
 - Convocatoria con texto para WhatsApp, evento de calendario (.ics) y «cómo llegar» (Google Maps,
   `DIRECCION_CAMPO`).
 - **Ajustes** (`abrirAjustes`, `06a_dialogos.js`). Para todos: Avisos, Manual y Modo edición. En modo edición, por apartados:
@@ -232,7 +236,8 @@ partido jugado de Gayolas (marcador y lista de goles). Avisos: `t43.py` el buzó
 peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la Federación sacados del acta (sin red).
 `t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP.
 `t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. `t49.py`: Ajustes por
-apartados, cambios sin publicar, importar una copia y descartar cambios. Las demás (y `t38.py`) esperan:
+apartados, cambios sin publicar, importar una copia y descartar cambios. `t50.py`: goles al editar (salen del resultado,
+goleador y asistencia, arrastrar con el dedo, descanso y cambios de resultado). Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;
