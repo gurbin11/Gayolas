@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Hl+QuBYZrWJn3aA7ayk1UPJIN3XQaKz7fBWrAqvJMEs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-adr+u4gA3Jn3kH1hEAUXLvWTSRitm7jnrm7TpESsJ0c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -1126,6 +1126,9 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .liga-jor__cab h3 small { font-size: 14px; font-weight: 600; color: var(--grey-ink); white-space: nowrap; }
 .liga-jor__lista > * + * { margin-top: 6px; }
 .jor-lista > * + * { margin-top: 6px; }
+.jor-flechas { flex: none; display: flex; margin-right: -4px; }
+.jor-flechas .icon-btn { padding: 5px; border-radius: 50%; color: var(--color-brand); background: var(--color-brand-tint) content-box; }   /* se ven de 38 px y se tocan en 48 */
+.jor-flechas .icon-btn:disabled { color: #98a2b3; background: none; }
 .ov-cab > .ov-sub { flex-wrap: nowrap; }
 .ov-cab > .ov-sub > .ic { flex: none; }
 /* Jornada de la Federación: sus 8 partidos se reparten el alto de la pantalla (si no cabe, por ejemplo con la letra muy grande, hay scroll) */
@@ -14146,7 +14149,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-24T12:21Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-24T12:42Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -16254,8 +16257,12 @@ function abrirJornada(num, opc = {}) {
   const C = () => (grupo ? calcsGrupos[grupo] : calc);
   if (!C() || !C().jornadas.get(num)) return;
   const st = { editar: !!opc.editar && modoEdicion };
+  // Flechas de arriba: a la jornada anterior o a la siguiente en la misma pantalla (atrás la cierra de una vez, sin repasarlas)
+  const vecina = paso => { const l = [...C().jornadas.keys()].sort((a, b) => a - b); return l[l.indexOf(num) + paso]; };
+  const flecha = (paso, icono) => `<button class="icon-btn tap" data-action="jor-ir" data-v="${paso}">${ic(icono)}</button>`;
   const o = abrirOverlay({
     tipo: "full", titulo: `Jornada ${num}`, refrescable: true,
+    cabDer: `<span class="jor-flechas">${flecha(-1, "chev-l")}${flecha(1, "chev-r")}</span>`,
     contenido: () => {
       const j = C().jornadas.get(num);
       if (!j) return vacio("Esta jornada ya no existe", "cal");
@@ -16268,11 +16275,23 @@ function abrirJornada(num, opc = {}) {
         ${desc ? `<p class="descansa">${ic("cafe", "ic--xs")} Descansa: <b>${btnEq(desc)}</b></p>` : ""}`;
     },
     // Pabellón que no cabe entero en su línea: solo la localidad («Torrejón de Ardoz - P.M. Joaquín Blume» → «Torrejón de Ardoz»)
-    trasPintar: cuerpo => cuerpo.querySelectorAll(".jor-lista--ajustada .match__campo > span").forEach(x => {
-      if (x.scrollWidth > x.clientWidth && x.textContent.includes(" - ")) x.textContent = x.textContent.split(" - ")[0];
-      if (x.scrollWidth > x.clientWidth && x.clientWidth < 64) x.parentElement.hidden = true;   // solo cabrían unas letras (aplazados): está en el acta
-    }),
-    acciones: { "jor-editar": () => { st.editar = !st.editar; o.pintar(); } },
+    trasPintar: cuerpo => {
+      cuerpo.querySelectorAll(".jor-lista--ajustada .match__campo > span").forEach(x => {
+        if (x.scrollWidth > x.clientWidth && x.textContent.includes(" - ")) x.textContent = x.textContent.split(" - ")[0];
+        if (x.scrollWidth > x.clientWidth && x.clientWidth < 64) x.parentElement.hidden = true;   // solo cabrían unas letras (aplazados): está en el acta
+      });
+      const el = cuerpo.closest(".ov");
+      $(".ov__title", el).textContent = `Jornada ${num}`;
+      $$('[data-action="jor-ir"]', el).forEach(b => {
+        const n = vecina(Number(b.dataset.v));
+        b.disabled = !n;
+        b.setAttribute("aria-label", (b.dataset.v < 0 ? "Jornada anterior" : "Jornada siguiente") + (n ? `: la ${n}` : ": no hay"));
+      });
+    },
+    acciones: {
+      "jor-editar": () => { st.editar = !st.editar; o.pintar(); },
+      "jor-ir": el => { const n = vecina(Number(el.dataset.v)); if (n) { num = n; o.pintar(); o.cuerpo.scrollTop = 0; } },
+    },
   });
 }
 
@@ -17673,7 +17692,7 @@ const MANUAL = [
       <li>Debajo de la tabla se explican los desempates y, si los hay, los equipos eliminados por incomparecencias.</li></ul>`],
   ["Partidos", `
     <p>Partidos se abre siempre en el Calendario y tiene tres pestañas: Calendario, Liga y Vista cruzada.</p>
-    <p><b>Calendario.</b> Un recuadro por cada domingo de la temporada, coloreado con el resultado de Gayolas y con el campo del partido. Desc. indica que ese domingo no hay jornada. Los aplazados aparecen en su nueva fecha. Al tocar un recuadro se abre esa jornada con todos sus partidos.</p>
+    <p><b>Calendario.</b> Un recuadro por cada domingo de la temporada, coloreado con el resultado de Gayolas y con el campo del partido. Desc. indica que ese domingo no hay jornada. Los aplazados aparecen en su nueva fecha. Al tocar un recuadro se abre esa jornada con todos sus partidos; con las flechas de arriba a la derecha se pasa a la anterior o a la siguiente.</p>
     <p><b>Liga.</b> Todos los partidos, jornada a jornada; se abre en la próxima jornada. Arriba están los filtros:</p>
     <ul><li>Escudo de Gayolas: solo los partidos de Gayolas, en dos pantallas sin scroll, primera y segunda vuelta. Se pasa de una a otra con los botones 1ª vuelta y 2ª vuelta o deslizando el dedo de lado, y se abre en la vuelta del próximo partido, que va resaltado. Cada fila lleva la jornada, la fecha, si es en casa o fuera, el rival, el campo y el resultado (primero los goles de Gayolas, en verde, amarillo o rojo) o la hora; los partidos por jugar avisan de las bajas. Al tocar una fila se abre la convocatoria o el detalle.</li>
       <li>Equipos: los partidos de uno o varios equipos. Con un solo equipo se ven igual que los de Gayolas, por vueltas y con su resumen de victorias, empates y derrotas.</li>

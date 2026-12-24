@@ -229,6 +229,8 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
 - Al juntar datos nuevos con los del móvil no se avisa de nada (lo pidió Eduardo).
 - Punto rojo en la rueda (`pintarPendientes`, `05a_estado.js`): hay `almacen.cambios` y este móvil puede publicarlos (modo edición o
   contraseña recordada). Fuera del modo edición, Ajustes lleva entonces «Publicar en GitHub» arriba (`publicar-pendiente`).
+- Pantalla de jornada (`abrirJornada`): flechas arriba a la derecha para ir a la anterior o a la siguiente (`jor-ir`) en la misma
+  pantalla, en todas las ligas y grupos; conserva el modo edición y atrás la cierra de una vez.
 - Jornada de la Federación (`abrirJornada`, `.jor-lista--ajustada`): los 8 partidos caben sin scroll (lo pidió Eduardo). Cada uno va en
   dos líneas fijas (`opc.ajustada` de `filaPartido`: nombres cortos; si el pabellón no cabe, solo la localidad).
 
@@ -244,7 +246,8 @@ peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la 
 `t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. `t49.py`: Ajustes por
 apartados, cambios sin publicar, importar una copia y descartar cambios. `t50.py`: goles al editar (salen del resultado,
 goleador y asistencia, arrastrar con el dedo, descanso y cambios de resultado). `t51.py`: punto de la rueda y las jornadas de la
-Federación sin scroll en tres tamaños de móvil. `t52.py`: Jugadores en la ficha de los equipos de la Federación. Las demás (y `t38.py`) esperan:
+Federación sin scroll en tres tamaños de móvil. `t52.py`: Jugadores en la ficha de los equipos de la Federación.
+`t53.py`: flechas de la pantalla de jornada. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

@@ -66,7 +66,7 @@ const MANUAL = [
       <li>Debajo de la tabla se explican los desempates y, si los hay, los equipos eliminados por incomparecencias.</li></ul>`],
   ["Partidos", `
     <p>Partidos se abre siempre en el Calendario y tiene tres pestañas: Calendario, Liga y Vista cruzada.</p>
-    <p><b>Calendario.</b> Un recuadro por cada domingo de la temporada, coloreado con el resultado de Gayolas y con el campo del partido. Desc. indica que ese domingo no hay jornada. Los aplazados aparecen en su nueva fecha. Al tocar un recuadro se abre esa jornada con todos sus partidos.</p>
+    <p><b>Calendario.</b> Un recuadro por cada domingo de la temporada, coloreado con el resultado de Gayolas y con el campo del partido. Desc. indica que ese domingo no hay jornada. Los aplazados aparecen en su nueva fecha. Al tocar un recuadro se abre esa jornada con todos sus partidos; con las flechas de arriba a la derecha se pasa a la anterior o a la siguiente.</p>
     <p><b>Liga.</b> Todos los partidos, jornada a jornada; se abre en la próxima jornada. Arriba están los filtros:</p>
     <ul><li>Escudo de Gayolas: solo los partidos de Gayolas, en dos pantallas sin scroll, primera y segunda vuelta. Se pasa de una a otra con los botones 1ª vuelta y 2ª vuelta o deslizando el dedo de lado, y se abre en la vuelta del próximo partido, que va resaltado. Cada fila lleva la jornada, la fecha, si es en casa o fuera, el rival, el campo y el resultado (primero los goles de Gayolas, en verde, amarillo o rojo) o la hora; los partidos por jugar avisan de las bajas. Al tocar una fila se abre la convocatoria o el detalle.</li>
       <li>Equipos: los partidos de uno o varios equipos. Con un solo equipo se ven igual que los de Gayolas, por vueltas y con su resumen de victorias, empates y derrotas.</li>

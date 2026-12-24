@@ -8,8 +8,12 @@ function abrirJornada(num, opc = {}) {
   const C = () => (grupo ? calcsGrupos[grupo] : calc);
   if (!C() || !C().jornadas.get(num)) return;
   const st = { editar: !!opc.editar && modoEdicion };
+  // Flechas de arriba: a la jornada anterior o a la siguiente en la misma pantalla (atrás la cierra de una vez, sin repasarlas)
+  const vecina = paso => { const l = [...C().jornadas.keys()].sort((a, b) => a - b); return l[l.indexOf(num) + paso]; };
+  const flecha = (paso, icono) => `<button class="icon-btn tap" data-action="jor-ir" data-v="${paso}">${ic(icono)}</button>`;
   const o = abrirOverlay({
     tipo: "full", titulo: `Jornada ${num}`, refrescable: true,
+    cabDer: `<span class="jor-flechas">${flecha(-1, "chev-l")}${flecha(1, "chev-r")}</span>`,
     contenido: () => {
       const j = C().jornadas.get(num);
       if (!j) return vacio("Esta jornada ya no existe", "cal");
@@ -22,11 +26,23 @@ function abrirJornada(num, opc = {}) {
         ${desc ? `<p class="descansa">${ic("cafe", "ic--xs")} Descansa: <b>${btnEq(desc)}</b></p>` : ""}`;
     },
     // Pabellón que no cabe entero en su línea: solo la localidad («Torrejón de Ardoz - P.M. Joaquín Blume» → «Torrejón de Ardoz»)
-    trasPintar: cuerpo => cuerpo.querySelectorAll(".jor-lista--ajustada .match__campo > span").forEach(x => {
-      if (x.scrollWidth > x.clientWidth && x.textContent.includes(" - ")) x.textContent = x.textContent.split(" - ")[0];
-      if (x.scrollWidth > x.clientWidth && x.clientWidth < 64) x.parentElement.hidden = true;   // solo cabrían unas letras (aplazados): está en el acta
-    }),
-    acciones: { "jor-editar": () => { st.editar = !st.editar; o.pintar(); } },
+    trasPintar: cuerpo => {
+      cuerpo.querySelectorAll(".jor-lista--ajustada .match__campo > span").forEach(x => {
+        if (x.scrollWidth > x.clientWidth && x.textContent.includes(" - ")) x.textContent = x.textContent.split(" - ")[0];
+        if (x.scrollWidth > x.clientWidth && x.clientWidth < 64) x.parentElement.hidden = true;   // solo cabrían unas letras (aplazados): está en el acta
+      });
+      const el = cuerpo.closest(".ov");
+      $(".ov__title", el).textContent = `Jornada ${num}`;
+      $$('[data-action="jor-ir"]', el).forEach(b => {
+        const n = vecina(Number(b.dataset.v));
+        b.disabled = !n;
+        b.setAttribute("aria-label", (b.dataset.v < 0 ? "Jornada anterior" : "Jornada siguiente") + (n ? `: la ${n}` : ": no hay"));
+      });
+    },
+    acciones: {
+      "jor-editar": () => { st.editar = !st.editar; o.pintar(); },
+      "jor-ir": el => { const n = vecina(Number(el.dataset.v)); if (n) { num = n; o.pintar(); o.cuerpo.scrollTop = 0; } },
+    },
   });
 }
 
