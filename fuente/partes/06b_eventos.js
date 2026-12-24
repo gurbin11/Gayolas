@@ -40,6 +40,7 @@ function abrirDetalleGay(id) {
   const o = abrirOverlay({
     tipo: "full", titulo: `Jornada ${p.jornada} · ${esc(abrevEq(p.local))} – ${esc(abrevEq(p.visitante))}`, refrescable: true,
     contenido: () => (st.modo === "editar" && modoEdicion ? detalleEditar(p) : detalleVer(p)),
+    trasPintar: prepararAsas,
     acciones: {
       "det-editar": () => { st.modo = "editar"; o.pintar(); o.cuerpo.scrollTop = 0; },
       "det-listo": () => {

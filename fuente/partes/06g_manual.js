@@ -91,7 +91,7 @@ const MANUAL = [
     <p>En modo edición, Editar permite cambiar todo lo anterior, además del resultado, la fecha, el campo y el marcador al descanso. Quiénes jugaron se rellena al principio con los convocados.</p>
     <p><b>Apuntar los goles.</b> En Editar, los goles salen solos del resultado, uno por línea:</p>
     <ul><li>Al tocar un gol se elige quién marcó, quién dio la asistencia y, si se quiere, el minuto. Tocar otra vez un nombre lo quita. Siguiente pasa al siguiente gol de Gayolas.</li>
-      <li>Para cambiar el orden, se arrastra la línea por las dos rayas de la izquierda. El marcador se recalcula solo.</li>
+      <li>Para cambiar el orden, se mantienen pulsadas las dos rayas de la izquierda hasta que la línea se levanta y se arrastra. El marcador se recalcula solo. Si se desliza sin esperar, se mueve la pantalla.</li>
       <li>Poner el descanso añade una línea más, que también se arrastra: los goles de encima son de la 1ª parte y los de debajo, de la 2ª.</li>
       <li>Si el resultado cambia, se añaden los goles que falten; si sobra alguno con goleador, se avisa para quitarlo.</li></ul>`],
   ["Equipo", `

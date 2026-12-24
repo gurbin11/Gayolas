@@ -206,7 +206,8 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
 - Goles al editar un partido de Gayolas (`06j_goles.js`): salen solos del resultado (`golesDeEdicion`: los apuntados y, vacíos,
   los que falten; de los que sobren solo quita los vacíos) y no se guardan hasta que se toca algo (`fijarGoles`), porque las
   actualizaciones automáticas no tocan `detalleGayolas`. Una fila por gol, que se ordena arrastrando el asa (`.ge__asa`; también con
-  flechas del teclado o en la hoja del gol, `abrirGol`). El descanso es otra fila: lo de encima es de la 1ª parte.
+  flechas del teclado o en la hoja del gol, `abrirGol`). Con el dedo hay que mantenerla pulsada 300 ms: antes se cogía al tocarla y
+  Eduardo movía goles sin querer al deslizar la pantalla. El descanso es otra fila: lo de encima es de la 1ª parte.
 - Convocatoria con texto para WhatsApp, evento de calendario (.ics) y «cómo llegar» (Google Maps,
   `DIRECCION_CAMPO`).
 - **Ajustes** (`abrirAjustes`, `06a_dialogos.js`). Para todos: Avisos, Manual y Modo edición. En modo edición, por apartados:

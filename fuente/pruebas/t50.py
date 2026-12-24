@@ -19,7 +19,7 @@ with sync_playwright() as p:
     def dedo(t, x=None, y=None): cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [] if x is None else [{'x': x, 'y': y}]})
     def arrastrar(fila, destino_y, soltar='touchEnd'):
         c = pg.locator(f'.ge[data-fila="{fila}"] .ge__asa').bounding_box(); x, y = c['x'] + 20, c['y'] + c['height'] / 2
-        dedo('touchStart', x, y)
+        dedo('touchStart', x, y); W(380)   # hay que mantener pulsado
         for k in range(1, 11): dedo('touchMove', x, y + (destino_y - y) * k / 10); W(16)
         W(80); dedo(soltar); W(200)
     filas = lambda: pg.eval_on_selector_all('.ge', 'es => es.map(e => e.dataset.fila)')
@@ -64,6 +64,22 @@ with sync_playwright() as p:
     ok([x['id'] for x in goles()] == ['rival1', 'gay1', 'gay2', 'gay3'] and goles()[1]['goleador'] == 'p05', "El orden se guarda y cada gol conserva su goleador")
     arrastrar('gay1', pg.locator('.ge[data-fila="gay3"]').bounding_box()['y'] + 40, 'touchCancel')
     ok(filas() == ['rival1', 'gay1', 'gay2', 'gay3'] and pg.locator('.ge--mueve').count() == 0, "Si el móvil corta el gesto, se queda como estaba")
+
+    # --- deslizar la pantalla empezando en las rayas: no mueve ningún gol
+    antes, y0 = filas(), ev("document.querySelector('.ge-lista').closest('.ov__body').scrollTop")
+    c = pg.locator('.ge[data-fila="gay3"] .ge__asa').bounding_box(); x, y = c['x'] + 20, c['y'] + 26
+    dedo('touchStart', x, y); W(40)
+    for k in range(1, 16): dedo('touchMove', x, y - 10 * k); W(16)
+    W(400); cogido = pg.locator('.ge--mueve').count(); dedo('touchEnd'); W(300)
+    y1 = ev("document.querySelector('.ge-lista').closest('.ov__body').scrollTop")
+    ok(filas() == antes and cogido == 0 and y1 - y0 > 80, f"Deslizar desde las rayas mueve la pantalla ({y1 - y0:.0f} px) y no los goles")
+    ev("document.querySelector('.ge-lista').closest('.sec').scrollIntoView({block:'start'})"); W(100)
+    y0 = ev("document.querySelector('.ge-lista').closest('.ov__body').scrollTop")
+    c = pg.locator('.ge[data-fila="gay1"] .ge__asa').bounding_box(); dedo('touchStart', c['x'] + 20, c['y'] + 26); W(380)
+    ok(pg.locator('.ge--mueve').count() == 1, "Al mantener pulsado, la línea se levanta")
+    dedo('touchMove', c['x'] + 20, c['y'] + 36); W(50); dedo('touchMove', c['x'] + 20, c['y'] + 60); W(50); dedo('touchMove', c['x'] + 20, c['y'] + 26); W(50)
+    ok(ev("document.querySelector('.ge-lista').closest('.ov__body').scrollTop") == y0, "Con el gol cogido, la pantalla no se mueve"); dedo('touchEnd'); W(200)
+    ok(filas() == antes, "Dejarlo donde estaba no cambia nada")
 
     # --- descanso
     pg.tap('[data-action="gol-descanso"]'); W(200)

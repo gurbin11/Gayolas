@@ -71,7 +71,7 @@ function descansoEscrito(p) {
 /** Apartado «Goles» al editar el partido. */
 function seccionGolesEd(p, d) {
   const goles = golesDeEdicion(p, d), r = golesDelResultado(p), local = p.local === EQUIPO_PROPIO, rival = rivalDe(p), at = `data-p="${p.id}"`;
-  const asa = (id, txt) => `<button class="ge__asa" ${at} data-g="${id}" aria-label="Mover ${txt}: arrastrar o flechas arriba y abajo">${ic("mover")}</button>`;
+  const asa = (id, txt) => `<button class="ge__asa" ${at} data-g="${id}" aria-label="Mover ${txt}: mantener pulsado y arrastrar, o flechas arriba y abajo">${ic("mover")}</button>`;
   let gl = 0, gv = 0, n = 0;
   const filas = filasDeGoles(goles).map(id => {
     if (id === "descanso") return `<li class="ge ge--desc" data-fila="descanso">${asa(id, "el descanso")}<span class="ge__desc">Descanso <b class="ge__marc">${gl}-${gv}</b></span>
@@ -91,7 +91,7 @@ function seccionGolesEd(p, d) {
   if (!r) pie.push(nuevo("gay", "Gol de Gayolas", "btn--tonal"), nuevo("rival", "Gol del rival", "btn--outline"));
   return `<section class="card sec"><h3 class="sec__title">${ic("ball")} Goles <small>(${goles.length})</small></h3>
     ${sobran ? `<div class="aviso">${ic("warn")}<span>Hay más goles apuntados que en el resultado (${p.golesLocal}-${p.golesVisitante}). Toca el que sobre y pulsa «Quitar gol».</span></div>` : ""}
-    <p class="nota">${goles.length ? `${r ? "Salen solos del resultado. " : ""}Toca un gol para decir quién marcó y arrastra ${ic("mover", "ic--s")} para cambiar el orden.`
+    <p class="nota">${goles.length ? `${r ? "Salen solos del resultado. " : ""}Toca un gol para decir quién marcó. Para cambiar el orden, mantén pulsado ${ic("mover", "ic--s")} y arrastra.`
       : r ? "Partido sin goles." : "Al poner el resultado, los goles salen aquí solos."}</p>
     ${goles.length ? `<ol class="ge-lista" ${at}>${filas.join("")}</ol>` : ""}
     ${pie.length ? `<div class="botonera">${pie.join("")}</div>` : ""}</section>`;
@@ -196,20 +196,52 @@ function soltarArrastreGol(cancelado) {
   if (cancelado || !p || filas.join() === a.antes) refrescarOverlays();
   else guardarOrdenGoles(p, filas);
 }
-document.addEventListener("pointerdown", ev => {
-  const asa = ev.target.closest && ev.target.closest(".ge__asa");
-  if (!asa || arrastreGol || ev.button > 0) return;
-  const fila = asa.closest(".ge"), lista = fila.parentElement, cuerpo = asa.closest(".ov__body");
-  if (!cuerpo) return;
-  try { asa.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura, se sigue igual con los eventos de la página */ }
-  arrastreGol = { id: ev.pointerId, fila, lista, cuerpo, y: ev.clientY, dy: 0, agarre: ev.clientY + cuerpo.scrollTop - fila.offsetTop, movido: false,
+/* Con el dedo hay que mantener pulsada el asa un instante: si se desliza antes, es que se quiere mover la pantalla (y la mueve
+   el navegador). Con ratón se coge al momento. */
+const ESPERA_ASA = 300, MARGEN_ASA = 8;
+let esperaGol = null;
+function olvidarEsperaGol() { if (esperaGol) { clearTimeout(esperaGol.reloj); esperaGol = null; } }
+function cogerGol(asa, id, y) {
+  const fila = asa.closest(".ge"), cuerpo = asa.closest(".ov__body");
+  if (!fila || !cuerpo || !asa.isConnected) return;
+  const lista = fila.parentElement;
+  try { asa.setPointerCapture(id); } catch (e) { /* sin captura, se sigue igual con los eventos de la página */ }
+  arrastreGol = { id, fila, lista, cuerpo, y, dy: 0, agarre: y + cuerpo.scrollTop - fila.offsetTop, movido: false,
     antes: [...lista.children].map(f => f.dataset.fila).join(), raf: 0 };
   fila.classList.add("ge--mueve");
   seguirArrastreGol();
+}
+/** Con el gol ya cogido, el dedo mueve el gol y no la pantalla. Va en cada asa (no en la página) para no frenar el resto. */
+function prepararAsas(cuerpo) {
+  cuerpo.querySelectorAll(".ge__asa").forEach(asa => {
+    asa.addEventListener("touchmove", ev => { if (arrastreGol && ev.cancelable) ev.preventDefault(); }, { passive: false });
+    asa.addEventListener("contextmenu", ev => ev.preventDefault());
+  });
+}
+document.addEventListener("pointerdown", ev => {
+  const asa = ev.target.closest && ev.target.closest(".ge__asa");
+  olvidarEsperaGol();
+  if (!asa || arrastreGol || ev.button > 0) return;
+  if (ev.pointerType === "mouse") return cogerGol(asa, ev.pointerId, ev.clientY);
+  const e = esperaGol = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, reloj: 0 };
+  e.reloj = setTimeout(() => {
+    esperaGol = null;
+    cogerGol(asa, e.id, e.y);
+    if (arrastreGol && navigator.vibrate) navigator.vibrate(15);
+  }, ESPERA_ASA);
 });
-document.addEventListener("pointermove", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) { arrastreGol.y = ev.clientY; arrastreGol.movido = true; } });
-document.addEventListener("pointerup", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) { seguirArrastreGol(); soltarArrastreGol(false); } });
-document.addEventListener("pointercancel", ev => { if (arrastreGol && ev.pointerId === arrastreGol.id) soltarArrastreGol(true); });
+document.addEventListener("pointermove", ev => {
+  if (esperaGol && ev.pointerId === esperaGol.id && Math.hypot(ev.clientX - esperaGol.x, ev.clientY - esperaGol.y) > MARGEN_ASA) olvidarEsperaGol();
+  if (arrastreGol && ev.pointerId === arrastreGol.id) { arrastreGol.y = ev.clientY; arrastreGol.movido = true; }
+});
+document.addEventListener("pointerup", ev => {
+  if (esperaGol && ev.pointerId === esperaGol.id) { olvidarEsperaGol(); avisar("Mantén pulsadas las rayas y arrastra"); }
+  if (arrastreGol && ev.pointerId === arrastreGol.id) { seguirArrastreGol(); soltarArrastreGol(false); }
+});
+document.addEventListener("pointercancel", ev => {
+  if (esperaGol && ev.pointerId === esperaGol.id) olvidarEsperaGol();
+  if (arrastreGol && ev.pointerId === arrastreGol.id) soltarArrastreGol(true);
+});
 document.addEventListener("keydown", ev => {
   const asa = ev.target.closest && ev.target.closest(".ge__asa"), paso = ev.key === "ArrowUp" ? -1 : ev.key === "ArrowDown" ? 1 : 0;
   if (!asa || !paso) return;
