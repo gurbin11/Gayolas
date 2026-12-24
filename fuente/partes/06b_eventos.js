@@ -473,6 +473,8 @@ const ACCIONES = {
   ajustes: () => abrirAjustes(),
   exportar: () => abrirExportar(),
   "publicar-github": () => abrirPublicarGithub(),
+  // Desde Ajustes sin estar en modo edición (la contraseña está recordada): entra y abre la publicación
+  "publicar-pendiente": () => { if (!entrarConClaveRecordada()) return abrirModoEdicion(); render(); refrescarOverlays(); abrirPublicarGithub(); },
   importar: () => abrirImportar(),
   "importar-archivo": () => { const i = $("#input-importar"); i.value = ""; i.click(); },
   restablecer: () => restablecer(),

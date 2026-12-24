@@ -1126,6 +1126,23 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .liga-jor__cab h3 small { font-size: 14px; font-weight: 600; color: var(--grey-ink); white-space: nowrap; }
 .liga-jor__lista > * + * { margin-top: 6px; }
 .jor-lista > * + * { margin-top: 6px; }
+.ov-cab > .ov-sub { flex-wrap: nowrap; }
+.ov-cab > .ov-sub > .ic { flex: none; }
+/* Jornada de la Federación: sus 8 partidos se reparten el alto de la pantalla (si no cabe, por ejemplo con la letra muy grande, hay scroll) */
+.ov__body:has(> .jor-lista--ajustada) { display: flex; flex-direction: column; padding-top: 12px; padding-bottom: calc(12px + var(--sab)); }
+.ov__body:has(> .jor-lista--ajustada) > * { flex: none; }
+.ov__body > .jor-lista--ajustada { flex: 1 0 auto; display: grid; grid-auto-rows: minmax(min-content, 1fr); gap: 5px; margin-top: 8px; max-height: calc(var(--n) * 84px); }
+.jor-lista--ajustada > * + * { margin-top: 0; }
+.jor-lista--ajustada .match__body { display: flex; flex-direction: column; justify-content: center; padding: 4px 10px; }
+.jor-lista--ajustada .match--editable .match__body { padding-right: 34px; }
+.jor-lista--ajustada .match__team { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: calc(100% + 8px); margin: -6px -4px; padding: 6px 4px; }
+.jor-lista--ajustada .match__meta { flex-wrap: nowrap; }
+.jor-lista--ajustada .match__meta > * { flex: none; white-space: nowrap; }
+.jor-lista--ajustada .match__meta > .match__campo { flex: 0 1 auto; min-width: 0; }
+.jor-lista--ajustada .match__campo > .ic { flex: none; }
+.jor-lista--ajustada .match__meta > .match__campo[hidden] { display: none; }
+.jor-lista--ajustada .match__campo > span { overflow: hidden; text-overflow: ellipsis; }
+.jor-lista--ajustada .match__meta > .rc { margin-left: auto; width: 20px; height: 20px; min-height: 20px; }
 .liga-resumen { justify-content: space-between; }
 .liga-resumen__datos { display: inline-flex; align-items: center; gap: 6px; }
 
@@ -1142,6 +1159,9 @@ html.snap-liga { scroll-snap-type: y proximity; }
 .appbar { background: #1f2226; border-bottom-color: #1f2226; color: #fff; }
 .appbar .icon-btn { color: #fff; }
 .appbar .appbar__liga .ic { color: #c9d4e8; }
+/* Punto en la rueda: hay cambios de este móvil sin publicar en GitHub (::before: el ::after es la animación de toque, .tap) */
+.appbar .con-pendientes { position: relative; }
+.appbar .con-pendientes::before { content: ""; z-index: 1; position: absolute; top: 7px; right: 6px; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: #e5383b; border: 1.5px solid #fff; }
 html.liga-fed .appbar { background: #fff3bf; border-bottom-color: #ead98f; color: var(--color-text); }
 html.liga-fed .appbar .icon-btn { color: var(--color-text); }
 html.liga-fed .appbar .appbar__liga .ic { color: #7a5d00; }
@@ -1362,6 +1382,7 @@ html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background
 .ptable--jug td button.pj-nombre { gap: 5px; }
 .ptable--jug .dorsal { width: 25px; height: 25px; }
 .ptable--jug .dorsal b { font-size: 11.5px; margin-top: 4px; }
+@media (max-width: 379px) { .ptable--jug th, .ptable--jug td { padding-left: 2px; padding-right: 2px; } }   /* que quepa también con un «100%» */
 .jug-d { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .jug-d .dorsal { width: 28px; height: 28px; }
 .jug-d .dorsal b { font-size: 12px; margin-top: 4px; }

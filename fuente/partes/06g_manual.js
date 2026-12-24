@@ -23,7 +23,7 @@ const MANUAL = [
       <tr><td>Partidos</td><td>Calendario, todos los partidos de la liga y vista cruzada</td></tr>
       <tr><td>Equipo</td><td>Destacados y estadísticas de cada jugador</td></tr>
       <tr><td>Otros grupos</td><td>Los demás grupos de la Liga Municipal Chamartín</td></tr></tbody></table>
-    <p>Arriba están las dos ligas, Chamartín y Federación, una al lado de la otra: la que se ve va resaltada y con un toque en la otra se cambia. La Federación tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
+    <p>Arriba están las dos ligas, Chamartín y Federación, una al lado de la otra: la que se ve va resaltada y con un toque en la otra se cambia. La Federación tiene su propio Inicio, Clasificación, Partidos y Equipo. La rueda abre los Ajustes; en el móvil de quien edita, un punto rojo avisa de que hay cambios sin publicar en GitHub. La flecha ← vuelve atrás, igual que el botón atrás del móvil, que también cierra las ventanas abiertas.</p>`],
   ["Avisos en el móvil", `
     <p>La app puede avisarte con una notificación, aunque esté cerrada, cuando la web del Ayuntamiento o la de la Federación publican algo nuevo. Cada uno elige en su móvil qué avisos quiere, en <b>Ajustes › Avisos</b>.</p>
     <table><thead><tr><th>Aviso</th><th>Cuándo llega</th></tr></thead><tbody>
@@ -129,7 +129,7 @@ const MANUAL = [
       <tr><td>Olvidar la contraseña</td><td>Deja de recordarla en este móvil y quita el lápiz (sale solo si está recordada)</td></tr></tbody></table>
     <p><b>Ajustes en modo edición</b></p>
     <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody>
-      <tr><td>Publicar en GitHub</td><td>Sube los datos de este móvil a la web común. Sale resaltado cuando tienes cambios sin publicar</td></tr>
+      <tr><td>Publicar en GitHub</td><td>Sube los datos de este móvil a la web común. Sale resaltado cuando tienes cambios sin publicar, y la rueda de arriba lleva un punto rojo hasta que los subas</td></tr>
       <tr><td>Equipos</td><td>Nombre y abreviatura de cada equipo, por grupos</td></tr>
       <tr><td>Campos</td><td>Añadir o editar campos y su abreviatura</td></tr>
       <tr><td>Ajustes de puntos</td><td>Sanciones o puntos extra de un equipo</td></tr>

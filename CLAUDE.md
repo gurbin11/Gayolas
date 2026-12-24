@@ -226,6 +226,10 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
   entrar en él (lo pidió Eduardo). Sale cuando acaba el último partido de la jornada de esa liga y sigue hasta que
   llegan los resultados.
 - Al juntar datos nuevos con los del móvil no se avisa de nada (lo pidió Eduardo).
+- Punto rojo en la rueda (`pintarPendientes`, `05a_estado.js`): hay `almacen.cambios` y este móvil puede publicarlos (modo edición o
+  contraseña recordada). Fuera del modo edición, Ajustes lleva entonces «Publicar en GitHub» arriba (`publicar-pendiente`).
+- Jornada de la Federación (`abrirJornada`, `.jor-lista--ajustada`): los 8 partidos caben sin scroll (lo pidió Eduardo). Cada uno va en
+  dos líneas fijas (`opc.ajustada` de `filaPartido`: nombres cortos; si el pabellón no cabe, solo la localidad).
 
 ## 7. Pruebas
 `fuente/pruebas/t*.py` (Playwright para Python con Chrome en `/usr/bin/google-chrome`). `t38.py` y `t39.py` prueban el
@@ -238,7 +242,8 @@ peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la 
 `t47.py`: textos con código en todos los datos (no se cuelan en ninguna pantalla), «</script>» escapado y la CSP.
 `t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. `t49.py`: Ajustes por
 apartados, cambios sin publicar, importar una copia y descartar cambios. `t50.py`: goles al editar (salen del resultado,
-goleador y asistencia, arrastrar con el dedo, descanso y cambios de resultado). Las demás (y `t38.py`) esperan:
+goleador y asistencia, arrastrar con el dedo, descanso y cambios de resultado). `t51.py`: punto de la rueda y las jornadas de la
+Federación sin scroll en tres tamaños de móvil. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

@@ -15,12 +15,17 @@ function abrirJornada(num, opc = {}) {
       if (!j) return vacio("Esta jornada ya no existe", "cal");
       const g = grupo && grupoPorId(grupo);
       const txt = { jugada: "Jugada", proxima: "Próxima jornada", pendiente: "Pendiente" }[j.estado];
-      const desc = g && g.descansos[num];
-      return `<div class="ov-cab"><p class="ov-sub">${ic("cal", "ic--s")} ${g ? esc(g.nombre) + " · " : ""}${esc(fmtDia(j.fecha))} · ${txt}</p>${botonEdicion("jor-editar", st.editar)}</div>
+      const desc = g && g.descansos[num], ajustada = !!g && g.diaJornada != null;   // Federación: 8 partidos, que caben en la pantalla
+      return `<div class="ov-cab"><p class="ov-sub">${ic("cal", "ic--s")} ${g ? esc(g.nombre) + " · " : ""}${esc(fmtDia(j.fecha))} · ${g ? txt.replace(" jornada", "") : txt}</p>${botonEdicion("jor-editar", st.editar)}</div>
         ${st.editar ? avisoEdicion() : ""}` +
-        `<div class="jor-lista">${j.partidos.map(p => filaPartido(p, { compacto: true, conFecha: true, textoInc: true, editable: st.editar })).join("")}</div>
+        `<div class="jor-lista ${ajustada ? "jor-lista--ajustada" : ""}" style="--n:${j.partidos.length}">${j.partidos.map(p => filaPartido(p, { compacto: true, conFecha: true, textoInc: true, editable: st.editar, ajustada })).join("")}</div>
         ${desc ? `<p class="descansa">${ic("cafe", "ic--xs")} Descansa: <b>${btnEq(desc)}</b></p>` : ""}`;
     },
+    // Pabellón que no cabe entero en su línea: solo la localidad («Torrejón de Ardoz - P.M. Joaquín Blume» → «Torrejón de Ardoz»)
+    trasPintar: cuerpo => cuerpo.querySelectorAll(".jor-lista--ajustada .match__campo > span").forEach(x => {
+      if (x.scrollWidth > x.clientWidth && x.textContent.includes(" - ")) x.textContent = x.textContent.split(" - ")[0];
+      if (x.scrollWidth > x.clientWidth && x.clientWidth < 64) x.parentElement.hidden = true;   // solo cabrían unas letras (aplazados): está en el acta
+    }),
     acciones: { "jor-editar": () => { st.editar = !st.editar; o.pintar(); } },
   });
 }
@@ -148,7 +153,8 @@ function abrirAjustes() {
   const avisos = () => avisosEst.cfg ? op("avisos", "bell", "Avisos", esc(textoEstadoAvisos())) : "";
   const manual = () => op("manual", "info", "Manual de usuario", "Cómo funciona cada sección: convocatorias, estadísticas, otras ligas, modo edición…");
   const olvidar = () => claveRecordada() ? op("olvidar-clave", "close", "Olvidar la contraseña", "El lápiz dejará de entrar con un toque: habrá que volver a escribirla") : "";
-  const consulta = () => instalar() + avisos() + manual()
+  const pendiente = () => almacen.cambios && claveRecordada() ? op("publicar-pendiente", "upload", "Publicar en GitHub", "Tienes cambios sin publicar: súbelos para que los vean todos", "aj-pendiente") : "";
+  const consulta = () => pendiente() + instalar() + avisos() + manual()
     + (olvidar() || op("modo-edicion", "edit", "Modo edición", "Para cambiar resultados, partidos, convocatorias y ajustes (pide contraseña)"));
   const edicion = () => (almacen.cambios
       ? op("publicar-github", "upload", "Publicar en GitHub", "Tienes cambios sin publicar: súbelos para que los vean todos", "aj-pendiente")

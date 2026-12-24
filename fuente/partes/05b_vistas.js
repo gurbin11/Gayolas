@@ -62,6 +62,7 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 /** Tarjeta de partido de liga.
  *  opc.equipo: colorea según el resultado de ese equipo (V/E/D). opc.equipos: equipos filtrados (se subrayan).
  *  opc.editable: modo edición, al tocarla se edita el resultado.
+ *  opc.ajustada: siempre en dos líneas (nombres cortos y el pabellón, cortado si no cabe), para ver la jornada entera sin scroll.
  *  Fuera del modo edición solo el partido de Gayolas es pulsable (abre su detalle o la convocatoria). */
 function filaPartido(p, opc = {}) {
   const s = situacion(p);
@@ -76,7 +77,7 @@ function filaPartido(p, opc = {}) {
   const resEq = opc.equipo && (p.local === opc.equipo || p.visitante === opc.equipo) && tieneResultado(s) && !s.anulado ? resultadoPara(p, opc.equipo) : null;
   const chips = [];
   if (s.anulado) chips.push(`<span class="chip">Anulado</span>`);
-  if (s.tipo === "pendiente") chips.push(`<span class="chip chip--outline">Pendiente de resultado</span>`);
+  if (s.tipo === "pendiente") chips.push(`<span class="chip chip--outline">${opc.ajustada ? "Pendiente" : "Pendiente de resultado"}</span>`);
   if (resEq) chips.push(circulo(resEq));
   else if (gay && tieneResultado(s) && !s.anulado && !opc.equipo) chips.push(circulo(resultadoPara(p, dest)));
   // La hora no se repite: si el centro ya la muestra, abajo va solo la fecha (o nada, en Liga, donde la fecha está en la cabecera)
@@ -88,7 +89,7 @@ function filaPartido(p, opc = {}) {
   const otroDia = opc.compacto && !opc.conFecha && finde && fmtHora(p.fecha) && (p.fecha || "").slice(0, 10) !== jf;
   const fecha = p.fechaReprogramada
     ? `<span class="txt-alerta">${ic("clock", "ic--xs")} Aplazado al ${esc(fmtFecha(p.fechaReprogramada))}</span>`
-    : porConfirmar ? `<span>${ic("clock", "ic--xs")} Día y hora por confirmar</span>`
+    : porConfirmar ? `<span>${ic("clock", "ic--xs")} ${opc.ajustada ? "Por confirmar" : "Día y hora por confirmar"}</span>`
     : otroDia ? `<span class="match__dia">${ic("cal", "ic--xs")} ${esc(fmtDia(p.fecha))}</span>`
     : opc.compacto && !opc.conFecha ? (horaAbajo ? `<span>${ic("clock", "ic--xs")} ${esc(fmtHora(p.fecha))}</span>` : "")
     : `<span>${ic("cal", "ic--xs")} ${esc(fmtDia(p.fecha) + horaAbajo)}</span>`;
@@ -97,14 +98,15 @@ function filaPartido(p, opc = {}) {
   // Gayolas: su partido; Federación: su acta (goles, tarjetas, alineaciones)
   const accion = opc.editable ? "editar" : esGay(p) ? "partido" : finde ? "acta" : "";
   // Los nombres de los equipos llevan a sus partidos; el resto de la tarjeta abre el partido (o su edición)
-  const equipo = (id, cls) => opc.editable ? `<span class="match__team ${cls}">${esc(nombreEq(id))}</span>` : btnEq(id, `match__team ${cls}`);
+  const nombre = opc.ajustada ? nombreCorto : nombreEq, sinIncAparte = opc.ajustada && s.tipo === "inc";
+  const equipo = (id, cls) => opc.editable ? `<span class="match__team ${cls}">${esc(nombre(id))}</span>` : btnEq(id, `match__team ${cls}`, nombre(id));
   const contenido = `<span class="match__main">
         ${equipo(p.local, `match__team--local ${propio(p.local)}`)}
         ${centro}
         ${equipo(p.visitante, propio(p.visitante))}
       </span>
-      ${opc.textoInc && s.tipo === "inc" ? `<span class="match__inc" style="display:block">${esc(textoIncomparecencia(p))}</span>` : ""}
-      <span class="match__meta">${fecha}${finde && !p.campo ? "" : `<span>${ic("pin", "ic--xs")} ${esc(p.campo || "Sin campo")}</span>`}${chips.join("")}</span>`;
+      ${opc.textoInc && s.tipo === "inc" && !sinIncAparte ? `<span class="match__inc" style="display:block">${esc(textoIncomparecencia(p))}</span>` : ""}
+      <span class="match__meta">${fecha}${finde && !p.campo ? "" : `<span class="match__campo">${ic("pin", "ic--xs")} <span>${esc(sinIncAparte ? "No se presentó " + nombreCorto(p.noPresentado) : p.campo || "Sin campo")}</span></span>`}${chips.join("")}</span>`;
   const cuerpo = accion
     ? `<button class="match__abrir tap" data-action="${accion}" data-id="${p.id}" aria-label="${esc(etiqueta)}${resEq ? ", " + RES_TXT[resEq] + " de " + esc(nombreEq(opc.equipo)) : ""}${opc.editable ? ": editar el resultado" : accion === "acta" ? ": ver el acta" : ": abrir el partido"}"></button>
       <div class="match__body match__body--capa">${contenido}</div>`
@@ -295,6 +297,7 @@ function render() {
   const lapiz = $("#btn-edicion");
   lapiz.hidden = !(modoEdicion || claveRecordada());
   lapiz.setAttribute("aria-pressed", String(modoEdicion));
+  pintarPendientes();
   if (ui.ligaIrAJornada) { ui.ligaIrAJornada = false; irAJornadaLiga(); }
   prepararVueltas(v);
   actualizarBotonAtras();

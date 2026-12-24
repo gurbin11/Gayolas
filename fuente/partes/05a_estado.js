@@ -353,10 +353,17 @@ let calc = null;                // resultados derivados (clasificación, elimina
 let temporizadorGuardado = null;
 let avisoGuardadoMostrado = false;
 
+/** Punto en la rueda de Ajustes mientras este móvil tenga cambios sin publicar (solo para quien puede publicarlos). */
+function pintarPendientes() {
+  const b = $("#btn-ajustes"), hay = almacen.cambios && (modoEdicion || claveRecordada());
+  b.classList.toggle("con-pendientes", hay);
+  b.setAttribute("aria-label", "Ajustes y datos" + (hay ? ". Tienes cambios sin publicar" : ""));
+}
 /** Guarda en localStorage. Por defecto marca que hay cambios propios en este móvil. */
 function guardar(sinCambios) {
   clearTimeout(temporizadorGuardado); temporizadorGuardado = null;
   if (!sinCambios) almacen.cambios = true;
+  pintarPendientes();
   try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ base: almacen.base, cambios: almacen.cambios, baseWeb: almacen.baseWeb || null, datos })); return true; }
   catch (e) {
     if (!avisoGuardadoMostrado) { avisoGuardadoMostrado = true; avisar("No se han podido guardar los datos en este dispositivo"); }
@@ -365,6 +372,7 @@ function guardar(sinCambios) {
 }
 function guardarPronto(sinCambios) {
   if (!sinCambios) almacen.cambios = true;
+  pintarPendientes();
   clearTimeout(temporizadorGuardado);
   temporizadorGuardado = setTimeout(() => guardar(true), 400);
 }
