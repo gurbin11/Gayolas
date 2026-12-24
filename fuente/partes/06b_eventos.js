@@ -483,6 +483,14 @@ const ACCIONES = {
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
   acta: el => abrirActa(el.dataset.id),
   "orden-fed": el => { const c = el.dataset.col; if (ui.ordenFed === c) ui.ordenFedInv = !ui.ordenFedInv; else { ui.ordenFed = c; ui.ordenFedInv = false; } render(); },
+  "orden-ficha": el => {
+    const c = el.dataset.col, pag = el.closest(".vu-pag--jug");
+    if (ui.ordenFicha === c) ui.ordenFichaInv = !ui.ordenFichaInv; else { ui.ordenFicha = c; ui.ordenFichaInv = false; }
+    repintarJugadoresFicha();
+    const b = pag && pag.querySelector(`[data-col="${c}"]`);
+    if (b) b.focus({ preventScroll: true });
+  },
+  "reintentar-jugadores": () => { errorActasFicha = false; repintarJugadoresFicha(); cargarJugadoresFicha(); },
   "reintentar-actas": () => { estadoActasEquipo = ""; render(); },
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)

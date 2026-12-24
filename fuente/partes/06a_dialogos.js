@@ -31,20 +31,20 @@ function abrirJornada(num, opc = {}) {
 }
 
 /** Ficha de un equipo (al tocar su nombre en cualquier sitio): su puesto y sus números, y sus partidos en dos pantallas,
- *  primera y segunda vuelta, como en Partidos. Arriba, «Partidos» lleva a Partidos › Liga filtrada por él (con todos los filtros).
+ *  primera y segunda vuelta, como en Partidos; en la Federación, una tercera con sus jugadores. Arriba, «Partidos» lleva a Partidos › Liga filtrada por él (con todos los filtros).
  *  Si su ficha ya está abierta debajo, se vuelve a ella en vez de abrir otra. */
 function abrirFichaEquipo(id) {
   const d = ligaDeEquipo(id);
   if (!d) return;
   const i = overlays.findIndex(x => x.fichaDe === id);
   if (i >= 0) { if (i < overlays.length - 1) cerrarTodo(null, i + 1); return; }
-  const clave = nuevoId("ficha"), pref = nuevoId("fv");
+  const clave = nuevoId("ficha"), pref = nuevoId("fv"), fed = d.ctx === LIGA_FED;   // en la Federación, también sus jugadores (de las actas)
   const o = abrirOverlay({
     tipo: "full", titulo: esc(nombreEq(id)), refrescable: true,
     cabDer: `<button class="btn btn--tonal ficha__partidos tap" data-action="ficha-partidos" aria-label="Abrir en Partidos, con los filtros">${ic("filter", "ic--s")}<span>Partidos</span></button>`,
     contenido: () => {
       const L = (ligaDeEquipo(id) || d).L;
-      return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true });
+      return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true, jugadores: fed });
     },
     // Abajo, la casa: cierra todas las fichas y pantallas que se hayan ido encadenando y vuelve a Inicio
     pie: `<button class="ficha__casa tap" data-action="ir-inicio" aria-label="Cerrar todo e ir a Inicio">${ic("home")}<span>Inicio</span></button>`,
@@ -53,6 +53,8 @@ function abrirFichaEquipo(id) {
   });
   o.fichaDe = id;
   o.el.classList.add("ov--ficha");
+  $$(".vueltas", o.cuerpo).forEach(ajustarVueltas);   // otra vez: con ov--ficha hay más sitio que al pintarla
+  if (fed) cargarJugadoresFicha();
 }
 /** Cabecera de la ficha de un equipo: escudo (Gayolas y Chamberí), liga, puesto y números de la clasificación. */
 function resumenEquipo(L, id) {

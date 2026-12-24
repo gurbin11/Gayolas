@@ -649,12 +649,14 @@ function vistaVueltas(L, e, estado, cumpleEstado, ed, opc = {}) {
       ${filas.length ? `<div class="vu-lista" data-filas="${filas.length}">${filas.join("")}</div>`
         : vacio(estado === "jugados" ? "Aún no hay partidos jugados en esta vuelta" : estado === "pendientes" ? "No quedan partidos en esta vuelta" : "No hay partidos en esta vuelta", "list")}</section>`;
   };
-  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="${pref}-${v}">${v}ª vuelta</button>`;
+  // opc.jugadores: una tercera página con los jugadores del equipo (fichas de la Federación)
+  if (opc.jugadores && ui.vueltas[clave] === 3) n = 3;
+  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="${pref}-${v}">${v === 3 ? "Jugadores" : v + "ª vuelta"}</button>`;
   return `<div class="vueltas ${finde ? "vueltas--finde" : ""}" data-k="${esc(clave)}" data-n="${n}">
-    <div class="vueltas__cab"><div class="seg seg--vuelta" role="group" aria-label="Vuelta">${boton(1)}${boton(2)}</div>
+    <div class="vueltas__cab"><div class="seg seg--vuelta ${opc.jugadores ? "seg--tres" : ""}" role="group" aria-label="${opc.jugadores ? "Partidos por vueltas y jugadores" : "Vuelta"}">${boton(1)}${boton(2)}${opc.jugadores ? boton(3) : ""}</div>
       ${opc.sinResumen ? "" : `<span class="liga-resumen__datos" aria-label="${r.V} ${r.V === 1 ? "victoria" : "victorias"}, ${r.E} ${r.E === 1 ? "empate" : "empates"}, ${r.D} ${r.D === 1 ? "derrota" : "derrotas"}">${circulo("V")} ${r.V} ${circulo("E")} ${r.E} ${circulo("D")} ${r.D}</span>`}${opc.ficha ? "" : botonEdicion("liga-edicion", ed, true)}</div>
     ${ed ? avisoEdicion() : ""}
-    <div class="vueltas__pista">${pagina(1, 1, mitad)}${pagina(2, mitad + 1, total)}</div></div>`;
+    <div class="vueltas__pista">${pagina(1, 1, mitad)}${pagina(2, mitad + 1, total)}${opc.jugadores ? `<section class="vu-pag vu-pag--jug" id="${pref}-3" data-e="${esc(e)}" aria-label="Jugadores">${jugadoresFicha(e)}</section>` : ""}</div></div>`;
 }
 /** Tras pintar (la vista o una ficha de equipo): ajusta el alto de las filas para que cada vuelta quepa en la pantalla,
  *  deja a la vista la vuelta elegida y sigue el deslizamiento lateral. */
@@ -666,7 +668,10 @@ function prepararVueltas(raiz) {
     let t;
     pista.addEventListener("scroll", () => {
       clearTimeout(t);
-      t = setTimeout(() => marcarVuelta(cont, pista.scrollLeft > posVuelta(pista, 2) / 2 ? 2 : 1), 90);
+      t = setTimeout(() => {   // la página más cercana a donde se ha parado
+        const lejos = i => Math.abs(posVuelta(pista, i + 1) - pista.scrollLeft);
+        marcarVuelta(cont, [...pista.children].reduce((m, _, i) => (lejos(i) < lejos(m) ? i : m), 0) + 1);
+      }, 90);
     }, { passive: true });
   });
 }
@@ -694,6 +699,13 @@ function ajustarVueltas(cont) {
     libre = Math.min(tope, window.innerHeight - pie) - (pista.getBoundingClientRect().top + window.scrollY) - 6;
   }
   pista.style.setProperty("--fila", Math.max(24, Math.min(46, Math.floor(libre / filas))) + "px");
+  // Jugadores: todos a la vista si caben (filas de 22 px como mínimo: no se tocan); si no, la lista se desplaza por dentro
+  const jt = pista.querySelector(".jt-caja");
+  if (jt) {
+    const alto = Math.max(200, libre);
+    jt.style.maxHeight = alto + "px";
+    jt.style.setProperty("--fila-j", Math.max(22, Math.min(40, Math.floor((alto - 40) / (Number(jt.dataset.filas) || 1)))) + "px");
+  }
   pista.scrollLeft = posVuelta(pista, Number(cont.dataset.n));
 }
 /** Desplazamiento lateral en el que empieza una vuelta. */
@@ -701,7 +713,7 @@ const posVuelta = (pista, n) => { const v = pista.children[n - 1]; return v ? v.
 window.addEventListener("resize", () => $$(".vueltas").forEach(ajustarVueltas));
 /** Marca la vuelta que se ve (botones de arriba) y la recuerda (en la vista, mientras no cambien el equipo o el filtro). */
 function marcarVuelta(cont, n) {
-  if (!cont || !(n === 1 || n === 2)) return;
+  if (!cont || !(n >= 1 && n <= cont.querySelector(".vueltas__pista").children.length)) return;
   cont.dataset.n = n;
   ui.vueltas[cont.dataset.k] = n;
   $$(".seg--vuelta > button", cont).forEach(b => { const on = Number(b.dataset.v) === n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });

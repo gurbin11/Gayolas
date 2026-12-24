@@ -390,6 +390,8 @@ const ui = {
   grupoJug: "partidos",                // partidos | indiv (actuación individual): columnas de la tabla de jugadores
   ordenFed: "pj",                      // Federación › Equipo: columna por la que se ordena (pj | pg | pp | goles | tit | exp | ama | nombre)
   ordenFedInv: false,
+  ordenFicha: "goles",                 // Jugadores en la ficha de un equipo de la Federación (nombre | pj | tit | goles | ama | exp)
+  ordenFichaInv: false,
   grupo: "",                           // Otras ligas: id del grupo que se ve ("" = la Federación)
   subGrupo: "clasificacion",           // clasificacion | calendario | partidos | cruzada
   ctx: "mun",                          // liga que se ve: mun (Liga Municipal Chamartín, Gayolas) | fed (Federación, FS Chamberí)

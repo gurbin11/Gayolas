@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-N0dmF8hImtifGZ8qt7goRoAnG/q/Jp+2Um+2LKYork8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Hl+QuBYZrWJn3aA7ayk1UPJIN3XQaKz7fBWrAqvJMEs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://gayolas-avisos.egurbindo92.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2226">
 <meta name="color-scheme" content="light">
@@ -1415,6 +1415,24 @@ html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background
 .vu-pag { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .vu-pag + .vu-pag { margin-left: 12px; }
 .vu-pag .vacio { padding: 24px 16px; }
+.seg--vuelta.seg--tres { width: 100%; }
+.seg--vuelta.seg--tres > button { flex: 1; padding: 4px 6px; }
+/* Jugadores de un equipo de la Federación, en su ficha: una línea por jugador */
+.jt-caja { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden auto; overscroll-behavior-y: contain; background: var(--color-bg); outline: 0; }
+.jt { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.jt th, .jt td { padding: 0; width: 31px; text-align: center; }
+.jt td { height: var(--fila-j, 28px); border-top: 1px solid var(--color-border); }
+.jt thead th { position: sticky; top: 0; z-index: 1; height: 38px; background: var(--color-surface); }
+.jt thead button { position: relative; display: grid; place-items: center; width: 100%; height: 38px; padding: 0; border: 0; background: none; color: var(--grey-ink); font: inherit; font-weight: 800; cursor: pointer; }
+.jt thead .ic { width: 18px; height: 18px; }
+.jt thead .tarj { width: 10px; height: 14px; }
+.jt thead .jt__n button { place-items: center start; }
+.jt thead .jt__n .flecha-orden { left: 4px; transform: none; }
+.jt .jt__d { width: 32px; color: var(--grey-ink); }
+.jt .jt__n { width: auto; padding: 0 4px 0 2px; text-align: left; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jt .jt__cero, .jt .jt__sinjugar td { color: #667085; }
+.jt .col-orden, .jt thead th.col-orden { background: var(--color-brand-tint); }
+.jt .col-orden, .jt .col-orden button { color: var(--color-brand); font-weight: 800; }
 .vu-lista { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: var(--color-bg); }
 .vfila {
   display: grid; grid-template-columns: 28px 50px 16px minmax(0, 1fr) 38px 48px; align-items: center; column-gap: 5px;
@@ -1477,7 +1495,7 @@ html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background
 /* Ficha de un equipo (al tocar su nombre): cabecera con sus números y sus partidos por vueltas */
 .ov--ficha .ov__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2; }
 .ficha__partidos { flex: none; min-height: 40px; padding: 6px 14px; gap: 6px; font-size: 15px; }
-.ov--ficha .ov__body { padding-top: 12px; }
+.ov--ficha .ov__body { padding-top: 12px; padding-bottom: 8px; }
 .ficha__cab { display: flex; align-items: center; gap: 12px; }
 .ficha__esc { flex: none; width: 44px; height: 48px; }
 .ficha__info { flex: 1; min-width: 0; }
@@ -14128,7 +14146,7 @@ const ULTIMA_JORNADA_PRIMERA_VUELTA = 9;     // Primera vuelta = J1–J9; segund
 const INCOMPARECENCIAS_PARA_ELIMINAR = 2;
 const PUNTOS = { victoria: 3, empate: 1, derrota: 0, penalizacionIncomparecencia: -2 };
 const CLAVE_STORAGE = "ligaChamartin.gayolas.v1";  // clave versionada de localStorage
-const VERSION_APP = "2026-12-24T11:49Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
+const VERSION_APP = "2026-12-24T12:21Z";   // fecha de esta versión de la app (la pone el montaje); sirve para no publicar encima de una más nueva
 const ZONA_HORARIA = "Europe/Madrid";
 // Equivalencia aplicada al extraer el calendario (los datos ya guardan el nombre corto):
 const EQUIVALENCIA_CAMPOS = {
@@ -14877,6 +14895,8 @@ const ui = {
   grupoJug: "partidos",                // partidos | indiv (actuación individual): columnas de la tabla de jugadores
   ordenFed: "pj",                      // Federación › Equipo: columna por la que se ordena (pj | pg | pp | goles | tit | exp | ama | nombre)
   ordenFedInv: false,
+  ordenFicha: "goles",                 // Jugadores en la ficha de un equipo de la Federación (nombre | pj | tit | goles | ama | exp)
+  ordenFichaInv: false,
   grupo: "",                           // Otras ligas: id del grupo que se ve ("" = la Federación)
   subGrupo: "clasificacion",           // clasificacion | calendario | partidos | cruzada
   ctx: "mun",                          // liga que se ve: mun (Liga Municipal Chamartín, Gayolas) | fed (Federación, FS Chamberí)
@@ -15870,12 +15890,14 @@ function vistaVueltas(L, e, estado, cumpleEstado, ed, opc = {}) {
       ${filas.length ? `<div class="vu-lista" data-filas="${filas.length}">${filas.join("")}</div>`
         : vacio(estado === "jugados" ? "Aún no hay partidos jugados en esta vuelta" : estado === "pendientes" ? "No quedan partidos en esta vuelta" : "No hay partidos en esta vuelta", "list")}</section>`;
   };
-  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="${pref}-${v}">${v}ª vuelta</button>`;
+  // opc.jugadores: una tercera página con los jugadores del equipo (fichas de la Federación)
+  if (opc.jugadores && ui.vueltas[clave] === 3) n = 3;
+  const boton = v => `<button class="${v === n ? "on" : ""}" data-action="vuelta" data-v="${v}" aria-pressed="${v === n}" aria-controls="${pref}-${v}">${v === 3 ? "Jugadores" : v + "ª vuelta"}</button>`;
   return `<div class="vueltas ${finde ? "vueltas--finde" : ""}" data-k="${esc(clave)}" data-n="${n}">
-    <div class="vueltas__cab"><div class="seg seg--vuelta" role="group" aria-label="Vuelta">${boton(1)}${boton(2)}</div>
+    <div class="vueltas__cab"><div class="seg seg--vuelta ${opc.jugadores ? "seg--tres" : ""}" role="group" aria-label="${opc.jugadores ? "Partidos por vueltas y jugadores" : "Vuelta"}">${boton(1)}${boton(2)}${opc.jugadores ? boton(3) : ""}</div>
       ${opc.sinResumen ? "" : `<span class="liga-resumen__datos" aria-label="${r.V} ${r.V === 1 ? "victoria" : "victorias"}, ${r.E} ${r.E === 1 ? "empate" : "empates"}, ${r.D} ${r.D === 1 ? "derrota" : "derrotas"}">${circulo("V")} ${r.V} ${circulo("E")} ${r.E} ${circulo("D")} ${r.D}</span>`}${opc.ficha ? "" : botonEdicion("liga-edicion", ed, true)}</div>
     ${ed ? avisoEdicion() : ""}
-    <div class="vueltas__pista">${pagina(1, 1, mitad)}${pagina(2, mitad + 1, total)}</div></div>`;
+    <div class="vueltas__pista">${pagina(1, 1, mitad)}${pagina(2, mitad + 1, total)}${opc.jugadores ? `<section class="vu-pag vu-pag--jug" id="${pref}-3" data-e="${esc(e)}" aria-label="Jugadores">${jugadoresFicha(e)}</section>` : ""}</div></div>`;
 }
 /** Tras pintar (la vista o una ficha de equipo): ajusta el alto de las filas para que cada vuelta quepa en la pantalla,
  *  deja a la vista la vuelta elegida y sigue el deslizamiento lateral. */
@@ -15887,7 +15909,10 @@ function prepararVueltas(raiz) {
     let t;
     pista.addEventListener("scroll", () => {
       clearTimeout(t);
-      t = setTimeout(() => marcarVuelta(cont, pista.scrollLeft > posVuelta(pista, 2) / 2 ? 2 : 1), 90);
+      t = setTimeout(() => {   // la página más cercana a donde se ha parado
+        const lejos = i => Math.abs(posVuelta(pista, i + 1) - pista.scrollLeft);
+        marcarVuelta(cont, [...pista.children].reduce((m, _, i) => (lejos(i) < lejos(m) ? i : m), 0) + 1);
+      }, 90);
     }, { passive: true });
   });
 }
@@ -15915,6 +15940,13 @@ function ajustarVueltas(cont) {
     libre = Math.min(tope, window.innerHeight - pie) - (pista.getBoundingClientRect().top + window.scrollY) - 6;
   }
   pista.style.setProperty("--fila", Math.max(24, Math.min(46, Math.floor(libre / filas))) + "px");
+  // Jugadores: todos a la vista si caben (filas de 22 px como mínimo: no se tocan); si no, la lista se desplaza por dentro
+  const jt = pista.querySelector(".jt-caja");
+  if (jt) {
+    const alto = Math.max(200, libre);
+    jt.style.maxHeight = alto + "px";
+    jt.style.setProperty("--fila-j", Math.max(22, Math.min(40, Math.floor((alto - 40) / (Number(jt.dataset.filas) || 1)))) + "px");
+  }
   pista.scrollLeft = posVuelta(pista, Number(cont.dataset.n));
 }
 /** Desplazamiento lateral en el que empieza una vuelta. */
@@ -15922,7 +15954,7 @@ const posVuelta = (pista, n) => { const v = pista.children[n - 1]; return v ? v.
 window.addEventListener("resize", () => $$(".vueltas").forEach(ajustarVueltas));
 /** Marca la vuelta que se ve (botones de arriba) y la recuerda (en la vista, mientras no cambien el equipo o el filtro). */
 function marcarVuelta(cont, n) {
-  if (!cont || !(n === 1 || n === 2)) return;
+  if (!cont || !(n >= 1 && n <= cont.querySelector(".vueltas__pista").children.length)) return;
   cont.dataset.n = n;
   ui.vueltas[cont.dataset.k] = n;
   $$(".seg--vuelta > button", cont).forEach(b => { const on = Number(b.dataset.v) === n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
@@ -16245,20 +16277,20 @@ function abrirJornada(num, opc = {}) {
 }
 
 /** Ficha de un equipo (al tocar su nombre en cualquier sitio): su puesto y sus números, y sus partidos en dos pantallas,
- *  primera y segunda vuelta, como en Partidos. Arriba, «Partidos» lleva a Partidos › Liga filtrada por él (con todos los filtros).
+ *  primera y segunda vuelta, como en Partidos; en la Federación, una tercera con sus jugadores. Arriba, «Partidos» lleva a Partidos › Liga filtrada por él (con todos los filtros).
  *  Si su ficha ya está abierta debajo, se vuelve a ella en vez de abrir otra. */
 function abrirFichaEquipo(id) {
   const d = ligaDeEquipo(id);
   if (!d) return;
   const i = overlays.findIndex(x => x.fichaDe === id);
   if (i >= 0) { if (i < overlays.length - 1) cerrarTodo(null, i + 1); return; }
-  const clave = nuevoId("ficha"), pref = nuevoId("fv");
+  const clave = nuevoId("ficha"), pref = nuevoId("fv"), fed = d.ctx === LIGA_FED;   // en la Federación, también sus jugadores (de las actas)
   const o = abrirOverlay({
     tipo: "full", titulo: esc(nombreEq(id)), refrescable: true,
     cabDer: `<button class="btn btn--tonal ficha__partidos tap" data-action="ficha-partidos" aria-label="Abrir en Partidos, con los filtros">${ic("filter", "ic--s")}<span>Partidos</span></button>`,
     contenido: () => {
       const L = (ligaDeEquipo(id) || d).L;
-      return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true });
+      return resumenEquipo(L, id) + vistaVueltas(L, id, "todos", () => true, false, { clave, pref, ficha: true, sinResumen: true, jugadores: fed });
     },
     // Abajo, la casa: cierra todas las fichas y pantallas que se hayan ido encadenando y vuelve a Inicio
     pie: `<button class="ficha__casa tap" data-action="ir-inicio" aria-label="Cerrar todo e ir a Inicio">${ic("home")}<span>Inicio</span></button>`,
@@ -16267,6 +16299,8 @@ function abrirFichaEquipo(id) {
   });
   o.fichaDe = id;
   o.el.classList.add("ov--ficha");
+  $$(".vueltas", o.cuerpo).forEach(ajustarVueltas);   // otra vez: con ov--ficha hay más sitio que al pintarla
+  if (fed) cargarJugadoresFicha();
 }
 /** Cabecera de la ficha de un equipo: escudo (Gayolas y Chamberí), liga, puesto y números de la clasificación. */
 function resumenEquipo(L, id) {
@@ -17632,6 +17666,7 @@ const MANUAL = [
     <ul><li>Un reloj con un número indica los partidos que ese equipo tiene pendientes de jugar o de resultado.</li>
       <li>El desplegable de arriba enseña la clasificación tal como estaba tras cualquier jornada ya jugada. Actual vuelve a la de hoy.</li>
       <li>Al tocar un equipo se abre su ficha: su puesto, sus puntos, victorias, empates, derrotas y goles, y sus partidos en dos pantallas, primera y segunda vuelta (con los botones o deslizando de lado). Atrás vuelve a la clasificación.</li>
+      <li>En la Federación, la ficha tiene además Jugadores: una línea por jugador con sus partidos jugados, titularidades (Tit), goles, amarillas y expulsiones, sacados de las actas. Sale ordenada por goles; al tocar la cabecera de una columna se ordena por ella y, otra vez, al revés.</li>
       <li>Pasa lo mismo en cualquier sitio donde salga el nombre de un equipo: en las jornadas, en Liga, en las filas de primera y segunda vuelta, en las cabeceras de la Vista cruzada, en el detalle y la convocatoria de un partido, en el bloque de FS Chamberí, en las actas y dentro de otra ficha. La ficha se abre encima, sin cambiar de pestaña, y atrás vuelve a donde se estaba. En la ficha, tocar una fila abre el partido (la convocatoria, el detalle o el acta) y tocar un rival abre su ficha encima. El botón Partidos de arriba lleva a Partidos › Liga con ese equipo filtrado, para usar los filtros. Los cuadros de victorias, empates y derrotas van en verde, amarillo y rojo. Abajo, la casa cierra todas las fichas y pantallas que se hayan ido abriendo una encima de otra y vuelve a Inicio. Para abrir un partido desde una tarjeta o una fila, toca fuera de los nombres: el resultado, la hora o la fecha.</li>
       <li>Todo lo que se puede tocar así (los nombres de los equipos y los pabellones) lleva un subrayado fino de puntos. En las filas de primera y segunda vuelta, algunos equipos de nombre largo salen abreviados (C. Spínola, Fusión S. Fdo.…); al tocarlos se ve su nombre entero en su ficha.</li>
       <li>Cómo llegar: al tocar un pabellón (en la tarjeta del próximo partido de Inicio, en la convocatoria, en el detalle de un partido, en el bloque de FS Chamberí o en un acta) se abre Google Maps con su dirección. En la tarjeta de Inicio, tocar el pabellón abre el mapa y tocar el resto de la tarjeta sigue abriendo el partido.</li>
@@ -17893,6 +17928,40 @@ function estadisticasFed(L, actas) {
     });
   });
   return { n, r, jugadores: [...m.values()] };
+}
+/* Jugadores de cualquier equipo de la Federación, en su ficha: una línea por jugador, con lo de sus actas. */
+const COLS_FICHA = COLS_FED.filter(c => ["pj", "tit", "goles", "ama", "exp"].includes(c[0])).sort((a, b) => "pj tit goles ama exp".indexOf(a[0]) - "pj tit goles ama exp".indexOf(b[0]));
+let errorActasFicha = false;
+function jugadoresFicha(e) {
+  if (!actasCache) return errorActasFicha
+    ? `<div class="aviso aviso--info">${ic("warn")}<span>No se han podido cargar las actas. La primera vez hace falta conexión.</span></div>
+       <div class="botonera"><button class="btn btn--tonal tap" data-action="reintentar-jugadores">${ic("restore")} Reintentar</button></div>`
+    : `<p class="nota">Cargando las actas…</p>`;
+  const L = ligaFed(), { jugadores } = estadisticasFed({ destacado: e, partidos: L.partidos }, actasCache);
+  if (!jugadores.length) return vacio("Aún no hay actas de sus partidos", "users");
+  const k = ui.ordenFicha, inv = ui.ordenFichaInv;
+  const lista = jugadores.sort((a, b) => {
+    const nom = a.n.localeCompare(b.n, "es", { sensitivity: "base" });
+    const x = k === "nombre" ? nom : (b[k] - a[k]) || (b.pj - a.pj) || (b.goles - a.goles);
+    return (inv ? -x : x) || nom;
+  });
+  const icono = i => i.startsWith("tarj-") ? `<span class="tarj tarj--${i.slice(5)}" aria-hidden="true"></span>` : ic(i);
+  const cab = (c, t, dentro) => `<th scope="col" class="${c === k ? "col-orden" : ""} ${c === "nombre" ? "jt__n" : ""}" aria-sort="${c !== k ? "none" : (c === "nombre") !== inv ? "ascending" : "descending"}">
+      <button data-action="orden-ficha" data-col="${c}" aria-label="Ordenar por ${esc(t.toLowerCase())}">${dentro}${c === k ? `<i class="flecha-orden ${inv ? "flecha-orden--arriba" : ""}" aria-hidden="true"></i>` : ""}</button></th>`;
+  const num = (x, c) => `<td class="${c === k ? "col-orden" : ""} ${x[c] ? "" : "jt__cero"}">${x[c]}</td>`;
+  return `<div class="jt-caja" data-filas="${lista.length}" tabindex="-1"><table class="jt">
+      <caption class="sr-only">Jugadores de ${esc(nombreEq(e))}, con los datos de sus actas. Toca la cabecera de una columna para ordenar.</caption>
+      <thead><tr><th scope="col" class="jt__d"><span class="sr-only">Dorsal</span></th>${cab("nombre", "Nombre", "Jugador")}${COLS_FICHA.map(([c, t, corto, i]) => cab(c, t, corto || icono(i))).join("")}</tr></thead>
+      <tbody>${lista.map(x => `<tr class="${x.pj ? "" : "jt__sinjugar"}"><td class="jt__d">${x.d != null ? x.d : ""}</td><td class="jt__n ${k === "nombre" ? "col-orden" : ""}">${esc(x.n)}</td>${COLS_FICHA.map(c => num(x, c[0])).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+/** Vuelve a pintar solo la página de jugadores de las fichas abiertas (al llegar las actas o al cambiar el orden). */
+function repintarJugadoresFicha() {
+  $$(".vu-pag--jug").forEach(pag => { pag.innerHTML = jugadoresFicha(pag.dataset.e); ajustarVueltas(pag.closest(".vueltas")); });
+}
+function cargarJugadoresFicha() {
+  if (actasCache) return;
+  errorActasFicha = false;
+  cargarActas().catch(() => { errorActasFicha = true; }).then(repintarJugadoresFicha);
 }
 function vistaEquipoFed(L) {
   if (!actasCache) {
@@ -18855,6 +18924,14 @@ const ACCIONES = {
   "partido-gay": el => abrirPartidoGay(el.dataset.id),
   acta: el => abrirActa(el.dataset.id),
   "orden-fed": el => { const c = el.dataset.col; if (ui.ordenFed === c) ui.ordenFedInv = !ui.ordenFedInv; else { ui.ordenFed = c; ui.ordenFedInv = false; } render(); },
+  "orden-ficha": el => {
+    const c = el.dataset.col, pag = el.closest(".vu-pag--jug");
+    if (ui.ordenFicha === c) ui.ordenFichaInv = !ui.ordenFichaInv; else { ui.ordenFicha = c; ui.ordenFichaInv = false; }
+    repintarJugadoresFicha();
+    const b = pag && pag.querySelector(`[data-col="${c}"]`);
+    if (b) b.focus({ preventScroll: true });
+  },
+  "reintentar-jugadores": () => { errorActasFicha = false; repintarJugadoresFicha(); cargarJugadoresFicha(); },
   "reintentar-actas": () => { estadoActasEquipo = ""; render(); },
   convocatoria: el => abrirConvocatoria(el.dataset.id),
   // Inicio: tocar la tarjeta del próximo partido abre el partido (si está por jugar, su convocatoria, con «Ver jornada»; si no, su detalle)

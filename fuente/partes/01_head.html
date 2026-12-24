@@ -1415,6 +1415,24 @@ html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background
 .vu-pag { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .vu-pag + .vu-pag { margin-left: 12px; }
 .vu-pag .vacio { padding: 24px 16px; }
+.seg--vuelta.seg--tres { width: 100%; }
+.seg--vuelta.seg--tres > button { flex: 1; padding: 4px 6px; }
+/* Jugadores de un equipo de la Federación, en su ficha: una línea por jugador */
+.jt-caja { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden auto; overscroll-behavior-y: contain; background: var(--color-bg); outline: 0; }
+.jt { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.jt th, .jt td { padding: 0; width: 31px; text-align: center; }
+.jt td { height: var(--fila-j, 28px); border-top: 1px solid var(--color-border); }
+.jt thead th { position: sticky; top: 0; z-index: 1; height: 38px; background: var(--color-surface); }
+.jt thead button { position: relative; display: grid; place-items: center; width: 100%; height: 38px; padding: 0; border: 0; background: none; color: var(--grey-ink); font: inherit; font-weight: 800; cursor: pointer; }
+.jt thead .ic { width: 18px; height: 18px; }
+.jt thead .tarj { width: 10px; height: 14px; }
+.jt thead .jt__n button { place-items: center start; }
+.jt thead .jt__n .flecha-orden { left: 4px; transform: none; }
+.jt .jt__d { width: 32px; color: var(--grey-ink); }
+.jt .jt__n { width: auto; padding: 0 4px 0 2px; text-align: left; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jt .jt__cero, .jt .jt__sinjugar td { color: #667085; }
+.jt .col-orden, .jt thead th.col-orden { background: var(--color-brand-tint); }
+.jt .col-orden, .jt .col-orden button { color: var(--color-brand); font-weight: 800; }
 .vu-lista { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: var(--color-bg); }
 .vfila {
   display: grid; grid-template-columns: 28px 50px 16px minmax(0, 1fr) 38px 48px; align-items: center; column-gap: 5px;
@@ -1477,7 +1495,7 @@ html.liga-fed .appbar .appbar__edicion[aria-pressed="true"]::before { background
 /* Ficha de un equipo (al tocar su nombre): cabecera con sus números y sus partidos por vueltas */
 .ov--ficha .ov__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2; }
 .ficha__partidos { flex: none; min-height: 40px; padding: 6px 14px; gap: 6px; font-size: 15px; }
-.ov--ficha .ov__body { padding-top: 12px; }
+.ov--ficha .ov__body { padding-top: 12px; padding-bottom: 8px; }
 .ficha__cab { display: flex; align-items: center; gap: 12px; }
 .ficha__esc { flex: none; width: 44px; height: 48px; }
 .ficha__info { flex: 1; min-width: 0; }

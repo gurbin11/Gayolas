@@ -200,7 +200,8 @@ escriba pone «<» como `\u003c`** (`json.dumps(...).replace("<", "\\u003c")`), 
   Federación. Además, Otros grupos (solo en la municipal) y Ajustes, con el manual en `06g_manual.js`.
 - Partidos de un equipo «por vueltas», en dos pantallas sin scroll (`vistaVueltas`, `05b_vistas.js`).
 - Ficha de equipo: al tocar cualquier nombre de equipo se abre encima (`abrirFichaEquipo`, `06a_dialogos.js`). Su
-  botón «Partidos» lleva a la liga filtrada (`abrirPartidosDeEquipo`, `06b_eventos.js`).
+  botón «Partidos» lleva a la liga filtrada (`abrirPartidosDeEquipo`, `06b_eventos.js`). En la Federación (y solo ahí, lo pidió
+  Eduardo) lleva una tercera página, **Jugadores** (`jugadoresFicha`, `06h_actas.js`): una línea por jugador, sacada de las actas.
 - Detalle de un partido jugado de Gayolas: marcador con escudos, etiqueta V/E/D y descanso (`marcadorGrande`,
   `06b_eventos.js`) y los goles en una lista por partes (`lineaGoles`, `05b_vistas.js`).
 - Goles al editar un partido de Gayolas (`06j_goles.js`): salen solos del resultado (`golesDeEdicion`: los apuntados y, vacíos,
@@ -243,7 +244,7 @@ peticiones) y `t45.py` Ajustes › Avisos y `sw.js`. `t46.py`: resultados de la 
 `t48.py`: cambiar la contraseña de edición (con una de prueba) y que viaje a otros móviles. `t49.py`: Ajustes por
 apartados, cambios sin publicar, importar una copia y descartar cambios. `t50.py`: goles al editar (salen del resultado,
 goleador y asistencia, arrastrar con el dedo, descanso y cambios de resultado). `t51.py`: punto de la rueda y las jornadas de la
-Federación sin scroll en tres tamaños de móvil. Las demás (y `t38.py`) esperan:
+Federación sin scroll en tres tamaños de móvil. `t52.py`: Jugadores en la ficha de los equipos de la Federación. Las demás (y `t38.py`) esperan:
 - un servidor local en `http://127.0.0.1:8765/Gayolas/` con `app.html`, `federacion_actas.json`,
   `manifest.webmanifest`, `sw.js` e `iconos/`. Por ejemplo, copia esos archivos a `/tmp/site/Gayolas/` y lanza
   `python3 -m http.server 8765 --bind 127.0.0.1` en `/tmp/site`;

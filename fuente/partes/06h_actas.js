@@ -148,6 +148,40 @@ function estadisticasFed(L, actas) {
   });
   return { n, r, jugadores: [...m.values()] };
 }
+/* Jugadores de cualquier equipo de la Federación, en su ficha: una línea por jugador, con lo de sus actas. */
+const COLS_FICHA = COLS_FED.filter(c => ["pj", "tit", "goles", "ama", "exp"].includes(c[0])).sort((a, b) => "pj tit goles ama exp".indexOf(a[0]) - "pj tit goles ama exp".indexOf(b[0]));
+let errorActasFicha = false;
+function jugadoresFicha(e) {
+  if (!actasCache) return errorActasFicha
+    ? `<div class="aviso aviso--info">${ic("warn")}<span>No se han podido cargar las actas. La primera vez hace falta conexión.</span></div>
+       <div class="botonera"><button class="btn btn--tonal tap" data-action="reintentar-jugadores">${ic("restore")} Reintentar</button></div>`
+    : `<p class="nota">Cargando las actas…</p>`;
+  const L = ligaFed(), { jugadores } = estadisticasFed({ destacado: e, partidos: L.partidos }, actasCache);
+  if (!jugadores.length) return vacio("Aún no hay actas de sus partidos", "users");
+  const k = ui.ordenFicha, inv = ui.ordenFichaInv;
+  const lista = jugadores.sort((a, b) => {
+    const nom = a.n.localeCompare(b.n, "es", { sensitivity: "base" });
+    const x = k === "nombre" ? nom : (b[k] - a[k]) || (b.pj - a.pj) || (b.goles - a.goles);
+    return (inv ? -x : x) || nom;
+  });
+  const icono = i => i.startsWith("tarj-") ? `<span class="tarj tarj--${i.slice(5)}" aria-hidden="true"></span>` : ic(i);
+  const cab = (c, t, dentro) => `<th scope="col" class="${c === k ? "col-orden" : ""} ${c === "nombre" ? "jt__n" : ""}" aria-sort="${c !== k ? "none" : (c === "nombre") !== inv ? "ascending" : "descending"}">
+      <button data-action="orden-ficha" data-col="${c}" aria-label="Ordenar por ${esc(t.toLowerCase())}">${dentro}${c === k ? `<i class="flecha-orden ${inv ? "flecha-orden--arriba" : ""}" aria-hidden="true"></i>` : ""}</button></th>`;
+  const num = (x, c) => `<td class="${c === k ? "col-orden" : ""} ${x[c] ? "" : "jt__cero"}">${x[c]}</td>`;
+  return `<div class="jt-caja" data-filas="${lista.length}" tabindex="-1"><table class="jt">
+      <caption class="sr-only">Jugadores de ${esc(nombreEq(e))}, con los datos de sus actas. Toca la cabecera de una columna para ordenar.</caption>
+      <thead><tr><th scope="col" class="jt__d"><span class="sr-only">Dorsal</span></th>${cab("nombre", "Nombre", "Jugador")}${COLS_FICHA.map(([c, t, corto, i]) => cab(c, t, corto || icono(i))).join("")}</tr></thead>
+      <tbody>${lista.map(x => `<tr class="${x.pj ? "" : "jt__sinjugar"}"><td class="jt__d">${x.d != null ? x.d : ""}</td><td class="jt__n ${k === "nombre" ? "col-orden" : ""}">${esc(x.n)}</td>${COLS_FICHA.map(c => num(x, c[0])).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+/** Vuelve a pintar solo la página de jugadores de las fichas abiertas (al llegar las actas o al cambiar el orden). */
+function repintarJugadoresFicha() {
+  $$(".vu-pag--jug").forEach(pag => { pag.innerHTML = jugadoresFicha(pag.dataset.e); ajustarVueltas(pag.closest(".vueltas")); });
+}
+function cargarJugadoresFicha() {
+  if (actasCache) return;
+  errorActasFicha = false;
+  cargarActas().catch(() => { errorActasFicha = true; }).then(repintarJugadoresFicha);
+}
 function vistaEquipoFed(L) {
   if (!actasCache) {
     if (estadoActasEquipo !== "cargando" && estadoActasEquipo !== "error") {
